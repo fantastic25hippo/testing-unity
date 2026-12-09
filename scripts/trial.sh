@@ -134,6 +134,15 @@ fi
 if [ -d "$HOME/.local/share/unity3d" ]; then
   cp -a "$HOME/.local/share/unity3d" "$TRIAL_HOME/.local/share/unity3d"
 fi
+# Seed only the agent provider config/key, never the global skills tree.
+if [ -d "$HOME/.config/opencode" ]; then
+  mkdir -p "$TRIAL_HOME/.config/opencode"
+  for name in opencode.jsonc opendesign-key; do
+    if [ -e "$HOME/.config/opencode/$name" ]; then
+      cp -a "$HOME/.config/opencode/$name" "$TRIAL_HOME/.config/opencode/$name"
+    fi
+  done
+fi
 
 ENV_VARS=(
   "HOME=$TRIAL_HOME"
