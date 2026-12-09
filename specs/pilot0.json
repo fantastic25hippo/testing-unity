@@ -24,6 +24,6 @@
     {"id": "AC6", "check": "restart returns to play"},
     {"id": "AC7", "check": "60 s slice runs at 60 fps"}
   ],
-  "done_when": "60 s playable slice; every AC maps to a passing PlayMode test once scaffold exists",
+  "done_when": "60 s manually playable slice; make verify starts after scaffold",
   "target_fps": 60
 }

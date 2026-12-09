@@ -1,14 +1,21 @@
-ARTIFACTS_DIR ?= artifacts/phase0
 PHASE ?= 0
+ifeq ($(PHASE),1)
+ARTIFACTS_DIR ?= artifacts/phase1
+else
+ARTIFACTS_DIR ?= artifacts/phase0
+endif
+TRIAL_REV ?= $(shell git rev-parse HEAD 2>/dev/null)
+TRIAL_DIR ?= trials/phase0
 
 .DEFAULT_GOAL := help
-.PHONY: help check-hashes doctor doctor-phase1 trial
+.PHONY: help check-hashes doctor doctor-phase1 trial trial-pinned
 
 help:
 	@echo "make check-hashes  Verify docs/BUDGET.sha256, docs/prune-rule.sha256, trials/arms/current/MANIFEST.sha256"
-	@echo "make doctor        Preflight phase $(PHASE); writes $(ARTIFACTS_DIR)/doctor.json (ignored). Use PHASE=1 for strict."
-	@echo "make doctor-phase1 Same as 'make doctor PHASE=1'."
-	@echo "make trial         Dry-run trial: pinned tarball, prompt, transcript, stalls, leak audit, manifest (no agent)."
+	@echo "make doctor        Preflight phase $(PHASE); writes $(ARTIFACTS_DIR)/doctor.json (ignored). PHASE=1 is strict."
+	@echo "make doctor-phase1 Strict preflight; writes artifacts/phase1/doctor.json (ignored)."
+	@echo "make trial         Dry-run trial at TRIAL_REV=$(TRIAL_REV), output $(TRIAL_DIR) (ignored). Refuses to overwrite a hash-named tarball."
+	@echo "make trial-pinned  Same as trial, for an explicit TRIAL_REV pin."
 
 check-hashes:
 	@sha256sum -c docs/BUDGET.sha256
@@ -19,7 +26,10 @@ doctor: check-hashes
 	@ARTIFACTS_DIR="$(ARTIFACTS_DIR)" bash scripts/preflight.sh --phase "$(PHASE)"
 
 doctor-phase1: check-hashes
-	@ARTIFACTS_DIR="$(ARTIFACTS_DIR)" bash scripts/preflight.sh --phase 1
+	@ARTIFACTS_DIR=artifacts/phase1 bash scripts/preflight.sh --phase 1
 
 trial:
-	@bash scripts/trial.sh
+	@bash scripts/trial.sh --rev "$(TRIAL_REV)" --out-dir "$(TRIAL_DIR)"
+
+trial-pinned:
+	@bash scripts/trial.sh --rev "$(TRIAL_REV)" --out-dir "$(TRIAL_DIR)"

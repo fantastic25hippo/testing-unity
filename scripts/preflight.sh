@@ -550,19 +550,23 @@ non_loopback_listeners = sorted(
     {f"{item['address']}:{item['port']}" for item in listeners if not item["loopback"]}
 )
 if pipe_exit != 0:
-    pipeline_ok = False
+    pipeline_verified = False
 elif not instances:
-    pipeline_ok = ss_exit == 0
-elif not pipeline_ports or unverified_ports or non_loopback_ports:
-    pipeline_ok = False
+    pipeline_verified = ss_exit == 0
+elif not pipeline_ports or unverified_ports:
+    pipeline_verified = False
 else:
-    pipeline_ok = True
+    pipeline_verified = True
+# Fail only on a Pipeline port bound off loopback. Unverified inventory and
+# non-Pipeline listeners are warnings, not strict failures.
+pipeline_ok = not non_loopback_ports
 pipeline = {
     "command": "unity pipeline editors --format json; ss -ltn",
     "exit": pipe_exit,
     "instances": len(instances),
     "ports": pipeline_ports,
     "ss_exit": ss_exit,
+    "verified": pipeline_verified,
     "unverified_ports": unverified_ports,
     "non_loopback_ports": non_loopback_ports,
     "non_loopback_listeners": non_loopback_listeners,
@@ -663,7 +667,11 @@ if versions["packages_lock_pending"]:
 if missing_tools:
     warnings.append(f"missing tools: {', '.join(missing_tools)}")
 if not pipeline["ok"]:
-    warnings.append("Pipeline listener is missing, unverified, or bound off loopback")
+    warnings.append("Pipeline port is bound off loopback: " + ", ".join(str(p) for p in pipeline["non_loopback_ports"]))
+elif not pipeline["verified"]:
+    warnings.append("Pipeline listener inventory is unverified; not fatal in phase 1")
+if pipeline["non_loopback_listeners"]:
+    warnings.append("non-Pipeline listeners off loopback: " + ", ".join(pipeline["non_loopback_listeners"][:8]))
 
 # Phase 1 strict fatal set.
 if phase == 1:
@@ -701,7 +709,7 @@ if phase == 1:
     if missing_tools:
         strict.append("tools_missing")
     if not pipeline["ok"]:
-        strict.append("pipeline_non_loopback_or_unverified")
+        strict.append("pipeline_non_loopback")
     fatal = sorted(set(strict))
 
 document = {

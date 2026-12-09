@@ -6,3 +6,7 @@ Logs/
 # Generated evidence and trial outputs (doctor writes ignored JSON)
 artifacts/
 trials/phase0/
+
+# Python cache
+__pycache__/
+*.pyc
