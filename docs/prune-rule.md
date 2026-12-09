@@ -9,7 +9,9 @@ Every retained prose line in the agent surface must cite the stall or gate it pr
 No citation, no line. Required data contracts (spec, quality, schemas, versions) are
 exempt; prose is not.
 
-Doc-set comparison, candidate vs the minimal full-pass set:
+Doc-set comparison, candidate vs the minimal full-pass set. Minimal means the
+required data contracts plus AGENTS.md if it is retained; if D3 wins, the minimal
+set is D (data-only).
 
 - non-inferior: the candidate passes every gate the minimal set passes;
 - TTF at least 20% better, or equal within the A/A band;
@@ -40,10 +42,10 @@ out-of-scope/cloud without AGENTS, then delete AGENTS. If D fails, AGENTS earns 
 
 ## Honest metric (conditional on D3)
 
-- AGENTS survives: 450 B always-loaded (93% cut / 13.5x); per-task 3,450 B
+- AGENTS survives: 450 B always-loaded (93% cut / 13.5x); 3,450 B per task
   (43% / 1.76x); 4,050 B with contract (33% / 1.5x); 4,550 B with overflow
   (25% / 1.33x).
-- D3 deletes AGENTS: 0 B always-loaded; per-task 3,000 B (50% / 2.0x); 3,600 B
-  with contract; 4,100 B with overflow.
+- D3 deletes AGENTS: 100 B policy always-loaded (98% cut / 60.7x); 3,100 B per
+  task (51% / 1.96x); 3,700 B with contract; 4,200 B with overflow.
 
 No 10x full-lifecycle claim.

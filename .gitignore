@@ -3,5 +3,6 @@ Library/
 Builds/
 Logs/
 
-# Phase 0 trial artifact
-trials/phase0/*.tar.gz
+# Generated evidence and trial outputs (doctor writes ignored JSON)
+artifacts/
+trials/phase0/

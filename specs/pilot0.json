@@ -1,0 +1,29 @@
+{
+  "slug": "pilot0",
+  "title": "Signal Run",
+  "fantasy": "A courier crosses a failing relay to recover five power cells.",
+  "core_verb": "move and collect while avoiding hazards",
+  "controls": {"move": "WASD or arrow keys", "restart": "R"},
+  "goal": "collect 5 cells",
+  "hazard": "moving hazard; touching it costs a heart",
+  "hearts": 3,
+  "win": "5 cells -> win screen",
+  "lose": "0 hearts -> lose screen",
+  "restart": "R or an on-screen button restarts the run",
+  "screens": ["title", "play", "win/lose"],
+  "art": "flat 2D shapes, high contrast, readable at 1080p",
+  "audio": "optional pickup/hit cues; silence is acceptable",
+  "non_goals": ["no cloud", "no MCP", "no external assets", "no second level"],
+  "acceptance_ids": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7"],
+  "acceptance": [
+    {"id": "AC1", "check": "move with WASD or arrows"},
+    {"id": "AC2", "check": "five cells collectible; count visible"},
+    {"id": "AC3", "check": "hazard contact costs a heart"},
+    {"id": "AC4", "check": "hearts reach zero -> lose"},
+    {"id": "AC5", "check": "five cells -> win"},
+    {"id": "AC6", "check": "restart returns to play"},
+    {"id": "AC7", "check": "60 s slice runs at 60 fps"}
+  ],
+  "done_when": "60 s playable slice; every AC maps to a passing PlayMode test once scaffold exists",
+  "target_fps": 60
+}
