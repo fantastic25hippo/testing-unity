@@ -1,0 +1,85 @@
+{
+  "phase": 0,
+  "generated_at": "2026-12-09T10:06:43Z",
+  "repo": "/home/sahil/Desktop/games/AI(games)/testing-unity",
+  "timebox_seconds": 180,
+  "status": "ok",
+  "fatal": [],
+  "warnings": [
+    "auth session is stale; CLI may require re-auth before Phase 1",
+    "git tree is dirty (8 entries); expected before the initial commit"
+  ],
+  "checks": {
+    "cli": {
+      "command": "unity --version",
+      "binary": "/home/sahil/.local/bin/unity",
+      "available": true,
+      "exit": 0,
+      "version": "1.3.0",
+      "ok": true,
+      "timeout_seconds": 30
+    },
+    "auth": {
+      "command": "unity auth status --format json",
+      "exit": 0,
+      "loggedIn": true,
+      "sessionState": "stale",
+      "mode": "oauth",
+      "credentialSource": "keyring",
+      "ok": true
+    },
+    "editors": {
+      "command": "unity editors --format json",
+      "exit": 0,
+      "ok": true,
+      "total": 5,
+      "versions": [
+        "7000.0.0a23",
+        "6000.7.0b11",
+        "6000.3.30f1",
+        "6000.0.85f2",
+        "6000.6.12f1"
+      ],
+      "pinned": "6000.6.12f1",
+      "pinned_present": true,
+      "pinned_location": "/home/sahil/Unity/Hub/Editor/6000.6.12f1/Editor/Unity",
+      "pinned_location_exists": true,
+      "playback_engines": "/home/sahil/Unity/Hub/Editor/6000.6.12f1/Editor/Data/PlaybackEngines",
+      "linux64_playback_engine": true
+    },
+    "display": {
+      "command": "printenv DISPLAY",
+      "exit": 0,
+      "DISPLAY": ":0",
+      "x11_socket": true,
+      "ok": true
+    },
+    "disk": {
+      "command": "df -P -B1 .",
+      "exit": 0,
+      "available_bytes": 259115888640,
+      "available_gib": 241.3,
+      "required_gib": 80,
+      "ok": true,
+      "human": "/dev/nvme0n1p2  468G  203G  242G  46% /"
+    },
+    "git": {
+      "command": "git status --porcelain=v1",
+      "branch": "main",
+      "head": null,
+      "dirty_count": 8,
+      "clean": false,
+      "dirty_files": [
+        "?? .gitignore",
+        "?? Makefile",
+        "?? UNITY.md",
+        "?? artifacts/",
+        "?? docs/",
+        "?? scripts/",
+        "?? trials/",
+        "?? unity/"
+      ],
+      "ok": true
+    }
+  }
+}

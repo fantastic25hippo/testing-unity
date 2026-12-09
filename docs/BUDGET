@@ -1,0 +1,19 @@
+# Agent-surface budget. Caps in UTF-8 bytes unless marked "lines".
+# Source: final plan v9 sections 1, 2 and phase 0.
+# Conditional rows are pre-registered caps; absent files do not consume budget.
+#
+# per-file caps
+AGENTS.md                     450    conditional; 0 if D3 deletes it
+specs/<slug>.json            1500    per task
+unity/templates/quality.json 1500    per task
+quality_overflow              500    conditional, only under D2S
+unity/schemas/spec.schema.json    1500    checker-only
+unity/schemas/quality.schema.json 1500    checker-only
+unity/cli-contract.md         600    conditional, earned by a failed C2S probe
+policy.json                   100    conditional, only if D3 deletes AGENTS
+unity/versions.env              4    lines
+#
+# totals, cumulative: always + per-task + contract + overflow
+# contract = +600 B; overflow = +500 B, stacked on top of contract.
+with_AGENTS     always=450 per_task=3450 contract=4050 overflow=4550
+without_AGENTS  always=0   per_task=3000 contract=3600 overflow=4100
