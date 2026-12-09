@@ -296,4 +296,20 @@ Round 6 result: 4/5 ACCEPT, R4 CHANGES only on SEC-1/W-1. W-1 fixed; SEC-1 is ow
 
 ### Round 7 — final focused re-check
 
-Awaiting five one-line verdicts on the amended docs and SEC-1 owner disclosure.
+**R5 round 7 — ACCEPT**
+W1 PASS; DOCS PASS; SEC1 ACCEPT-OWNER.
+
+**R2 round 7 — ACCEPT**
+W1 PASS; DOCS PASS; SEC1 ACCEPT-OWNER.
+
+**R3 round 7 — ACCEPT**
+W1 PASS; DOCS PASS; SEC1 ACCEPT-OWNER.
+
+**R1 round 7 — ACCEPT**
+W1 PASS; DOCS PASS; SEC1 ACCEPT-OWNER.
+
+**R4 round 7 — ACCEPT**
+W1 PASS; DOCS PASS; SEC1 ACCEPT-OWNER.
+
+Round 7 result: **5/5 ACCEPT**. Loop closed on docs commit `02442e7`; gate fix commit
+`ec671e5`. No branch-reachable token; token rotation remains an owner action. No push.
