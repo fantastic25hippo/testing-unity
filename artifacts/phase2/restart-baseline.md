@@ -39,6 +39,7 @@ git reset --hard pre-phase2     # or 07617cd
 rm -rf scaffold/ games/ Library/ Builds/
 ```
 
-`artifacts/` and `trials/phase0/` are gitignored, so a `git reset --hard` leaves
-ignored evidence behind; the `rm` above removes Phase 2 working state. The tag is
-deleted with `git tag -d pre-phase2`.
+`artifacts/` is gitignored, but this baseline and the Phase 2.1 report were
+force-added and are tracked: `git reset --hard` deletes them too. Ignored XML/JSON/log
+evidence survives that reset only until the explicit `rm -rf artifacts/phase2/` above.
+The tag is deleted with `git tag -d pre-phase2`.

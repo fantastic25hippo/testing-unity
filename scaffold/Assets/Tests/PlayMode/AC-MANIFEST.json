@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "template": "Assets/Tests/PlayMode/AcceptanceTests.cs",
+  "acceptance": [
+    {
+      "id": "AC1",
+      "test": "AC1_SceneBootContract",
+      "means": "scene boot contract"
+    },
+    {
+      "id": "AC2",
+      "test": "AC2_StartEntersPlayingOnce",
+      "means": "start via Space and Enter"
+    },
+    {
+      "id": "AC3",
+      "test": "AC3_MoveInputChangesPlayerPosition",
+      "means": "move via arrows and WASD"
+    },
+    {
+      "id": "AC4",
+      "test": "AC4_HazardContactCostsHearts",
+      "means": "hazard contact costs a heart"
+    },
+    {
+      "id": "AC5",
+      "test": "AC5_ZeroHeartsLoses",
+      "means": "zero hearts loses"
+    },
+    {
+      "id": "AC6",
+      "test": "AC6_AllCellsWin",
+      "means": "all cells win"
+    },
+    {
+      "id": "AC7",
+      "test": "AC7_RestartResetsTheRun",
+      "means": "restart via R resets position, hearts and cells"
+    }
+  ]
+}

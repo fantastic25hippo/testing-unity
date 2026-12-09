@@ -1,0 +1,4 @@
+new: AC1 check 'move with WASD or arrows' != AC-MANIFEST 'scene boot contract'
+make: *** [Makefile:36: new] Error 1
+exit=2
+no-pilot0-dest

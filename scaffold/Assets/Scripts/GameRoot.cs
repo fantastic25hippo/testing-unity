@@ -18,7 +18,7 @@ namespace Scaffold
     /// Sole gameplay seam. The game adds movement, cells, hazards and win/lose logic here;
     /// the probe and the acceptance tests observe only this surface.
     ///
-    /// Control contract (also enforced by AcceptanceTests AC3):
+    /// Control contract (enforced by AcceptanceTests AC2, AC3 and AC7):
     ///   move  - WASD or arrow keys
     ///   start - Space or Enter
     ///   restart - R
@@ -142,7 +142,15 @@ namespace Scaffold
         }
 
 #if UNITY_EDITOR
-        // Batch/test-only arrangement hooks. Excluded from player builds.
+        // Editor-compiled, batch/test-only arrangement hooks. Excluded from player builds.
+        // A non-batch Editor session throws: run these through `unity test` (-batchmode -runTests).
+
+        private static void RequireBatchTestContext()
+        {
+            if (!Application.isBatchMode)
+                throw new InvalidOperationException(
+                    "GameRoot test hooks are batch/test-only; run Unity with -batchmode -runTests (unity test).");
+        }
 
         public void TestConfigureRun(
             int hearts,
@@ -150,6 +158,7 @@ namespace Scaffold
             IReadOnlyList<Vector2> cellPositions,
             IReadOnlyList<Vector2> hazardPositions)
         {
+            RequireBatchTestContext();
             SetState(RunState.Title);
             RunSerial = 0;
             PlayEntryCount = 0;
@@ -171,6 +180,7 @@ namespace Scaffold
 
         public void TestSetPlayerPosition(Vector2 position)
         {
+            RequireBatchTestContext();
             PlayerPosition = position;
         }
 #endif

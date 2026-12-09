@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "command": "test",
+  "data": {
+    "projectPath": "/home/sahil/Desktop/games/AI(games)/testing-unity/scaffold",
+    "output": "/home/sahil/Desktop/games/AI(games)/testing-unity/artifacts/phase2/editmode.xml",
+    "reports": {
+      "nunit": "/home/sahil/Desktop/games/AI(games)/testing-unity/artifacts/phase2/editmode.xml",
+      "junit": null
+    },
+    "coverage": {
+      "requested": false,
+      "enabled": false,
+      "output": null
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

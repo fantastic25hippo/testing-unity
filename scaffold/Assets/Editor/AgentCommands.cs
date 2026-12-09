@@ -19,6 +19,10 @@ namespace Scaffold.Editor
         private const string Group = "agent";
         private const string MainScene = "Assets/Scenes/Main.unity";
         private const string ExpectedUnity = "6000.6.12f1";
+        private const string ExpectedInput = "1.20.1";
+        private const string ExpectedUrp = "17.6.0";
+        private const string ExpectedTest = "1.8.0";
+        private const string ExpectedPipeline = "1.0.1";
 
         [CliCommand(Group, "selfcheck",
             "Report project, scene, input and build state as JSON; exits non-zero when the scaffold is not intact.",
@@ -43,10 +47,12 @@ namespace Scaffold.Editor
             var sceneLoaded = activeScene.path == MainScene;
             var sceneOk = sceneAsset != null && sceneLoaded && gameRoots.Length == 1 && probes.Length == 1 &&
                           cameras.Length == 1 && lights.Length == 1;
-            var inputOk = inputHandler == "1" && inputVersion != null;
+            var inputOk = inputHandler == "1" && inputVersion == ExpectedInput;
+            var packagesOk = urpVersion == ExpectedUrp && testVersion == ExpectedTest &&
+                             pipelineVersion == ExpectedPipeline;
             var buildOk = EditorUserBuildSettings.activeBuildTarget == BuildTarget.StandaloneLinux64 &&
                           mainEnabled && buildScenes.Length > 0;
-            var ok = unityMatch && sceneOk && inputOk && buildOk;
+            var ok = unityMatch && sceneOk && inputOk && buildOk && packagesOk;
             var state = gameRoots.Length == 1 && gameRoots[0] != null ? gameRoots[0].State.ToString() : "Unknown";
 
             cmd.Result.Write(new
@@ -109,6 +115,7 @@ namespace Scaffold.Editor
             if (!unityMatch) failures += " unity-version";
             if (!sceneOk) failures += " scene";
             if (!inputOk) failures += " input";
+            if (!packagesOk) failures += " packages";
             if (!buildOk) failures += " build";
             cmd.Log.Error("scaffold selfcheck failed:" + failures);
             return ExitCode.Failed;

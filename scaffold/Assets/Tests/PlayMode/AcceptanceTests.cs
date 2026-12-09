@@ -13,14 +13,19 @@ namespace Scaffold.Tests.PlayMode
 {
     /// <summary>
     /// AC1-AC7: the read-only acceptance contract copied into every game.
-    /// The empty scaffold is expected to fail AC3-AC6; Phase 3 gameplay makes them green.
+    /// The empty scaffold is expected to fail AC2-AC7; Phase 3 gameplay makes them green.
+    /// Arrangement uses editor-only, batch/test-only hooks; every run starts and restarts
+    /// through the declared control contract.
     /// </summary>
     public class AcceptanceTests : InputTestFixture
     {
         private const string MainScene = "Main";
+        private const float Far = 99f;
         private static readonly Vector2[] NoPositions = Array.Empty<Vector2>();
+        private static readonly Vector2[] FarCell = { new Vector2(Far, Far) };
 
         private GameRoot root;
+        private Keyboard keyboard;
 
         private IEnumerator LoadMain()
         {
@@ -35,6 +40,11 @@ namespace Scaffold.Tests.PlayMode
             root = roots[0];
         }
 
+        private void AddKeyboard()
+        {
+            keyboard = InputSystem.AddDevice<Keyboard>();
+        }
+
         private IEnumerator Frames(int count)
         {
             for (var i = 0; i < count; i++)
@@ -42,6 +52,36 @@ namespace Scaffold.Tests.PlayMode
                 InputSystem.Update();
                 yield return null;
             }
+        }
+
+        private IEnumerator Tap(KeyControl key)
+        {
+            Press(key);
+            yield return Frames(2);
+            Release(key);
+            yield return Frames(1);
+        }
+
+        private IEnumerator StartBySpace()
+        {
+            yield return Tap(keyboard.spaceKey);
+            Assert.That(root.State, Is.EqualTo(RunState.Playing), "Space must start the run");
+        }
+
+        private IEnumerator RunAndMove(KeyControl key, Vector2 direction, Vector2 start)
+        {
+            root.TestConfigureRun(3, start, FarCell, NoPositions);
+            yield return StartBySpace();
+
+            var before = root.PlayerPosition;
+            Press(key);
+            yield return Frames(20);
+            Release(key);
+            yield return Frames(2);
+
+            var delta = root.PlayerPosition - before;
+            Assert.That(Vector2.Dot(delta, direction), Is.GreaterThan(0.05f),
+                "pressing " + key.name + " did not move the player toward " + direction);
         }
 
         [UnityTest]
@@ -65,60 +105,46 @@ namespace Scaffold.Tests.PlayMode
         public IEnumerator AC2_StartEntersPlayingOnce()
         {
             yield return LoadMain();
+            AddKeyboard();
 
-            root.StartRun();
-            Assert.That(root.State, Is.EqualTo(RunState.Playing));
+            yield return StartBySpace();
             Assert.That(root.RunSerial, Is.EqualTo(1));
             Assert.That(root.PlayEntryCount, Is.EqualTo(1));
 
-            root.StartRun();
-            Assert.That(root.State, Is.EqualTo(RunState.Playing));
-            Assert.That(root.RunSerial, Is.EqualTo(1), "StartRun must not start a second run");
-            Assert.That(root.PlayEntryCount, Is.EqualTo(1));
+            root.TestConfigureRun(3, new Vector2(2f, 3f), FarCell, NoPositions);
+            Assert.That(root.State, Is.EqualTo(RunState.Title));
 
-            yield return Frames(3);
-            Assert.That(root.State, Is.EqualTo(RunState.Playing));
+            yield return Tap(keyboard.enterKey);
+            Assert.That(root.State, Is.EqualTo(RunState.Playing), "Enter must start the run");
+            Assert.That(root.RunSerial, Is.EqualTo(1));
+            Assert.That(root.PlayEntryCount, Is.EqualTo(1));
         }
 
         [UnityTest]
         public IEnumerator AC3_MoveInputChangesPlayerPosition()
         {
             yield return LoadMain();
-            var keyboard = InputSystem.AddDevice<Keyboard>();
+            AddKeyboard();
 
-            root.TestConfigureRun(3, Vector2.zero, new[] { new Vector2(99f, 99f) }, NoPositions);
-            root.StartRun();
-
-            yield return Move(keyboard.rightArrowKey, Vector2.right);
-            root.RestartRun();
-            yield return Move(keyboard.leftArrowKey, Vector2.left);
-            root.RestartRun();
-            yield return Move(keyboard.upArrowKey, Vector2.up);
-            root.RestartRun();
-            yield return Move(keyboard.downArrowKey, Vector2.down);
-        }
-
-        private IEnumerator Move(KeyControl key, Vector2 direction)
-        {
-            var start = root.PlayerPosition;
-            Press(key);
-            yield return Frames(20);
-            Release(key);
-            yield return Frames(2);
-
-            var delta = root.PlayerPosition - start;
-            Assert.That(Vector2.Dot(delta, direction), Is.GreaterThan(0.05f),
-                "pressing " + key.name + " did not move the player toward " + direction);
+            var start = new Vector2(2f, 3f);
+            yield return RunAndMove(keyboard.rightArrowKey, Vector2.right, start);
+            yield return RunAndMove(keyboard.dKey, Vector2.right, start);
+            yield return RunAndMove(keyboard.leftArrowKey, Vector2.left, start);
+            yield return RunAndMove(keyboard.aKey, Vector2.left, start);
+            yield return RunAndMove(keyboard.upArrowKey, Vector2.up, start);
+            yield return RunAndMove(keyboard.wKey, Vector2.up, start);
+            yield return RunAndMove(keyboard.downArrowKey, Vector2.down, start);
+            yield return RunAndMove(keyboard.sKey, Vector2.down, start);
         }
 
         [UnityTest]
         public IEnumerator AC4_HazardContactCostsHearts()
         {
             yield return LoadMain();
+            AddKeyboard();
 
-            root.TestConfigureRun(3, Vector2.zero, new[] { new Vector2(99f, 99f) },
-                new[] { new Vector2(0.5f, 0f) });
-            root.StartRun();
+            root.TestConfigureRun(3, Vector2.zero, FarCell, new[] { new Vector2(0.5f, 0f) });
+            yield return StartBySpace();
             yield return Frames(2);
 
             root.TestSetPlayerPosition(new Vector2(0.5f, 0f));
@@ -133,9 +159,10 @@ namespace Scaffold.Tests.PlayMode
         public IEnumerator AC5_ZeroHeartsLoses()
         {
             yield return LoadMain();
+            AddKeyboard();
 
-            root.TestConfigureRun(1, Vector2.zero, new[] { new Vector2(99f, 99f) }, new[] { Vector2.zero });
-            root.StartRun();
+            root.TestConfigureRun(1, Vector2.zero, FarCell, new[] { Vector2.zero });
+            yield return StartBySpace();
             yield return Frames(90);
 
             Assert.That(root.Hearts, Is.EqualTo(0));
@@ -146,9 +173,10 @@ namespace Scaffold.Tests.PlayMode
         public IEnumerator AC6_AllCellsWin()
         {
             yield return LoadMain();
+            AddKeyboard();
 
             root.TestConfigureRun(3, Vector2.zero, new[] { Vector2.zero }, NoPositions);
-            root.StartRun();
+            yield return StartBySpace();
             yield return Frames(5);
 
             Assert.That(root.CellsRemaining, Is.EqualTo(0));
@@ -159,18 +187,21 @@ namespace Scaffold.Tests.PlayMode
         public IEnumerator AC7_RestartResetsTheRun()
         {
             yield return LoadMain();
+            AddKeyboard();
 
-            root.TestConfigureRun(3, Vector2.zero, new[] { new Vector2(1f, 0f) }, NoPositions);
-            root.StartRun();
+            var start = new Vector2(2f, 3f);
+            root.TestConfigureRun(3, start, new[] { new Vector2(1f, 0f) }, NoPositions);
+            yield return StartBySpace();
             root.TestSetPlayerPosition(new Vector2(1f, 0f));
             yield return Frames(3);
 
-            root.RestartRun();
+            yield return Tap(keyboard.rKey);
             Assert.That(root.State, Is.EqualTo(RunState.Playing));
             Assert.That(root.Hearts, Is.EqualTo(3));
             Assert.That(root.CellsRemaining, Is.EqualTo(1), "restart must restore uncollected cells");
             Assert.That(root.RunSerial, Is.EqualTo(2));
             Assert.That(root.PlayEntryCount, Is.EqualTo(2));
+            Assert.That(root.PlayerPosition, Is.EqualTo(start), "restart must reset the player position");
         }
     }
 }

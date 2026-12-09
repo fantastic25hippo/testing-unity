@@ -251,8 +251,9 @@ namespace Scaffold
                 var temporary = outputPath + ".tmp";
                 File.WriteAllText(temporary, JsonUtility.ToJson(doc, true));
                 if (File.Exists(outputPath))
-                    File.Delete(outputPath);
-                File.Move(temporary, outputPath);
+                    File.Replace(temporary, outputPath, null);
+                else
+                    File.Move(temporary, outputPath);
             }
             catch (Exception exception)
             {

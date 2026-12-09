@@ -1,0 +1,33 @@
+{
+  "slug": "fixture",
+  "title": "Scaffold fixture",
+  "fantasy": "harness copy test; not a game brief",
+  "core_verb": "none",
+  "controls": {
+    "move": "WASD or arrow keys",
+    "start": "Space or Enter",
+    "restart": "R"
+  },
+  "goal": "none",
+  "hazard": "none",
+  "hearts": 3,
+  "win": "none",
+  "lose": "none",
+  "restart": "R",
+  "screens": ["title", "play", "result"],
+  "art": "none",
+  "audio": "none",
+  "non_goals": ["no gameplay"],
+  "acceptance_ids": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7"],
+  "acceptance": [
+    { "id": "AC1", "check": "scene boot contract" },
+    { "id": "AC2", "check": "start via Space and Enter" },
+    { "id": "AC3", "check": "move via arrows and WASD" },
+    { "id": "AC4", "check": "hazard contact costs a heart" },
+    { "id": "AC5", "check": "zero hearts loses" },
+    { "id": "AC6", "check": "all cells win" },
+    { "id": "AC7", "check": "restart via R resets position, hearts and cells" }
+  ],
+  "done_when": "make verify",
+  "target_fps": 60
+}

@@ -42,9 +42,21 @@ namespace Scaffold.Tests.EditMode
             Assert.IsNotNull(pipeline, "No render pipeline asset is assigned.");
             Assert.That(pipeline.GetType().Name, Does.Contain("UniversalRenderPipelineAsset"));
 
+            var pipelinePath = AssetDatabase.GetAssetPath(pipeline);
+            Assert.IsNotEmpty(pipelinePath, "The active pipeline asset has no path.");
+
             var renderer = AssetDatabase.LoadMainAssetAtPath("Assets/Settings/Renderer2D.asset");
             Assert.IsNotNull(renderer, "Renderer2D asset is missing.");
             Assert.That(renderer.GetType().Name, Does.Contain("Renderer2D"));
+
+            var rendererGuid = Regex.Match(
+                File.ReadAllText(ProjectFile("Assets/Settings/Renderer2D.asset.meta")),
+                "guid: ([0-9a-f]{32})").Groups[1].Value;
+            Assert.IsNotEmpty(rendererGuid, "Renderer2D meta has no GUID.");
+
+            var pipelineYaml = File.ReadAllText(ProjectFile(pipelinePath));
+            Assert.That(pipelineYaml, Does.Contain(rendererGuid),
+                "The active URP asset does not reference the Renderer2D asset.");
         }
 
         [Test]

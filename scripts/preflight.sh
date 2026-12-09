@@ -76,6 +76,14 @@ printf '%s\n' "$BUILD_TARGET_PIN" >"$TMP/build_target_pin"
 printf '%s\n' "$PACKAGES_LOCK_PIN" >"$TMP/packages_lock_pin"
 printf '%s\n' "$VERSIONS_FILE" >"$TMP/versions_file"
 
+# Scaffold lock pin is compared when the scaffold exists (Phase 2+).
+SCAFFOLD_LOCK="$REPO_ROOT/scaffold/Packages/packages-lock.json"
+if [ -f "$SCAFFOLD_LOCK" ]; then
+  sha256sum "$SCAFFOLD_LOCK" >"$TMP/scaffold_lock_hash" 2>"$TMP/scaffold_lock_err" || true
+else
+  : >"$TMP/scaffold_lock_hash"
+fi
+
 CONCURRENCY_CAP="${UNITY_CONCURRENCY_CAP:-}"
 if [ -z "$CONCURRENCY_CAP" ] && [ -f "$REPO_ROOT/unity/concurrency" ]; then
   CONCURRENCY_CAP="$(tr -d '[:space:]' <"$REPO_ROOT/unity/concurrency")"
@@ -173,7 +181,8 @@ if git -C "$REPO_ROOT" rev-parse --verify HEAD >"$TMP/head.out" 2>"$TMP/head.err
 else
   printf '%s\n' "$?" >"$TMP/head.exit"
 fi
-if git -C "$REPO_ROOT" status --porcelain=v1 >"$TMP/status.out" 2>"$TMP/status.err"; then
+# Generated games/ is expected after `make new`; it stays visible to check_scope.
+if git -C "$REPO_ROOT" status --porcelain=v1 -- . ':(exclude)games' >"$TMP/status.out" 2>"$TMP/status.err"; then
   printf '0\n' >"$TMP/status.exit"
 else
   printf '%s\n' "$?" >"$TMP/status.exit"
@@ -239,6 +248,11 @@ cli_pin = read_text("cli_pin").strip()
 editor_pin = read_text("editor_pin").strip()
 build_target_pin = read_text("build_target_pin").strip()
 packages_lock_pin = read_text("packages_lock_pin").strip()
+scaffold_lock_fields = read_text("scaffold_lock_hash").strip().split()
+scaffold_lock_hash = scaffold_lock_fields[0] if scaffold_lock_fields else None
+scaffold_lock_exists = os.path.isfile(
+    os.path.join(repo_root, "scaffold", "Packages", "packages-lock.json")
+)
 concurrency_cap_raw = read_text("concurrency_cap").strip()
 try:
     concurrency_cap = int(concurrency_cap_raw) if concurrency_cap_raw else None
@@ -594,6 +608,9 @@ packages_lock_pending = packages_lock_pin == "pending-phase1"
 cli_version_match = bool(cli["version"] and cli_pin and cli["version"] == cli_pin)
 build_target_match = bool(build_target_pin == linux64_target and build_targets["pinned_target_present"])
 editor_pin_match = bool(editor_pin and editors["pinned_present"] and editors["pinned_location_exists"])
+packages_lock_match = bool(
+    not scaffold_lock_exists or (scaffold_lock_hash and packages_lock_pin == scaffold_lock_hash)
+)
 versions = {
     "file": versions_file,
     "exists": versions_exists,
@@ -611,10 +628,13 @@ versions = {
     "packages_lock": packages_lock_pin or None,
     "packages_lock_is_sha256": packages_lock_is_sha,
     "packages_lock_pending": packages_lock_pending,
+    "scaffold_lock_exists": scaffold_lock_exists,
+    "scaffold_lock_hash": scaffold_lock_hash,
+    "packages_lock_match": packages_lock_match,
     "cli_version_match": cli_version_match,
     "editor_pin_match": editor_pin_match,
     "build_target_match": build_target_match,
-    "match": bool(cli_version_match and editor_pin_match and build_target_match),
+    "match": bool(cli_version_match and editor_pin_match and build_target_match and packages_lock_match),
 }
 if not versions_exists:
     versions["error"] = "missing unity/versions.env"
@@ -706,6 +726,8 @@ if phase == 1:
         strict.append("versions_mismatch")
     if versions["packages_lock_pending"] or (versions["exists"] and not versions["packages_lock_is_sha256"]):
         strict.append("versions_packages_lock_unpinned")
+    if scaffold_lock_exists and not packages_lock_match:
+        strict.append("versions_packages_lock_mismatch")
     if missing_tools:
         strict.append("tools_missing")
     if not pipeline["ok"]:
