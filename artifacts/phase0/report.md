@@ -1,111 +1,108 @@
-# Phase 0 report
+# Phase 0.1 report
 
-Status: **GREEN**
+Status: **GREEN for Phase 1 with preconditions**
 Date: 2026-12-09
 Repo: `/home/sahil/Desktop/games/AI(games)/testing-unity`
-Initial commit: `840e3f3871bc3c233f71be774c6a19f3978bc87c` - "Phase 0: contract, hashes, archive, spike" (tree `45d76e454f408dc67d646c95e57b8cab263bdb19`).
-Follow-up commit: adds this report, the refreshed `doctor.json`, `trials/phase0/PROMPT.txt`, and a preflight warning wording fix. Identify it with `git log -1 --format=%H -- artifacts/phase0/report.md`.
 
-Status rationale: every Phase 0 deliverable exists and is hashed; `make doctor` exits 0; both recovery probes ran; the spike has 10 passes and one permitted deferral (exit 6). No project, scaffold, build, GUI, cloud project mutation, MCP call, secret, or destructive action was performed; auth/license/org checks were read-only. The old docs are untouched and archived.
+- Phase 0.1 code commit: `2912a8e817715e3257f861a65f4ca85b97716d7d` — "Phase 0.1: review fixes" (tree `cb667f7654ed5d33a5f91d81e387b0ad6a743fcd`).
+- This report is added by a follow-up commit; identify it with `git log -1 --format=%H -- artifacts/phase0/report.md`.
+- Phase 0.5 disposable project: created, probed, built, closed, removed. No project remains in the repo or in `/tmp/opencode/exit6-probe`.
 
-## Deliverables and SHA256
+The status is conditional because the strict preflight has one remaining fatal gate, `auth_session_stale`. Exit 6 and StandaloneLinux64 both passed; the trial dry-run, leak audit, hashes, and clean-tree doctor all pass.
 
-Hashes below are of the files as committed by the follow-up commit unless noted.
+## Phase 0.1 fixes
 
-| Path | SHA256 | Notes |
-|---|---|---|
-| `docs/prune-rule.md` | `f9fdd9875a86f2cdd865dcfc015d32d66a07b6977be8d03bc89ddbdd4690ba45` | H123 + D3 semantics; 2264 B |
-| `docs/prune-rule.sha256` | `bb851328fab31bd9c5aea0c2eb2046c6f77034e5c0697e67711ece0054ccccb7` | contains `f9fdd9...ba45` |
-| `docs/BUDGET` | `e2dd01608ff1a866a3b1df141b9c41f9b52a38b006262a3d8f3567b3d2ecbeec` | caps + both total rows; 1020 B |
-| `docs/BUDGET.sha256` | `3615c1c17369e4e9ba15983981f45b038d2a4288a364ae2dec3161718c672024` | contains `e2dd01...beec` |
-| `trials/arms/current/MANIFEST.sha256` | `cd8cf341c59c4411d945eaecb541b6832a65f96955e805bb89595332605c501e` | hashes all 5 archived docs |
-| `trials/arms/current/UNITY.md` | `85a43eed1138a45b6a90cde49ee656140450aff4113a664848a40dade7558acd` | byte-identical to original |
-| `trials/arms/current/unity/agent-usage.md` | `b2c094a19ef19918d82df60cf89b019cdb6a8b5481ec495de8ed6cf17d571f82` | byte-identical to original |
-| `trials/arms/current/unity/commands.md` | `9cd0cd416125a163f0573ee5ef1fccb29e7defb9fc9760603016b10ded6c7c27` | byte-identical to original |
-| `trials/arms/current/unity/environment.md` | `40734dbe2fd604dfa77090dc0f3a8cd337596b7e54a2fceb1e7e4f0be04c2424` | byte-identical to original |
-| `trials/arms/current/unity/reference-links.md` | `411c74103512a8498fb2613017781cb8d968029a9445917581bf035e50a75182` | byte-identical to original |
-| `Makefile` | `86e5e081dbb58a82adff1fc02331aea792376258bdce2e1c67ea77c9bd2cd4ae` | `help`, `doctor`, `trial` |
-| `.gitignore` | `97e411e7c5042b5b4dc2497a1980b5253cd4f20694bd0e67d50069c3b629a86b` | 4 required entries |
-| `scripts/preflight.sh` | `22048f1ca2e87f6b1626c204eb77f0f3e998ae99a6b74a2dd0ac682d9c0d84b3` | 30 s per CLI call; 3 min timebox |
-| `scripts/trial.sh` | `f984d5425f4c723994bb2100a3a4992e194a34e3f51b14ae8dbae54d45f7c39e` | pinned archive; no agent launch |
-| `scripts/probe_recovery.sh` | `d3941026483da93fb1c433a0132a112535434c06fc0435ba2ae746854ce84640` | phase 0 probes; always exit 0 |
-| `artifacts/phase0/doctor.json` | `d79e4ce886cf708a00231d37276e3e0b6e02a5022f32ed125f621e020382e6df` | post-commit snapshot: HEAD H1, dirty 3, doctor OK |
-| `artifacts/phase0/recovery.json` | `d4c8fb48ea7ac02713dde30d7598766cc42e52f2fd01a3f9f947aca263be7978` | both probes informational |
-| `artifacts/phase0/spike.json` | `da56fb39dacc9e524362afa09141f0f673df78323b3825b46f7b2c5fa8425fa3` | 10 pass, 1 deferred |
-| `trials/phase0/PROMPT.txt` | `e25991622d5d8cd298df180514b0abf1987735bfa6186113acdacceadd0e891b` | neutral prompt |
-| `trials/phase0/tarball.tar.gz` | `a8bb599b3a2dacffd4ac9ae02e8b8c1f80980bad766e5594f65bb3519ee28181` | 13481 B; pinned to H1; gitignored |
+- **Budget ledger:** `total = per_task + always-loaded prose`; `always-loaded` is AGENTS.md (450) when retained or policy.json (100) when D3 deletes AGENTS. Totals: with_AGENTS 450/3000/3450, contract 4050, overflow 4550; without_AGENTS 0/100/3000/3100, contract 3700, overflow 4200.
+- **Prune rule:** minimal = required data + AGENTS if retained; if D3 wins, minimal = D (data-only). Honest metric now uses 100 B policy always / 3,100 B per task for the D3-win case.
+- **versions.env:** four lines, pinned to CLI 1.3.0, Editor 6000.6.12f1, StandaloneLinux64, and the Phase 0.5 `packages-lock.json` hash.
+- **PII:** `unity/environment.md` now says "signed-in account (redacted)"; archive copy updated; archive manifest regenerated from inside `trials/arms/current`.
+- **Preflight:** `--phase 1` strict mode adds auth freshness, license, pinned Editor/location, Linux64 support/target, doctor checks, xdpyinfo, loopback Pipeline, versions.env, tools, disk-cap, and clean-tree gates.
+- **Hashes:** `make check-hashes` verifies BUDGET, prune-rule, and the archive manifest; `make doctor` depends on it.
+- **Artifacts:** `artifacts/` and `trials/phase0/` are ignored. Doctor writes ignored JSON; `make doctor` leaves `git status --porcelain` empty.
+- **Trial harness:** pinned agent-surface tarball, neutral prompt, controlled `env -i`, fresh seeded HOME, network namespace with loopback only, transcript, stalls, leak audit, manifest; dry-run default, `--agent` optional.
+- **Recovery:** phase 0 note corrected to `EDITOR_NOT_RUNNING`; phase 1 implements fence/8/15/18/Safe Mode probe intents and sets `contract_trigger` only after preflight green + scaffold.
+- **Phase 0.5:** exit-6 and one StandaloneLinux64 build executed in a disposable project, then closed and deleted.
 
-`sha256sum -c docs/prune-rule.sha256`, `sha256sum -c docs/BUDGET.sha256`, and `sha256sum -c trials/arms/current/MANIFEST.sha256` all passed. The original `UNITY.md` and `unity/*.md` hashes match the archive manifest exactly.
+## Key hashes
 
-## Commands and exit codes
+| Artifact | SHA256 |
+|---|---|
+| `docs/BUDGET` | `305d9ca93317dbe0d867e7ede5374bc1509869fa896d5471562f6ad217e2ed7c` |
+| `docs/prune-rule.md` | `639e9db9423955b13af98caf2c8181081e2d55413387fdcda75423256c7c93b8` |
+| `trials/arms/current/MANIFEST.sha256` | `e0a2499a08e63fd9d535cff6a37ef7a1d204284aa67ade87a61fcd3dcc1583a0` |
+| `unity/versions.env` | `718872c1e0915054c83837e98ae9081e3d6bb3fb903b0c18bafe500ec7e498e0` |
+| `specs/pilot0.json` | `a5d43ed9e79f0261659e3529d7f4bc9beb707f4846b730aa3434111e97ace861` |
+| `scripts/preflight.sh` | `adbd2c1f16f7ae02627b8035c986b1fcbdc57f261286f6a6c586de5ac9c47042` |
+| `scripts/trial.sh` | `dd0512c2eb5cf3731e14f273cac68c6e60b9dc85469a113b78de837809107556` |
+| `scripts/probe_recovery.sh` | `c600f8a07f13d85deeec83fac40d0004e4847d82ac4679824115add776d8b73e` |
+| `Makefile` | `8d52e8cb32ddf3cd70de16ece180231260159f2c710ee724b0a7bab994cdefd3` |
+| `.gitignore` | `c74a8fbe1077a6fde4991d57d543e67fb50d61303da9b59e49ca5debe0a60bf2` |
+| `trials/phase0/tarball.tar.gz` | `33437e9d554faba57b288fc89f5b102d830f87e16b122b678a178a5bf1f9c271` (3691 B) |
+| `trials/phase0/PROMPT.txt` | `75e82a5c889ac3e0b6dd4762fbe54bf298ebfa80d89586a8796feea929bee6ae` |
+| `trials/phase0/transcript.jsonl` | `2e0a3203c65cbcedefc3b9297a172ad832adb6741346a369ea5bce9a2e6d14da` |
+| `trials/phase0/controlled-env.json` | `498b0de78fa199217d113f4a62d2efcfd092f755c3d22907700a2c912e803cdf` |
+| `trials/phase0/stalls.json` | `c207902e0f0fde1439098f1fb782cd756e0c0e996258615dd0fb476c94794db8` |
+| `trials/phase0/leak-audit.json` | `738f5d554f927a89adaafb3bb817d415301391cc4eff789f0d5c300b54967950` |
+| `trials/phase0/manifest.sha256` | `06ca3b2f44f1f266d1948753526911a14c1a1faa4da1255a0a5b4f81a126ef4f` |
 
-### Spike and recovery probes
+Archive files verify from inside `trials/arms/current`; `unity/environment.md` is `34964f85917152f2931366b8d942c2f2866af8c065dc7ce50952eed64ce0143d`. The original docs remain in place and match the archive.
 
-| Command | Exit | Result |
-|---|---:|---|
-| `unity --version` | 0 | `1.3.0` |
-| `unity auth status --format json` | 0 | logged in; `sessionState=stale`; oauth/keyring |
-| `unity editors --format json` | 0 | 5 known versions; pinned `6000.6.12f1` present with a binary location |
-| `printenv DISPLAY` | 0 | `:0` |
-| `test -d <Editor>/Data/PlaybackEngines/LinuxStandaloneSupport` | 0 | present |
-| `xdpyinfo -display :0` | 0 | X.Org 21.1.11; display usable |
-| `unity doctor --format json` | 0 | 5 checks pass, `fex-emu=info` |
-| `unity license status --format json` | 0 | active; Unity Personal + Asset Store assigned |
-| `unity license --help` | 0 | `status`, `activate`, `return`, `server` listed; fallback not needed |
-| `unity build --list-targets --format json` | 0 | 23 targets; `StandaloneLinux64` is zero-code; works without a project |
-| `unity modules 6000.6.12f1 --format json` | 0 | 17 modules; `linux-il2cpp` and `linux-server` not installed |
-| `unity preflight --format json` | 0 | supplemental: license active, terms accepted, 1 installed Editor |
-| `unity command --format json` (no Editor) | **12** | expected `EDITOR_NOT_RUNNING`; informational |
-| `unity status --project-path /tmp/opencode/nonexistent --format json` | **12** | `STATUS_NO_INSTANCES`; informational |
-| exit-6 trigger | not run | deferred to Phase 1: needs a project + open Editor |
+## Phase 0.5 results
 
-Per-command durations were 2-2622 ms; the whole spike took about 10 s of command time, well inside the 10-minute box. Raw outputs were captured in `/tmp/opencode/spike-raw` (transient, not committed).
+Project: `/tmp/opencode/exit6-probe`, Editor 6000.6.12f1, Pipeline 1.0.1 installed at create, `--no-cloud`, 1,278,209,061 bytes, 500 package-lock lines, `packages-lock.json` sha256 `db33b12059ac0341b73281dfd888e8e8275148134c753e3e74507dde9c744058`.
 
-### Phase 0 harness runs
+| Step | Result | Time |
+|---|---|---:|
+| `unity projects create ... --no-cloud` | exit 0 | 135 s |
+| `unity open ... --batchmode --until-ready` | exit 0, ready | 98 s |
+| `unity test <project> --mode EditMode` while Editor PID 294358 open | **exit 6**, `COMMAND_FAILED`: project already open in Editor | 1 s |
+| `unity close` | exit 0, graceful | 14 s |
+| `unity build --target StandaloneLinux64` | exit 0, output 104,082,898 B, binary sha256 `acca1b8568202670d3dba8f06c2fc82be8e7d33b9674655ab3d6fbb4dd0eae59` | 153 s |
 
-| Command | Exit | Result |
-|---|---:|---|
-| `make help` | 0 | 3 targets listed |
-| `bash -n` on `scripts/preflight.sh`, `scripts/trial.sh`, `scripts/probe_recovery.sh` (3 runs) | 0 | syntax ok in all three |
-| `make doctor` (pre-commit) | 0 | OK; auth stale + dirty tree warnings |
-| `bash scripts/probe_recovery.sh --phase 0` | 0 | `recovery.json` written; probes 12/12 |
-| `bash scripts/trial.sh` (pre-commit) | **1** | expected: "no HEAD commit"; no partial output |
-| `git commit -m "Phase 0: contract, hashes, archive, spike"` | 0 | H1 `840e3f3...`; 23 files |
-| `make trial` (post-commit) | 0 | tarball pinned to H1; prompt written |
-| `make doctor` (post-commit H1; run twice, warning wording fixed between runs) | 0 | OK; HEAD H1, dirty 3 (generated/updated files) |
-| `sha256sum -c docs/prune-rule.sha256`, `-c docs/BUDGET.sha256`, `-c trials/arms/current/MANIFEST.sha256` | 0 | all OK |
+Total disposable-project time was about 401 s, inside the 30-minute box. Build log had only benign shutdown lines (`Curl error 42` on abort and `debugger-agent: Unable to listen on 36`); hard build errors were zero. Evidence is in `artifacts/phase0.5/linux64.json`, `artifacts/phase0.5/exit6.json`, and `artifacts/phase0.5/phase0.5.json` (ignored by git).
 
-## Spike results
+Cleanup: `unity projects remove` exit 0; project directory and 100 MB build output deleted; `unity status` exits 12 with no instances; no Unity process remained. The v9 split-verify assumption now has evidence: `unity test` on the same project while an Editor holds it open returns exit 6, so verify must close the Editor or use an isolated copy before testing.
 
-- CLI/auth/license/display: all healthy. The only non-green signal is `sessionState=stale`; no re-auth was attempted because that could prompt.
-- License: `active=true`; Unity Personal and Asset Store assigned; Editor 6000.6.12f1 terms accepted.
-- Display: `DISPLAY=:0`, X socket present, `xdpyinfo` succeeds. No GUI was opened.
-- Editors: `unity editors` lists 5 known versions but only `6000.6.12f1` has a location; `unity preflight`/`doctor` report one installed Editor. The pinned entry and binary exist.
-- Linux64: `StandaloneLinux64` is a zero-code target and `PlaybackEngines/LinuxStandaloneSupport` exists. `linux-il2cpp` and `linux-server` are not installed, so the Mono Linux target is the expected path; this remains unproven until a real build in Phase 1/2.
-- Exit 6: not proven. `unity --help` defines it as `COMMAND_FAILED` (generic). No non-destructive trigger exists without a project; no project was created.
+## Acceptance tests
 
-## Probe results
+| # | Test | Result |
+|---:|---|---|
+| 1 | BUDGET sums | **PASS**: with 450/3000/3450, 4050, 4550; without 0/100/3000/3100, 3700, 4200; policy is the always-loaded prose after D3. |
+| 2 | Hash files + archive manifest | **PASS**: `sha256sum -c` for BUDGET, prune-rule, and `cd trials/arms/current && sha256sum -c MANIFEST.sha256`. |
+| 3 | Strict preflight | **PASS with invocation note**: direct `scripts/preflight.sh --phase 1` exits 1 on stale auth; `make doctor PHASE=1` exits 2 (make wraps the 1). Missing pinned Editor and `DISPLAY=:99` copies each exit 1. Literal `make doctor --phase 1` is rejected by GNU make itself (exit 2, unknown option) before the recipe; use `PHASE=1` or `make doctor-phase1`. |
+| 4 | Doctor clean tree | **PASS**: `make doctor` exit 0, `git status --porcelain` empty. |
+| 5 | Tarball exclusions/PII | **PASS**: 10 entries; no `docs/`, `artifacts/`, `trials/`, `refs/`, `.git`; no PII in names or extracted contents; `specs/pilot0.json` included. |
+| 6 | Trial dry-run outputs | **PASS**: tarball, prompt, transcript, stalls, leak audit, controlled-env JSON, manifest; manifest verifies; leak audit `pass`; no agent launched. |
+| 7 | Phase 0.5 exit 6 + Linux64 | **PASS**: exit 6 with `COMMAND_FAILED`; build exit 0, binary hash recorded. |
+| 8 | versions.env | **PASS**: 4 lines, CLI/Editor/target match, packages lock pinned to the Phase 0.5 hash. |
 
-- (a) `unity command --format json` with no Editor: exit 12, `EDITOR_NOT_RUNNING`. Expected, informational.
-- (b) `unity status --project-path /tmp/opencode/nonexistent --format json`: exit 12, `STATUS_NO_INSTANCES`. Recorded, no expected value. With no Editor running, an existing and a nonexistent path return the same code, so the wrong-path distinction is deferred to Phase 1.
-- Both are stored with `status: informational` in `artifacts/phase0/recovery.json`; the script exits 0.
+## Trial harness detail
+
+- Revision pinned to `2912a8e817715e3257f861a65f4ca85b97716d7d`; tarball has 10 entries: `UNITY.md`, four `unity/*.md`, `unity/versions.env`, `specs/pilot0.json`, and directories.
+- Makefile is intentionally omitted: its targets depend on harness scripts excluded from the agent surface, and Pilot 0 needs only the docs + spec.
+- Controlled env: `env -i` with HOME/PATH/DISPLAY/XAUTHORITY/XDG_RUNTIME_DIR/DBUS_SESSION_BUS_ADDRESS/TMPDIR/LANG; fresh HOME seeded with accounts.db, editor target/install config, keyrings, and Unity terms; no global skills, OptMem, or parent-session variables.
+- Checkout: the agent executes inside the extracted pinned tarball (`extract/repo`), not the host repo; `pwd` in the `--agent` smoke test confirmed only UNITY.md, specs, and unity are visible.
+- Network isolation: `unshare -Urn` with loopback up (`unshare-net-loopback`). Inside it, `unity --version` exits 0 and `unity auth status` exits 0 with `loggedIn=true`, `sessionState=stale`.
+- `--agent 'echo agent-ok'` smoke test exited 0 and produced stdout/agent_end transcript events; the final run is the dry-run, so no real pilot was launched.
+- Leak audit rejects forbidden prefixes and content matching account/PII patterns; tarball and extract are clean. The literal audit pattern lives only in `scripts/trial.sh`, which is not in the tarball.
 
 ## Deviations, limitations, and notes
 
-1. **Two commits.** H1 is the required initial commit and contains every deliverable except this report. A report cannot contain the hash of the commit that contains it, and the trial tarball can only be pinned after a commit, so a follow-up commit adds this report, `PROMPT.txt`, the post-commit `doctor.json`, and a preflight warning wording fix. H1 content is otherwise final.
-2. **Doctor snapshot is pre-commit of the follow-up commit.** It records HEAD H1, branch `main`, and 3 dirty entries (`trials/phase0/`, `doctor.json`, `preflight.sh`). That is the honest state at capture time; the final tree is clean after the follow-up commit (tarball is ignored).
-3. **`unity editors` count is not install proof.** It lists 5 versions, 1 installed. `doctor.json` therefore checks the pinned location, not just `total > 0`.
-4. **Auth email omitted.** `auth status` exposes an email; artifacts record only `loggedIn`, `sessionState`, `mode`, and `credentialSource` to avoid copying personal data.
-5. **Trial harness is Phase 0-minimal.** It pins HEAD and writes a neutral prompt; it does not yet provide the controlled `env -i`, fresh HOME, transcript, stall log, or leak audit required in Phase 1.
-6. **No scaffold, project, build, GUI, cloud project mutation, MCP call, or secret.** `trials/arms/current/` is a byte-identical copy; the old docs remain in place.
-7. **Exit 6 and the phase-1 recovery probes are unproven.** Both were explicitly deferred by the Phase 0 instructions.
+1. **Literal `make doctor --phase 1` is not valid GNU make syntax.** Options beginning with `--` are parsed by make before the Makefile. Supported equivalents are `make doctor PHASE=1`, `make doctor-phase1`, or `bash scripts/preflight.sh --phase 1`.
+2. **Stale auth is the one failing strict gate.** `unity auth login` opens a browser and was not run; re-authentication is a Phase 1 entry condition.
+3. **Linux64 launch was not tested.** Phase 0.5 scope was one build; the binary and provenance are recorded, but 60 s launch/frame/p95 evidence remains for Phase 1/2.
+4. **Phase 1 recovery probes are implemented but not executed.** Preflight is not green and there is no scaffold, so status is `deferred`, `contract_trigger=false`, and five probes are skipped with planned commands.
+5. **Exit 6 is a real lockout, not a test failure.** The open-Editor test confirms the CLI returns `COMMAND_FAILED`; verify must close or isolate the Editor first.
+6. **Artifacts are ignored.** `artifacts/phase0.5/*.json` and trial outputs remain on disk but are not committed, which is required for a clean doctor tree. This report stays tracked because it was already tracked.
+7. **The trial tarball content is pinned to the code commit, not this report commit.** Re-running `make trial` repoints to HEAD; the recorded hash is the dry-run against the Phase 0.1 code commit.
 
-## Phase 1 readiness
+## Phase 1 entry conditions
 
-GREEN for starting Pilot 0, with three watch items:
+1. **Re-auth** with `unity auth login` so `sessionState` is not `stale`; `make doctor PHASE=1` must exit 0 with a clean tree.
+2. **Start Pilot 0** with the pinned tarball and dry-run harness (`scripts/trial.sh --agent <agent>`), then collect the real transcript/stall file and run the leak audit.
+3. **Keep the repo free of a project/scaffold.** Pilot 0 uses the current docs + `specs/pilot0.json`; scaffold arrives in Phase 2.
+4. **Do not run `unity test` on a project that the same Editor holds open.** Close it first or use an isolated copy; exit 6 is proven.
+5. **Before release acceptance:** run a StandaloneLinux64 launch smoke test (60 s/frames) and capture p95; the build-only result is not runtime proof.
+6. **Real Phase 1 probes:** fence, exit 8/15/18, and Safe Mode only after preflight green + scaffold; `contract_trigger` stays false until then.
 
-1. **Stale auth session.** The CLI reports `loggedIn=true` but `sessionState=stale`. An isolated `env -i` run with a fresh HOME may hit a sign-in or license prompt, which violates the contract. Pre-warm/re-auth and verify inside the controlled env before the pilot; treat any prompt as a blocked run.
-2. **Linux64 build is unproven.** The Mono playback engine directory exists and `StandaloneLinux64` is listed, but no project build has run and `linux-il2cpp`/`linux-server` are absent. Validate one real StandaloneLinux64 build early in Phase 1/2 and record its p95/launch evidence; do not rely on the `unity editors` module field.
-3. **Trial isolation and exit-6 evidence are incomplete by design.** Phase 1 must extend `scripts/trial.sh` with the controlled environment, transcript, stall log, and leak audit, and must earn the exit-6/fence/8/15/18 probes with a project + open Editor. Until then, Phase 0 proves the contract surface only.
-
-Positive readiness: `make doctor` exits 0; the pinned Editor and display work; 241 GiB free (>=80 GiB); one tarball at H1 reproduces the current docs; the archive/hash chain verifies.
+Remaining blockers: stale auth; literal make-option mismatch; Linux64 runtime launch evidence; real Phase 1 probe execution.
