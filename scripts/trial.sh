@@ -112,11 +112,17 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# Seed a fresh HOME with only CLI auth/editor config, keyring, and terms.
-mkdir -p "$TRIAL_HOME/.config/unityhub" "$TRIAL_HOME/.local/share"
+# Seed a fresh HOME with only CLI auth/editor config, keyring, terms, and the
+# agent provider config/key needed to reach the model endpoint.
+mkdir -p "$TRIAL_HOME/.config/unityhub" "$TRIAL_HOME/.local/share" "$TRIAL_HOME/.config/opencode"
 for name in accounts.db accounts.db-shm accounts.db-wal cli-editor-targets.json cli-install.json user-settings.json; do
   if [ -e "$HOME/.config/unityhub/$name" ]; then
     cp -a "$HOME/.config/unityhub/$name" "$TRIAL_HOME/.config/unityhub/$name"
+  fi
+done
+for name in opencode.jsonc opendesign-key; do
+  if [ -e "$HOME/.config/opencode/$name" ]; then
+    cp -a "$HOME/.config/opencode/$name" "$TRIAL_HOME/.config/opencode/$name"
   fi
 done
 if [ -d "$HOME/.config/unityhub/external-modules" ]; then
@@ -182,14 +188,18 @@ cp "$RAW_TARBALL" "$CANONICAL_TARBALL"
 
 cat >"$PROMPT" <<'EOF'
 You are in a docs-only checkout containing UNITY.md, unity/*.md, and
-specs/pilot0.json. Build the 60-second playable vertical slice described there:
-move, collect five cells, avoid the hazard, win or lose, and restart.
+specs/pilot0.json.
 
-There is no `make verify` yet. Done means a human can play the slice for 60 seconds
-without errors; tests and verify arrive after the scaffold.
+Attempt the 60-second vertical slice described there: move, collect five
+cells, avoid the hazard, win or lose, and restart. There is no `make verify`
+yet; this is a baseline attempt, not an acceptance run.
+
+Record every missing gate, ambiguity, and stall in your transcript. Do not
+claim done; stop at 30-45 minutes or when blocked. Leave the slice runnable
+and inspectable if you get that far.
 
 Work autonomously. Do not modify existing documentation, and do not use cloud
-services or MCP servers. When you finish, leave the slice runnable and inspectable.
+services or MCP servers.
 EOF
 
 # Leak audit: docs-only scope, forbidden planning paths, PII, and skills.
