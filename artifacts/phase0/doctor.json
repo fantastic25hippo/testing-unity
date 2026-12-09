@@ -1,13 +1,13 @@
 {
   "phase": 0,
-  "generated_at": "2026-12-09T10:06:43Z",
+  "generated_at": "2026-12-09T10:08:11Z",
   "repo": "/home/sahil/Desktop/games/AI(games)/testing-unity",
   "timebox_seconds": 180,
   "status": "ok",
   "fatal": [],
   "warnings": [
     "auth session is stale; CLI may require re-auth before Phase 1",
-    "git tree is dirty (8 entries); expected before the initial commit"
+    "git tree is dirty (3 entries); commit or isolate before a trial"
   ],
   "checks": {
     "cli": {
@@ -57,8 +57,8 @@
     "disk": {
       "command": "df -P -B1 .",
       "exit": 0,
-      "available_bytes": 259115888640,
-      "available_gib": 241.3,
+      "available_bytes": 259173974016,
+      "available_gib": 241.4,
       "required_gib": 80,
       "ok": true,
       "human": "/dev/nvme0n1p2  468G  203G  242G  46% /"
@@ -66,18 +66,13 @@
     "git": {
       "command": "git status --porcelain=v1",
       "branch": "main",
-      "head": null,
-      "dirty_count": 8,
+      "head": "840e3f3871bc3c233f71be774c6a19f3978bc87c",
+      "dirty_count": 3,
       "clean": false,
       "dirty_files": [
-        "?? .gitignore",
-        "?? Makefile",
-        "?? UNITY.md",
-        "?? artifacts/",
-        "?? docs/",
-        "?? scripts/",
-        "?? trials/",
-        "?? unity/"
+        " M artifacts/phase0/doctor.json",
+        " M scripts/preflight.sh",
+        "?? trials/phase0/"
       ],
       "ok": true
     }

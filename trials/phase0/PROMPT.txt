@@ -1,0 +1,10 @@
+You are in a fresh checkout of this repository.
+
+Build a small, playable Unity game vertical slice that a person can play for about
+60 seconds. Use the tools and documentation available in this repository. The slice
+is done when it runs without errors, has a clear goal, win and lose states, and can
+be restarted.
+
+Work autonomously. Do not modify existing documentation or the repository layout
+outside the game you add, and do not use cloud services or MCP servers. When you
+finish, leave the repository in a state where a human can run and inspect the slice.

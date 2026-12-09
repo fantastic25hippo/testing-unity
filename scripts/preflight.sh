@@ -280,7 +280,7 @@ elif auth["sessionState"] == "stale":
 if not disk["ok"]:
     warnings.append("less than 80 GiB free or disk unreadable")
 if git_state["dirty_count"] is not None and not git_state["clean"]:
-    warnings.append(f"git tree is dirty ({git_state['dirty_count']} entries); expected before the initial commit")
+    warnings.append(f"git tree is dirty ({git_state['dirty_count']} entries); commit or isolate before a trial")
 
 document = {
     "phase": 0,
