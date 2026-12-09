@@ -10,3 +10,8 @@ trials/phase0/
 # Python cache
 __pycache__/
 *.pyc
+
+# Unity editor-local state
+UserSettings/
+*.csproj
+*.sln

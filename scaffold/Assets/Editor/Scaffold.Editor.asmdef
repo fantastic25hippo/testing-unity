@@ -1,0 +1,22 @@
+{
+  "name": "Scaffold.Editor",
+  "rootNamespace": "Scaffold.Editor",
+  "references": [
+    "Scaffold.Runtime",
+    "Unity.Pipeline.Attributes",
+    "Unity.InputSystem",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Universal.2D.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
