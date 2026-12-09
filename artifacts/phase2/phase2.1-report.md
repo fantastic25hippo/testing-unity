@@ -36,8 +36,10 @@ rounds. The accepted fixes applied here:
 - **Config C2** checks the resolved active URP asset actually references `Renderer2D`.
 - **Watchdog.** Visible recurring task `aut_25c7498b40018V2w2fvYtn1Hlk` runs `scripts/watchdog.sh`
   every 15 minutes, read-only, logging worktree/process deviations. A one-shot proof task
-  `aut_25c7498b0001vSbHz7x1Jz292U` was used to confirm the scheduler executes the quoted path.
-  The 2.1 build period itself had no watchdog; that gap is disclosed, not backdated.
+  `aut_25c7498b0001vSbHz7x1Jz292U` fired once at 20:18:54Z to confirm the scheduler executes the
+  quoted path; the recurring task is active and due 20:32:54Z. The 19:51Z/20:00Z lines are manual
+  post-audit snapshots; the 2.1 build period had no scheduled 15-minute watchdog. That gap is
+  disclosed, not backdated.
 - **Logs are redacted.** The committed test logs contain `-accessToken`/`-hubSessionId` flags
   with their values replaced by `[REDACTED]`; evidence hashes were regenerated before commit.
 
@@ -68,7 +70,7 @@ rounds. The accepted fixes applied here:
 | `make new` | `make new SLUG=fixture` | 71 files, source 70 + spec, hash match, mode 444, no Library/Builds, game manifest verifies | `artifacts/phase2/makenew.txt` |
 | `make new` refusal | `make new SLUG=pilot0` | exit 2: AC1 divergence, no destination | `artifacts/phase2/makenew-pilot0.txt` |
 | Hashes | `make check-hashes` | docs + scaffold + evidence + lock + logs pass | `artifacts/phase2/MANIFEST.sha256` |
-| Watchdog | scheduled shell | proof + recurring tasks active; snapshots logged, no deviation | `artifacts/phase2/watchdog-2.1.log` |
+| Watchdog | scheduled shell | one-shot fired 20:18:54Z; recurring active; manual snapshots 19:51/20:00Z | `artifacts/phase2/watchdog-2.1.log` |
 
 PlayMode per-test: AC1 Passed; AC2–AC7 Failed with `Space must start the run`, because the
 scaffold's `Update` is deliberately empty. This is the intended empty-scaffold state; `make
@@ -102,11 +104,13 @@ specs/fixture.json          6f1de3b6e994e45e794fd0f22eff70172890ac1a2ff8f0cd6180
 - No build, player smoke, p95 threshold, six native captures, or fault 8/8: those are 2.2.
 - Template integrity is copy-time-only until 2.2 `check_trace` re-hashes.
 - CLI auth session is stale; license is active; Phase 1 strict preflight still needs re-auth.
-- 2.1 ran without a 15-minute watchdog record; the forward watchdog starts now.
+- 2.1 ran without a scheduled 15-minute watchdog record: only manual post-audit snapshots exist
+  (19:51/20:00Z); the first scheduled proof fired 20:18:54Z. The historical gap is disclosed.
 - Rollback: stop agents/Unity, `git reset --hard pre-phase2`, then
   `rm -rf scaffold/ games/ Library/ Builds/ artifacts/phase2/`; reset also deletes the tracked
   report/baseline. `git tag -d pre-phase2` removes the tag.
 - No remote push.
 
-This commit is the post-audit fix commit; the five reviewers' post-fix verification round is
-recorded in `artifacts/phase2/review-ledger.md`.
+The gate fix commit is `ec671e5`; the five reviewers' post-fix and re-check rounds are recorded
+in `artifacts/phase2/review-ledger.md`. A local-only token copy remains in harness checkpoint
+refs and reflog; rotate the Unity Hub token before any mirror/bundle, or never push those refs.

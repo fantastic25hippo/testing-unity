@@ -261,3 +261,39 @@ post-commit log line. Security: committed test logs contain `-accessToken`/`-hub
 
 Round 5 result: 4/5 ACCEPT, R5 CHANGES on watchdog + redaction. Fixing both in an amended fix
 commit, then round 6 focused re-check.
+
+### Round 6 — amended `ec671e5`
+
+**R1 — be-superintelligent — VERDICT: ACCEPT**
+Tokens absent from HEAD/ancestry; proof watchdog fired at 20:18:54Z, recurring active; manifest
+14 entries tracked; F01–F18 pass; report/ledger match. Note: pre-redaction blobs remain only in
+harness-local `refs/t3/orchestration-v2/checkpoints/*`, not branch-reachable; avoid mirror/bundle.
+
+**R2 — be-delusional — VERDICT: ACCEPT**
+Redaction, automation proof, watchdog log, evidence hashes and F01–F18 pass. Note: old token
+also existed in ignored `artifacts/phase0.5/build.log` and checkpoint refs; local build.log was
+redacted (not tracked); rotate the Unity token and never mirror/bundle the checkpoint refs.
+
+**R5 — earn-your-tokens — VERDICT: ACCEPT**
+Token grep clean on reachable history; watchdog proof fired and recurring active; manifest 14/14
+tracked and hashed; code byte-identical to 517e88e; B10 closed. Hygiene: rotate token; never
+push/mirror amended-away or checkpoint refs.
+
+**R3 — be-ambitious — VERDICT: ACCEPT**
+Redaction, automation proof, hashes, F01–F18 and report/ledger match; only C04 and the two 2.2
+test risks remain deferred. Ledger is dirty from concurrent round-6 appends; HEAD clean.
+
+**R4 — move-37 — VERDICT: CHANGES**
+F01–F18, automation, hashes and claims PASS. Open:
+- SEC-1: raw token survives only in harness-local checkpoint refs/reflog + ignored
+  `artifacts/phase0.5/build.log`; the build log is now redacted. Checkpoint refs are
+  harness-owned and not branch-reachable; the real fix is rotating the Unity Hub token.
+- W-1: report wording said 2.1 had no watchdog while manual snapshots exist; fixed to
+  “no scheduled 15-minute record; manual snapshots + one-shot proof at 20:18:54Z; recurring
+  due 20:32:54Z.”
+
+Round 6 result: 4/5 ACCEPT, R4 CHANGES only on SEC-1/W-1. W-1 fixed; SEC-1 is owner rotation.
+
+### Round 7 — final focused re-check
+
+Awaiting five one-line verdicts on the amended docs and SEC-1 owner disclosure.
