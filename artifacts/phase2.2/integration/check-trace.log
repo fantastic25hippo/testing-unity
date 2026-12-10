@@ -1,0 +1,9 @@
+check_trace: FAIL
+  [ac-pass] test-run result is 'Failed(Child)', expected 'Passed'
+  [ac-pass] AC2 (AC2_StartEntersPlayingOnce) result 'Failed', expected 'Passed'
+  [ac-pass] AC3 (AC3_MoveInputChangesPlayerPosition) result 'Failed', expected 'Passed'
+  [ac-pass] AC4 (AC4_HazardContactCostsHearts) result 'Failed', expected 'Passed'
+  [ac-pass] AC5 (AC5_ZeroHeartsLoses) result 'Failed', expected 'Passed'
+  [ac-pass] AC6 (AC6_AllCellsWin) result 'Failed', expected 'Passed'
+  [ac-pass] AC7 (AC7_RestartResetsTheRun) result 'Failed', expected 'Passed'
+make: *** [Makefile:78: check_trace] Error 1

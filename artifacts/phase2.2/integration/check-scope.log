@@ -1,0 +1,2 @@
+GATE S1 FAIL: check_scope: out-of-scope ignored file: artifacts/phase0.2/auth-login.json (only games/fixture/** may change; harness is frozen at f23d27c45b20a27b38b657b3ea4e5ba24d5909f7)
+make: *** [Makefile:85: check_scope] Error 1

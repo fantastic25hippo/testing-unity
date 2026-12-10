@@ -1,0 +1,25 @@
+check_evidence: FAIL
+  [layout] missing evidence file build/build.json
+  [layout] missing evidence file build/build.log
+  [layout] missing evidence file build/build-response.json
+  [layout] missing evidence file build/provenance.json
+  [layout] missing evidence file build/artifact.json
+  [layout] missing evidence file play/play.json
+  [layout] missing evidence file play/captures.json
+  [layout] missing evidence file play/live.json
+  [layout] missing evidence file play/runprobe.json
+  [layout] missing evidence file play/clip.mp4
+  [layout] missing evidence file smoke/run1.json
+  [layout] missing evidence file smoke/run2.json
+  [layout] missing evidence file smoke/run3.json
+  [layout] missing evidence file smoke/run1.meta.json
+  [layout] missing evidence file smoke/run2.meta.json
+  [layout] missing evidence file smoke/run3.meta.json
+  [layout] missing evidence file smoke/smoke.json
+  [layout] missing capture play/captures/title.png
+  [layout] missing capture play/captures/play.png
+  [layout] missing capture play/captures/win.png
+  [layout] missing capture play/captures/lose.png
+  [layout] missing capture play/captures/restart_play.png
+  [layout] missing capture play/captures/restart.png
+make: *** [Makefile:100: check_evidence] Error 1

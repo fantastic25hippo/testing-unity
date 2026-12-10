@@ -1,0 +1,18 @@
+GATE PASS: baseline accepts fixture via check_trace
+GATE PASS: baseline accepts fixture via check_toolchain
+GATE PASS: baseline accepts fixture via check_evidence
+GATE PASS: baseline accepts fixture via check_spec
+GATE PASS: baseline accepts fixture via check_quality
+GATE S1 PASS: check_trace rejects zero_tests (exit 1)
+GATE S1 PASS: check_trace rejects missing_ac_scenario (exit 1)
+GATE S4 PASS: check_toolchain rejects legacy_input_mode (exit 1)
+GATE S6 PASS: check_trace rejects no_input_fixture (exit 1)
+GATE S3 PASS: check_evidence rejects upscaled_capture (exit 1)
+GATE S8 PASS: check_evidence rejects self_reported_fps (exit 1)
+GATE S13 PASS: check_evidence rejects stray_restart (exit 1)
+GATE S11 PASS: check_spec rejects missing_target_platform (exit 1)
+GATE S1 PASS: check_scope rejects out_of_scope_edit
+GATE S1 PASS: check_scope rejects untracked_out_of_scope
+GATE S1 PASS: check_scope rejects ignored_out_of_scope
+fault_accept: 8/8 -> /home/sahil/Desktop/games/AI(games)/testing-unity/unity/faults.accepted.json
+fault_accept: commit unity/faults.accepted.json before running make verify
