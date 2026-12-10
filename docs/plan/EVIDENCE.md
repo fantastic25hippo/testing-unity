@@ -59,11 +59,36 @@ tracked; Phase 2.2 is not built.
   `artifacts/phase0.5/build.log` (also redacted). **Owner action: rotate the Unity Hub
   token; never push/mirror checkpoint refs or force-add that ignored log.**
 
-### 2.2 — not built
+### 2.2 — done, five-branch gate, 5/5 final ACCEPT
 
-`verify`, `play_verify`, `smoke_player`, checkers, spec/quality schemas, fault 8/8 and
-the empty-scaffold failure matrix are pending. See `HANDOFF.md` for the exact scope and
-exit criteria.
+- Stage freeze: `956256b` (report/integration evidence/live manifest). Merge `b36cf49`;
+  fault acceptance `f23d27c`.
+- Final synchronized critic round: **5/5 ACCEPT**.
+  - A core `894866a` — `be-superintelligent` — `2.2-BR-A-RF`
+  - B play `4826b35` — `be-ambitious` — `2.2-BR-B-RF`
+  - C smoke `de29dab` — `earn-your-tokens` — `2.2-BR-C-RF`
+  - D data `3eeccf5` — `be-delusional` — `2.2-BR-D-RF`
+  - E scope/faults `529b9a7` — `move-37` — `2.2-BR-E-RF`
+- Actual canonical player: executable `acca1b85…`, tree `63f5f7ce…`, 183 files, source
+  `ae87482` / code `38c585a`, boot GUID `f5ef2da0…`; preserved at
+  `/tmp/opencode/phase2.2-core-player-38c585a-actual/fixture`. No normalization; retired
+  `82a878ad…`, `924f4e50…`, `462213…` are stale/superseded only.
+- Tracked evidence under `artifacts/phase2.2/`:
+  - `REPORT.md` — scope, branch table, integrated gates, limits, rollback/security
+  - `review-ledger.md` — every branch/fix/final-round verdict and the final 5/5
+  - `MANIFEST.sha256` — 235 live entries; `make check-hashes` verifies tracked status
+  - `core/`, `checkers/`, `play/`, `smoke/`, `faults/`, `integration/` — branch and
+    integrated evidence/logs
+  - `unity/faults.accepted.json` — committed 8/8 acceptance, hash `31e7566c…`
+- Integrated gates: empty-scaffold `make verify` exits 2 at S1 test (EditMode 5/5,
+  PlayMode 1/7 with AC2–AC7 red as required); `check_docs`, `check_toolchain`,
+  `check_spec`, `check_quality` pass; `check_trace`/`check_evidence` fail as expected on
+  the empty scaffold; `check_scope` passes on a clean trial checkout; `fault_accept`
+  8/8; `make check-hashes` 0.
+- Limits: six native state captures and real win/lose/restart require Phase 3 gameplay;
+  the 30 fps 33.35 ms measurement-rounding exception is owner-signed; the
+  development-repo `check_scope` ignored Phase 0 exception is owner-accepted, with the
+  clean-trial-checkout proof. No push; token rotation remains an owner action.
 
 ### Rolled-back Phase 2 reference
 
@@ -81,10 +106,13 @@ exit criteria.
 - `reviews/phase1.1-review.md`
 - `reviews/phase2-review.md` (pre-rebuild)
 - `reviews/phase2.1-review.md` (fresh rebuild, 5/5 ACCEPT)
+- `reviews/phase2.2-review.md` (five-branch gate, final 5/5 ACCEPT)
 - In repo: `artifacts/phase2/review-ledger.md` (Phase 2.1, seven rounds, 5/5 ACCEPT)
-- Review loop protocol: `HANDOFF.md`. Implementers and critique agents are separate
-  classes; `skill-chooser` assigns one skill per fresh critique subagent, and unanimous
-  ACCEPT is the gate.
+- In repo: `artifacts/phase2.2/review-ledger.md` (Phase 2.2, five branches, reused
+  critics, final synchronized 5/5 ACCEPT)
+- Review loop protocol: `HANDOFF.md`; implementers and critique agents are separate
+  classes. Phase 2.2 used one distinct skill per reused branch critic and a final
+  synchronized all-ACCEPT round before merge.
 
 ## Plan
 
@@ -96,6 +124,8 @@ exit criteria.
 
 ## Repo state
 
-- `testing-unity` at `3764ac1`; clean; `main...origin/main [ahead 5]`; no push.
-- One worktree; no `games/`, `scaffold/Library/`, `scaffold/Logs/`, or Unity process.
-- `make check-hashes` green; `scaffold/` is source-only (70 files).
+- `testing-unity` at `956256b` Phase 2.2 stage freeze; docs sync commit follows on top;
+  clean; `main...origin/main` was `[ahead 3]` at stage freeze (`[ahead 4]` after docs sync);
+  no push.
+- No `games/`, `scaffold/Library/`, `scaffold/Logs/`, `Builds/`, or Unity process in the
+  stage tree. `make check-hashes` green; `scaffold/` is source-only (70 files).

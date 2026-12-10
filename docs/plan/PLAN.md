@@ -2,10 +2,12 @@
 
 Status: 5/5 ACCEPT on D3 (AGENTS ablation). R1-R10 accepted. No open contradictions. Residual risks are listed at the end. F1Z-D is a one-time template decision, not a per-project tax.
 
-Implementation status (2026-12-09): Phase 2.1 is rebuilt and reviewed 5/5 at repo HEAD
-`3764ac1`; Phase 2.2 (verify/play_verify/smoke/checkers/faults) is not built. The plan
-contract below is unchanged; see `PHASES.md`, `REBUILD.md`, `EVIDENCE.md`, and `HANDOFF.md`
-for current state and next-session protocol.
+Implementation status (2026-12-10): Phase 2.1 is at `3764ac1` (5/5). Phase 2.2
+(verify/play_verify/smoke/checkers/schemas/faults) was built on five disjoint branches and
+closed by a final synchronized **5/5 ACCEPT** at stage freeze `956256b` (merge `b36cf49`,
+fault acceptance `f23d27c`); actual canonical player tree `63f5f7ce…`. Phase 3 has not
+started. The plan contract below is unchanged; see `PHASES.md`, `REBUILD.md`, `EVIDENCE.md`,
+and `HANDOFF.md` for current state and next-session protocol.
 
 ---
 
