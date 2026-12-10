@@ -1,0 +1,9 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_quality.py --quality /tmp/opencode/phase2.2-checkers-selftest/quality-short-anchors.json --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_quality: FAIL
+  [schema] $.dimensions[0].anchors: has 4 items, minimum 5
+  [dimensions] readability: anchors must be exactly 5 strings (0-4)
+
+exit=1 expected=1
+gate=[dimensions] gate_present=True
+RESULT: PASS

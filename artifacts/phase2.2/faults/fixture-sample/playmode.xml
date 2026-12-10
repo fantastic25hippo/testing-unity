@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="1" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" start-time="2026-12-09 22:54:59Z" end-time="2026-12-09 22:55:19Z">
+  <test-suite type="TestSuite" name="Scaffold" fullname="Scaffold" result="Passed" testcasecount="7" total="7" passed="7" failed="0">
+    <test-suite type="TestSuite" name="PlayMode" fullname="Scaffold.PlayMode" result="Passed" testcasecount="7" total="7" passed="7" failed="0">
+      <test-suite type="TestFixture" name="AcceptanceTests" fullname="Scaffold.Tests.PlayMode.AcceptanceTests" classname="Scaffold.Tests.PlayMode.AcceptanceTests" result="Passed" testcasecount="7" total="7" passed="7" failed="0">
+        <test-case id="1000" name="AC1_SceneBootContract" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC1_SceneBootContract" methodname="AC1_SceneBootContract" classname="Scaffold.Tests.PlayMode.AcceptanceTests" result="Passed" duration="0.010" asserts="0" />
+        <test-case id="1001" name="AC2_StartEntersPlayingOnce" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC2_StartEntersPlayingOnce" methodname="AC2_StartEntersPlayingOnce" classname="Scaffold.Tests.PlayMode.AcceptanceTests" result="Passed" duration="0.010" asserts="0" />
+        <test-case id="1002" name="AC3_MoveInputChangesPlayerPosition" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC3_MoveInputChangesPlayerPosition" methodname="AC3_MoveInputChangesPlayerPosition" classname="Scaffold.Tests.PlayMode.AcceptanceTests" result="Passed" duration="0.010" asserts="0" />
+        <test-case id="1003" name="AC4_HazardContactCostsHearts" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC4_HazardContactCostsHearts" methodname="AC4_HazardContactCostsHearts" classname="Scaffold.Tests.PlayMode.AcceptanceTests" result="Passed" duration="0.010" asserts="0" />
+        <test-case id="1004" name="AC5_ZeroHeartsLoses" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC5_ZeroHeartsLoses" methodname="AC5_ZeroHeartsLoses" classname="Scaffold.Tests.PlayMode.AcceptanceTests" result="Passed" duration="0.010" asserts="0" />
+        <test-case id="1005" name="AC6_AllCellsWin" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC6_AllCellsWin" methodname="AC6_AllCellsWin" classname="Scaffold.Tests.PlayMode.AcceptanceTests" result="Passed" duration="0.010" asserts="0" />
+        <test-case id="1006" name="AC7_RestartResetsTheRun" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC7_RestartResetsTheRun" methodname="AC7_RestartResetsTheRun" classname="Scaffold.Tests.PlayMode.AcceptanceTests" result="Passed" duration="0.010" asserts="0" />
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

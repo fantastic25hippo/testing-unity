@@ -1,0 +1,36 @@
+{
+  "schema": "play-verify/v1",
+  "synthetic": true,
+  "slug": "fixture",
+  "passed": true,
+  "failure": null,
+  "exit_code": 0,
+  "started_at": "2026-12-09T22:55:59Z",
+  "finished_at": "2026-12-09T22:58:59Z",
+  "run_id": "fault-play-0001",
+  "nonce": "fault-play-nonce-0001",
+  "player": {
+    "run_id": "fault-play-0001",
+    "nonce": "fault-play-nonce-0001"
+  },
+  "native": {
+    "required_width": 1920,
+    "required_height": 1080,
+    "fullscreen": false
+  },
+  "probe": {
+    "editor": false,
+    "native": true
+  },
+  "target_fps": 60,
+  "states": [
+    "title",
+    "play",
+    "win",
+    "lose",
+    "restart_play",
+    "restart"
+  ],
+  "captures": "captures.json",
+  "clip": "clip.mp4"
+}

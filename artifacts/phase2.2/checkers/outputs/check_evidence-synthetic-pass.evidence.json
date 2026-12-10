@@ -1,0 +1,92 @@
+{
+  "ac_trace": {
+    "ids": [
+      "AC1",
+      "AC2",
+      "AC3",
+      "AC4",
+      "AC5",
+      "AC6",
+      "AC7"
+    ],
+    "ok": true,
+    "passed_count": 7,
+    "test_count": 7
+  },
+  "artifact": {
+    "bytes": 126,
+    "path": "Builds/fixture.x86_64",
+    "sha256": "bf678ca6e3677c9a20a74b5fc716b565e1cadba180a6c2a31bf4c2bfd2b07f20"
+  },
+  "build": {
+    "bytes": 126,
+    "sha256": "bf678ca6e3677c9a20a74b5fc716b565e1cadba180a6c2a31bf4c2bfd2b07f20",
+    "target": "StandaloneLinux64"
+  },
+  "captures": {
+    "count": 6,
+    "native": true,
+    "resolution": "1920x1080",
+    "states": [
+      "title",
+      "play",
+      "win",
+      "lose",
+      "restart_play",
+      "restart"
+    ]
+  },
+  "errors": [],
+  "game": "/tmp/opencode/phase2.2-checkers-selftest/base",
+  "generated_by": "scripts/check_evidence.py",
+  "median_p95_ms": 13.9,
+  "nonces": {
+    "play": "SYNTHETIC-PLAY-NONCE-0001",
+    "smoke": [
+      "SYNTHETIC-SMOKE-NONCE-R1",
+      "SYNTHETIC-SMOKE-NONCE-R2",
+      "SYNTHETIC-SMOKE-NONCE-R3"
+    ]
+  },
+  "phase": "2.2",
+  "play": {
+    "clip_seconds": 21.0,
+    "started_at_utc": "2026-12-10T00:07:00+00:00"
+  },
+  "schema": 1,
+  "smoke": {
+    "median_p95_ms": 13.9,
+    "runs": 3,
+    "threshold_ms": 16.7
+  },
+  "status": "PASS",
+  "synthetic": true,
+  "target_fps": 60,
+  "target_platform": "StandaloneLinux64",
+  "test_counts": {
+    "editmode": 5,
+    "playmode": 7
+  },
+  "threshold_ms": 16.7,
+  "timestamps": {
+    "build": "2026-12-10T00:06:00+00:00",
+    "play": "2026-12-10T00:07:00+00:00",
+    "smoke_end": "2026-12-10T00:17:00+00:00",
+    "smoke_start": "2026-12-10T00:13:00+00:00",
+    "test_editmode_end": "2026-12-10T00:02:00+00:00",
+    "test_editmode_start": "2026-12-10T00:01:00+00:00",
+    "test_playmode_end": "2026-12-10T00:04:00+00:00",
+    "test_playmode_start": "2026-12-10T00:03:00+00:00",
+    "verify_end": "2026-12-10T00:30:00+00:00",
+    "verify_start": "2026-12-10T00:00:00+00:00"
+  },
+  "verify_identity": {
+    "finished_at_utc": "2026-12-10T00:30:00+00:00",
+    "git_head": "synthetic-fixture",
+    "slug": "fixture",
+    "source": "verify-meta",
+    "started_at_utc": "2026-12-10T00:00:00+00:00"
+  },
+  "verify_run_id": null,
+  "warnings": []
+}

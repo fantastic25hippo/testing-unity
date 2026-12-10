@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "command": "test",
+  "data": {
+    "projectPath": "/home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture",
+    "output": "/home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture/evidence/tests/editmode.xml",
+    "reports": {
+      "nunit": "/home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture/evidence/tests/editmode.xml",
+      "junit": null
+    },
+    "coverage": {
+      "requested": false,
+      "enabled": false,
+      "output": null
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

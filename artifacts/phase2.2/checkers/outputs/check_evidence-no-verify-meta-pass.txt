@@ -1,0 +1,9 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_evidence.py --game /tmp/opencode/phase2.2-checkers-selftest/evidence-no-verify-meta --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --evidence /tmp/opencode/phase2.2-checkers-selftest/evidence-no-verify-meta/evidence --allow-synthetic
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_evidence: NOTE [verify-meta] absent during this check; window and exit status are derived from stage evidence (tests.json/build.json/play.json/smoke.json)
+check_evidence: NOTE [git] build source revision present but verify-meta git_head absent
+check_evidence: OK verify=fixture tests=edit:5/play:7 smoke=3 median_p95=13.90ms<=16.7 captures=6 artifact_sha256=bf678ca6e3677c9a20a74b5fc716b565e1cadba180a6c2a31bf4c2bfd2b07f20
+
+exit=0 expected=0
+gate=absent during this check gate_present=True
+RESULT: PASS

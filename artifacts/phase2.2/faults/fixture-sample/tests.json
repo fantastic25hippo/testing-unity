@@ -1,0 +1,13 @@
+{
+  "schema": "tests/v1",
+  "synthetic": true,
+  "status": "passed",
+  "editmode": {
+    "tests": 5,
+    "passed": 5
+  },
+  "playmode": {
+    "tests": 7,
+    "passed": 7
+  }
+}

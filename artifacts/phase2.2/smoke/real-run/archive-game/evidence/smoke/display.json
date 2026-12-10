@@ -1,0 +1,14 @@
+{
+  "action": "status",
+  "display": ":0",
+  "ok": true,
+  "pointer": {
+    "x": 1915,
+    "y": 5
+  },
+  "screen": {
+    "height": 1080,
+    "width": 1920
+  },
+  "xtest": true
+}

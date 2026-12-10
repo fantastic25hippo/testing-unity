@@ -1,0 +1,11 @@
+start
+-hubSessionId
+
+-accessToken
+[REDACTED]
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token [REDACTED]
+-accessToken=[REDACTED]
+{"accessToken": "[REDACTED]", "hubSessionId": "[REDACTED]"}
+accessToken=[REDACTED]
+-end

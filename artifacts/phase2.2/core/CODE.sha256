@@ -1,0 +1,7 @@
+b193b0a91d9beac8dd7feddfbf8be31afd8cc5220caa79c9d27ddb800b9ea90a  ../../../Makefile
+b8a41e46a3a76f62fb2916d854fe6e77e29b490ef92a360c8c896960ee934c29  ../../../scripts/verify.sh
+5cb617376f3750018c8ae3bd5c04fbcf593e7c86f8bf58932d6bf5859473c363  ../../../scripts/test.sh
+93fc038484e48f207e5cbfce942298fe95aced1e384fb4d62a8383b67163981e  ../../../scripts/build.sh
+4c222f7a5959fdf65002b47931165c1403df8ab45403ce5ff7d8053e4c77637e  ../../../scripts/check_docs.sh
+a328a41a7b10ed4e61eb018d6b1e336ce7a384bfe9ed1de3dfd3efd24a5d5eb3  ../../../scripts/check_toolchain.sh
+2d69e007cb7d9f71c31e0c6c5cf1dc9e823905b2bffaaaf64dfea40e058b7e15  ../../../scripts/gate_lib.sh

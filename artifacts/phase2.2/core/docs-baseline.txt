@@ -1,0 +1,6 @@
+baseline_constant=d3f465763de8894c156691cdf46bc26057ad5f33a49c410a7e74a782821174b8
+head_budget_sha256=d3f465763de8894c156691cdf46bc26057ad5f33a49c410a7e74a782821174b8
+working_budget_sha256=d3f465763de8894c156691cdf46bc26057ad5f33a49c410a7e74a782821174b8
+with_AGENTS     always=450 per_task=3000 total=3450 contract=4050 overflow=4550
+without_AGENTS  always=100 per_task=3000 total=3100 contract=3700 overflow=4200
+baseline_matches=true

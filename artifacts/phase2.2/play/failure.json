@@ -1,0 +1,6 @@
+{
+  "code": "S3",
+  "exit_code": 5,
+  "reason": "state Playing (play_entries>=1, run_serial>=1) not reached within 8s; refusing to fabricate the play capture",
+  "at_utc": "2026-12-10T00:20:22Z"
+}

@@ -1,0 +1,19 @@
+Agent C build verification (A actual canonical 63f5 tree)
+date_utc=2026-12-10T00:27:51Z
+round6_rebind=true
+source=/tmp/opencode/phase2.2-core-player-38c585a-actual/fixture
+source_revision=ae87482
+code_tip=38c585a
+executable=fixture.x86_64
+executable_sha256_expected=acca1b8568202670d3dba8f06c2fc82be8e7d33b9674655ab3d6fbb4dd0eae59
+acca1b8568202670d3dba8f06c2fc82be8e7d33b9674655ab3d6fbb4dd0eae59  /tmp/opencode/phase2.2-core-player-38c585a-actual/fixture/fixture.x86_64
+tree_file_count=183
+tree_sha256_declared=63f5f7ce52ec0457e7c6a6e7a0952692019095aed0da147663929af8420455ef
+tree_sha256_observed=63f5f7ce52ec0457e7c6a6e7a0952692019095aed0da147663929af8420455ef
+canonical_tree_sha256=63f5f7ce52ec0457e7c6a6e7a0952692019095aed0da147663929af8420455ef
+older_tree_sha256=4622131674ea91fc6acccbdf8624a37856cdb90f9ef28784fff47be2beb01d83 (superseded; prior round-4 canonical, not used)
+older_tree_sha256=924f4e50be88e9d2548bf1baa2b7d9afede0fe3afab4e0668e63b20f5e66bfca (superseded; interim tree, not used)
+older_tree_sha256=82a878ad996ca2b4699791ea50d0dd69406d7cb97c78a0cf126073b27cd2196b (stale; initial declared tree, not used)
+boot_config=fixture_Data/boot.config
+boot_config_guid=f5ef2da0e4664511ada6a0285f0ffb44
+note=Declared and observed canonical tree/executable match. Retired trees are explicitly labelled and were not used.

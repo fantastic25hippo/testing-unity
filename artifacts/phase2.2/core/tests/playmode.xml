@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Failed(Child)" total="7" passed="1" failed="6" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 00:12:15Z" end-time="2026-12-10 00:12:16Z" duration="0.3037346">
+  <test-suite type="TestSuite" id="1016" name="fixture" fullname="fixture" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-10 00:12:15Z" end-time="2026-12-10 00:12:16Z" duration="0.303735" total="7" passed="1" failed="6" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1025" name="Scaffold.Tests.PlayMode.dll" fullname="/home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture/Library/ScriptAssemblies/Scaffold.Tests.PlayMode.dll" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-10 00:12:15Z" end-time="2026-12-10 00:12:16Z" duration="0.292398" total="7" passed="1" failed="6" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="836496" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1026" name="Scaffold" fullname="Scaffold" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-10 00:12:15Z" end-time="2026-12-10 00:12:16Z" duration="0.291467" total="7" passed="1" failed="6" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1027" name="Tests" fullname="Scaffold.Tests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-10 00:12:15Z" end-time="2026-12-10 00:12:16Z" duration="0.291086" total="7" passed="1" failed="6" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1028" name="PlayMode" fullname="Scaffold.Tests.PlayMode" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-10 00:12:15Z" end-time="2026-12-10 00:12:16Z" duration="0.290747" total="7" passed="1" failed="6" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1017" name="AcceptanceTests" fullname="Scaffold.Tests.PlayMode.AcceptanceTests" classname="Scaffold.Tests.PlayMode.AcceptanceTests" runstate="Runnable" testcasecount="7" result="Failed" site="Child" start-time="2026-12-10 00:12:15Z" end-time="2026-12-10 00:12:16Z" duration="0.289222" total="7" passed="1" failed="6" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1018" name="AC1_SceneBootContract" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC1_SceneBootContract" methodname="AC1_SceneBootContract" classname="Scaffold.Tests.PlayMode.AcceptanceTests" runstate="Runnable" seed="1243228237" result="Passed" start-time="2026-12-10 00:12:15Z" end-time="2026-12-10 00:12:15Z" duration="0.080997" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1019" name="AC2_StartEntersPlayingOnce" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC2_StartEntersPlayingOnce" methodname="AC2_StartEntersPlayingOnce" classname="Scaffold.Tests.PlayMode.AcceptanceTests" runstate="Runnable" seed="1233978146" result="Failed" start-time="2026-12-10 00:12:15Z" end-time="2026-12-10 00:12:16Z" duration="0.052693" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Space must start the run
+  Expected: Playing
+  But was:  Title
+]]></message>
+                  <stack-trace><![CDATA[at Scaffold.Tests.PlayMode.AcceptanceTests+<StartBySpace>d__10.MoveNext () [0x00045] in /home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture/Assets/Tests/PlayMode/AcceptanceTests.cs:68
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@7ef635132207/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1020" name="AC3_MoveInputChangesPlayerPosition" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC3_MoveInputChangesPlayerPosition" methodname="AC3_MoveInputChangesPlayerPosition" classname="Scaffold.Tests.PlayMode.AcceptanceTests" runstate="Runnable" seed="398751565" result="Failed" start-time="2026-12-10 00:12:16Z" end-time="2026-12-10 00:12:16Z" duration="0.032822" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Space must start the run
+  Expected: Playing
+  But was:  Title
+]]></message>
+                  <stack-trace><![CDATA[at Scaffold.Tests.PlayMode.AcceptanceTests+<StartBySpace>d__10.MoveNext () [0x00045] in /home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture/Assets/Tests/PlayMode/AcceptanceTests.cs:68
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@7ef635132207/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1021" name="AC4_HazardContactCostsHearts" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC4_HazardContactCostsHearts" methodname="AC4_HazardContactCostsHearts" classname="Scaffold.Tests.PlayMode.AcceptanceTests" runstate="Runnable" seed="1437067813" result="Failed" start-time="2026-12-10 00:12:16Z" end-time="2026-12-10 00:12:16Z" duration="0.026078" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Space must start the run
+  Expected: Playing
+  But was:  Title
+]]></message>
+                  <stack-trace><![CDATA[at Scaffold.Tests.PlayMode.AcceptanceTests+<StartBySpace>d__10.MoveNext () [0x00045] in /home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture/Assets/Tests/PlayMode/AcceptanceTests.cs:68
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@7ef635132207/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1022" name="AC5_ZeroHeartsLoses" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC5_ZeroHeartsLoses" methodname="AC5_ZeroHeartsLoses" classname="Scaffold.Tests.PlayMode.AcceptanceTests" runstate="Runnable" seed="1687314471" result="Failed" start-time="2026-12-10 00:12:16Z" end-time="2026-12-10 00:12:16Z" duration="0.026023" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Space must start the run
+  Expected: Playing
+  But was:  Title
+]]></message>
+                  <stack-trace><![CDATA[at Scaffold.Tests.PlayMode.AcceptanceTests+<StartBySpace>d__10.MoveNext () [0x00045] in /home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture/Assets/Tests/PlayMode/AcceptanceTests.cs:68
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@7ef635132207/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1023" name="AC6_AllCellsWin" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC6_AllCellsWin" methodname="AC6_AllCellsWin" classname="Scaffold.Tests.PlayMode.AcceptanceTests" runstate="Runnable" seed="501000438" result="Failed" start-time="2026-12-10 00:12:16Z" end-time="2026-12-10 00:12:16Z" duration="0.026969" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Space must start the run
+  Expected: Playing
+  But was:  Title
+]]></message>
+                  <stack-trace><![CDATA[at Scaffold.Tests.PlayMode.AcceptanceTests+<StartBySpace>d__10.MoveNext () [0x00045] in /home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture/Assets/Tests/PlayMode/AcceptanceTests.cs:68
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@7ef635132207/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1024" name="AC7_RestartResetsTheRun" fullname="Scaffold.Tests.PlayMode.AcceptanceTests.AC7_RestartResetsTheRun" methodname="AC7_RestartResetsTheRun" classname="Scaffold.Tests.PlayMode.AcceptanceTests" runstate="Runnable" seed="367048393" result="Failed" start-time="2026-12-10 00:12:16Z" end-time="2026-12-10 00:12:16Z" duration="0.026293" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Space must start the run
+  Expected: Playing
+  But was:  Title
+]]></message>
+                  <stack-trace><![CDATA[at Scaffold.Tests.PlayMode.AcceptanceTests+<StartBySpace>d__10.MoveNext () [0x00045] in /home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture/Assets/Tests/PlayMode/AcceptanceTests.cs:68
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__8.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@7ef635132207/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:52
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[Saving results to: /home/sahil/.config/unity3d/TestingUnity/fixture/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

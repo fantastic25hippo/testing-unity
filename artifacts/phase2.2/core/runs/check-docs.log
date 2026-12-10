@@ -1,0 +1,4 @@
+check_docs: baseline=d3f465763de8894c156691cdf46bc26057ad5f33a49c410a7e74a782821174b8 (Phase 0.2 immutable)
+check_docs: BUDGET parsed: with_AGENTS total=3450 contract=4050 overflow=4550; without_AGENTS total=3100
+check_docs: per_task=1321/3000 spec=1321 quality=0 always=(none):0 contract=0 overflow=0 ceiling=3000 measured=1321
+check_docs: OK (docs/BUDGET + prune-rule pinned to HEAD, ceilings respected)

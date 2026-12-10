@@ -1,0 +1,2 @@
+{"ok": true, "x": 1915, "y": 5, "requested_x": 1915, "requested_y": 5, "policy": "inside-client-top-right"}
+park_exit=0 policy=inside-client-top-right point=1915,5

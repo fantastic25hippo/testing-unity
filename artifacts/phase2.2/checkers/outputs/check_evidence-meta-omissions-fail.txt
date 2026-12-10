@@ -1,0 +1,17 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_evidence.py --game /tmp/opencode/phase2.2-checkers-selftest/check_evidence-meta-omissions-fail --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --evidence /tmp/opencode/phase2.2-checkers-selftest/check_evidence-meta-omissions-fail/evidence --no-write --allow-synthetic
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_evidence: FAIL
+  [smoke] run1 input_method None, expected xtest-space
+  [smoke] run1 focus_ok is not true
+  [smoke] run1 input_sent is not true
+  [smoke] smoke run1 samples_dropped None, expected 0
+  [smoke] run2 input_method None, expected xtest-space
+  [smoke] run2 focus_ok is not true
+  [smoke] run2 input_sent is not true
+  [smoke] run3 input_method None, expected xtest-space
+  [smoke] run3 focus_ok is not true
+  [smoke] run3 input_sent is not true
+
+exit=1 expected=1
+gate=[smoke] gate_present=True
+RESULT: PASS

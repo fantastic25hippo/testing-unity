@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "run_id": "fault-play-0001",
+  "nonce": "fault-play-nonce-0001",
+  "nonce_present": true,
+  "started_at_utc": "2026-12-09T22:56:09Z",
+  "written_at_utc": "2026-12-09T22:58:59Z",
+  "final": true,
+  "editor": false,
+  "batch_mode": false,
+  "product": "fixture",
+  "unity_version": "6000.6.12f1",
+  "scene": "Main",
+  "build_index": 0,
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "mode": "Windowed"
+  },
+  "stats": {
+    "frames": 3720,
+    "play_frames": 3660,
+    "play_seconds": 60.1,
+    "fps": 60.8,
+    "p50_ms": 15.0,
+    "p95_ms": 15.2,
+    "p99_ms": 15.8,
+    "mean_ms": 15.1,
+    "max_ms": 16.2,
+    "samples": 3659,
+    "samples_dropped": 0
+  },
+  "state": "Play",
+  "play_entries": 1,
+  "run_serial": 1,
+  "state_transitions": [
+    {
+      "from": "Title",
+      "to": "Playing",
+      "frame": 20,
+      "seconds": 0.3,
+      "run_serial": 1
+    }
+  ],
+  "synthetic": true,
+  "output_path": "/tmp/opencode/phase2.2-e2/selftest/fixture-base/games/fixture/evidence/play/runprobe.json"
+}

@@ -1,0 +1,8 @@
+source_editor_log_family_absent=true
+editmode_flag_lines=2
+editmode_redacted_markers=3
+playmode_flag_lines=2
+playmode_redacted_markers=3
+evidence_log_synthetic_token_matches=0
+test_build_residual_flag_scan=0
+sibling_failure_selftest=redact_or_fail_exit=1,source_editor_log_family_absent=true,sibling_cli_absent=true

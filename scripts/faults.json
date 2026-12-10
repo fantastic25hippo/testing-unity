@@ -1,0 +1,112 @@
+{
+  "schema": "phase2.2-faults/v1",
+  "label": "SYNTHETIC CHECKER FIXTURE ONLY — not a game, not acceptance evidence",
+  "fixture": {
+    "description": "A disposable fixture repo with a valid 7-AC PlayMode XML, passing EditMode XML, successful build/provenance, six native 1920x1080 captures plus a 20 s clip, and three RunProbe smoke runs. Every mutation is applied to a fresh copy of this baseline.",
+    "slug": "fixture",
+    "game": "games/fixture",
+    "spec": "specs/fixture.json",
+    "target_fps": 60,
+    "artifact": "Builds/fixture.x86_64",
+    "capture_resolution": {"width": 1920, "height": 1080}
+  },
+  "baseline_checkers": ["check_trace", "check_toolchain", "check_evidence", "check_spec"],
+  "baseline_optional": ["check_quality"],
+  "faults": [
+    {
+      "id": "zero_tests",
+      "stall": "S1",
+      "stall_summary": "no executable acceptance gate existed; zero tests must never look green",
+      "checker": "check_trace",
+      "command": "scripts/check_trace.py",
+      "mutation": "zero_tests",
+      "why": "A PlayMode XML with zero test cases must fail the trace gate even if it claims result=Passed."
+    },
+    {
+      "id": "missing_ac_scenario",
+      "stall": "S1",
+      "stall_summary": "AC1-AC7 had no executable checks; every spec AC must map to a passing method",
+      "checker": "check_trace",
+      "command": "scripts/check_trace.py",
+      "mutation": "missing_ac_scenario",
+      "why": "Removing the AC5 passing case must fail the trace gate; ID-only presence is not enough."
+    },
+    {
+      "id": "legacy_input_mode",
+      "stall": "S4",
+      "stall_summary": "the 2D URP template used new Input System only (activeInputHandler: 1), undocumented",
+      "checker": "check_toolchain",
+      "command": "scripts/check_toolchain.sh",
+      "mutation": "legacy_input_mode",
+      "why": "activeInputHandler: 0 (legacy input) must fail the toolchain gate at S4."
+    },
+    {
+      "id": "no_input_fixture",
+      "stall": "S6",
+      "stall_summary": "no gate injected keyboard input; controls were manually trusted",
+      "checker": "check_trace",
+      "command": "scripts/check_trace.py",
+      "mutation": "no_input_fixture",
+      "why": "A game-side replacement with no InputTestFixture/keyboard controls no longer hash-matches the scaffold template; check_trace rejects the fake acceptance suite (the S6 input-gate surface)."
+    },
+    {
+      "id": "upscaled_capture",
+      "stall": "S3",
+      "stall_summary": "capture_game_view upscaled a 918x416 Game view to 1920x1080",
+      "checker": "check_evidence",
+      "command": "scripts/check_evidence.py",
+      "mutation": "upscaled_capture",
+      "why": "A capture flagged native=false with a 918x416 source must fail the evidence gate at S3."
+    },
+    {
+      "id": "self_reported_fps",
+      "stall": "S8",
+      "stall_summary": "60 fps was self-reported by game code, not measured externally",
+      "checker": "check_evidence",
+      "command": "scripts/check_evidence.py",
+      "mutation": "self_reported_fps",
+      "why": "Smoke evidence whose p95/fps is game-authored with no external samples must fail the evidence gate at S8."
+    },
+    {
+      "id": "stray_restart",
+      "stall": "S13",
+      "stall_summary": "an unexplained external input restarted a 60 s run and reset the counters",
+      "checker": "check_evidence",
+      "command": "scripts/check_evidence.py",
+      "mutation": "stray_restart",
+      "why": "Two Play entries in one smoke run must fail the evidence gate at S13."
+    },
+    {
+      "id": "missing_target_platform",
+      "stall": "S11",
+      "stall_summary": "the spec never named the acceptance environment, target platform, or build artifact",
+      "checker": "check_spec",
+      "command": "scripts/check_spec.py",
+      "mutation": "missing_target_platform",
+      "why": "A spec without target_platform must fail the spec contract gate at S11."
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "out_of_scope_edit",
+      "stall": "S1",
+      "checker": "check_scope",
+      "command": "scripts/check_scope.sh",
+      "why": "Editing a tracked harness file outside games/<slug>/** must fail the whole-tree scope gate."
+    },
+    {
+      "id": "untracked_out_of_scope",
+      "stall": "S1",
+      "checker": "check_scope",
+      "command": "scripts/check_scope.sh",
+      "why": "Adding a new untracked file outside games/<slug>/** must fail the whole-tree scope gate."
+    },
+    {
+      "id": "ignored_out_of_scope",
+      "stall": "S1",
+      "checker": "check_scope",
+      "command": "scripts/check_scope.sh",
+      "why": "Adding an ignored file outside games/<slug>/** must fail the whole-tree scope gate."
+    }
+  ]
+}

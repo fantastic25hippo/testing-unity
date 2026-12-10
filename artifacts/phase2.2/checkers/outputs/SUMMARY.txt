@@ -1,0 +1,54 @@
+Phase 2.2 data-checker self-test summary
+cases: 47
+passed: 47
+failed: 0
+
+Synthetic fixture only; never acceptance evidence.
+
+check_evidence-30fps-33.3-declared-pass.txt: PASS
+check_evidence-30fps-33.40-fail.txt: PASS
+check_evidence-absolute-paths-pass.txt: PASS
+check_evidence-ac-trace-fail.txt: PASS
+check_evidence-artifact-hash-fail.txt: PASS
+check_evidence-build-time-missing-fail.txt: PASS
+check_evidence-clip-20s-pass.txt: PASS
+check_evidence-duplicate-captures-fail.txt: PASS
+check_evidence-editor-resolution-fail.txt: PASS
+check_evidence-editor-true-fail.txt: PASS
+check_evidence-empty-build-log-fail.txt: PASS
+check_evidence-empty-live-fail.txt: PASS
+check_evidence-empty-nonce-fail.txt: PASS
+check_evidence-exit-code-fail.txt: PASS
+check_evidence-failing-capture-aggregate-fail.txt: PASS
+check_evidence-game-spec-mismatch-fail.txt: PASS
+check_evidence-git-revision-mismatch-fail.txt: PASS
+check_evidence-meta-omissions-fail.txt: PASS
+check_evidence-no-verify-meta-pass.txt: PASS
+check_evidence-p95-threshold-fail.txt: PASS
+check_evidence-play-probe-binding-fail.txt: PASS
+check_evidence-short-clip-fail.txt: PASS
+check_evidence-short-play-fail.txt: PASS
+check_evidence-stale-nonce-fail.txt: PASS
+check_evidence-stale-timestamp-fail.txt: PASS
+check_evidence-stale-verify-meta-git-pass.txt: PASS
+check_evidence-stale-verify-meta-pass.txt: PASS
+check_evidence-sustained-fps-fail.txt: PASS
+check_evidence-symlinked-synthetic-fail.txt: PASS
+check_evidence-synthetic-aggregate-marker.txt: PASS
+check_evidence-synthetic-flag-fail.txt: PASS
+check_evidence-synthetic-pass.txt: PASS
+check_evidence-upscaled-capture-fail.txt: PASS
+check_evidence-zero-samples-fail.txt: PASS
+check_quality-anchor-count-fail.txt: PASS
+check_quality-missing-ac-fail.txt: PASS
+check_quality-template-pass.txt: PASS
+check_spec-missing-target-platform-fail.txt: PASS
+check_spec-pilot0-skip.txt: PASS
+check_spec-root-game-mismatch-fail.txt: PASS
+check_spec-synthetic-pass.txt: PASS
+check_spec-underspecified-brief-fail.txt: PASS
+check_trace-2.1-xml-fail.txt: PASS
+check_trace-edited-copy-fail.txt: PASS
+check_trace-spec-semantics-fail.txt: PASS
+check_trace-synthetic-pass.txt: PASS
+check_trace-zero-tests-fail.txt: PASS

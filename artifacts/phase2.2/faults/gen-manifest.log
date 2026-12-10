@@ -1,0 +1,31 @@
+== basic tracked evidence ==
+gen_phase2_2_manifest: 2 entries -> artifacts/phase2.2/MANIFEST.sha256
+gen_phase2_2_manifest: git add artifacts/phase2.2/MANIFEST.sha256 then run make check-hashes
+basic tracked evidence exit=0 expected=pass
+REPORT.md: OK
+checkers/sample.txt: OK
+== nested MANIFEST.sha256 is listed, not hidden ==
+gen_phase2_2_manifest: 3 entries -> artifacts/phase2.2/MANIFEST.sha256
+gen_phase2_2_manifest: git add artifacts/phase2.2/MANIFEST.sha256 then run make check-hashes
+nested MANIFEST.sha256 is listed, not hidden exit=0 expected=pass
+4fe25bee40332114aeec56e3f1cfac8a3a0a9bb727779d40b010b906b79f95a1  faults/MANIFEST.sha256
+REPORT.md: OK
+checkers/sample.txt: OK
+faults/MANIFEST.sha256: OK
+== dot-tmp residue fails ==
+gen_phase2_2_manifest: temporary evidence residue: /tmp/opencode/phase2.2-e2/gen-repo/artifacts/phase2.2/faults/residue.tmp
+dot-tmp residue fails exit=1 expected=fail
+== symlinked directory fails ==
+gen_phase2_2_manifest: refusing symlinked evidence directory: /tmp/opencode/phase2.2-e2/gen-repo/artifacts/phase2.2/linked-dir
+symlinked directory fails exit=1 expected=fail
+== dangling symlink fails ==
+gen_phase2_2_manifest: refusing symlinked evidence: /tmp/opencode/phase2.2-e2/gen-repo/artifacts/phase2.2/dangling
+dangling symlink fails exit=1 expected=fail
+== symlinked output manifest fails ==
+gen_phase2_2_manifest: refusing symlinked output manifest: /tmp/opencode/phase2.2-e2/gen-repo/artifacts/phase2.2/MANIFEST.sha256
+symlinked output manifest fails exit=1 expected=fail
+== untracked evidence fails ==
+gen_phase2_2_manifest: untracked evidence (git add first):
+  artifacts/phase2.2/faults/untracked.txt
+untracked evidence fails exit=1 expected=fail
+gen-test failures=0

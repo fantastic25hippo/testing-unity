@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "game": "/home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture",
+  "slug": "fixture",
+  "spec": "/home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/specs/fixture.json",
+  "git_head": "ae874822a5b48d78361c68d8adb569c4a01df7ba",
+  "scope_baseline": "ae874822a5b48d78361c68d8adb569c4a01df7ba",
+  "scope_baseline_ref": "ae874822a5b48d78361c68d8adb569c4a01df7ba",
+  "started_at_utc": "2026-12-10T00:13:15Z",
+  "finished_at_utc": "2026-12-10T00:13:59Z",
+  "status": "failed",
+  "complete": true,
+  "failed_gate": "S1",
+  "failed_phase": "test",
+  "phases": [
+    {
+      "gate": "S1",
+      "name": "test",
+      "command": "bash /home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/scripts/test.sh /home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture",
+      "started_at_utc": "2026-12-10T00:13:15Z",
+      "ended_at_utc": "2026-12-10T00:13:59Z",
+      "exit": 1,
+      "status": "failed"
+    }
+  ]
+}

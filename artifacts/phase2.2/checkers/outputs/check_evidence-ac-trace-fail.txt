@@ -1,0 +1,8 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_evidence.py --game /tmp/opencode/phase2.2-checkers-selftest/check_evidence-ac-trace-fail --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --evidence /tmp/opencode/phase2.2-checkers-selftest/check_evidence-ac-trace-fail/evidence --no-write --allow-synthetic
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_evidence: FAIL
+  [ac-trace] [hashes] Assets/Tests/PlayMode/AC-MANIFEST.json hash 8f3c1ed9351a2dd4d0ae927b19f56d5572b9585c00c1bc13fae6c9266ac39611 != scaffold manifest 07f0dbccd438b925a52bbcb8b8d3ba3e3e4bd9f40cfb3acb62a83076ec8c3066
+
+exit=1 expected=1
+gate=[ac-trace] gate_present=True
+RESULT: PASS

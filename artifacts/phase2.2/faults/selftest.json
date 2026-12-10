@@ -1,0 +1,439 @@
+{
+  "schema": "phase2.2-fault-selftest/v1",
+  "label": "SYNTHETIC CHECKER FIXTURE SELF-TEST ONLY",
+  "synthetic_only": true,
+  "generated_at": "2026-12-09T23:09:02Z",
+  "source_commit": "working-tree (uncommitted)",
+  "hash": "04892fbf54838ea1ca80c35f40df8c16b9ff6341d6a5ea207213adf9a1018af6",
+  "all_ok": true,
+  "checks": [
+    {
+      "check": "fixture labelled synthetic",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "spec carries 2.2 fields",
+      "ok": true,
+      "detail": "['acceptance', 'acceptance_environment', 'acceptance_ids', 'art', 'artifact', 'audio', 'capture_resolution', 'controls']..."
+    },
+    {
+      "check": "spec pins acceptance_environment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "spec artifact fallback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "root/game spec agree",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "EditMode XML has 5 passing cases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "PlayMode XML has 7 passing AC cases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "editmode.xml has start/end times",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "playmode.xml has start/end times",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "tests.json reports passed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "six captures in required state order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "captures are native 1920x1080",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "clip is 20 s",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "smoke has three runs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "smoke is externally measured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "smoke run1 is a player probe with 60 s stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "smoke run1 meta hash-binds the probe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "smoke run2 is a player probe with 60 s stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "smoke run2 meta hash-binds the probe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "smoke run3 is a player probe with 60 s stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "smoke run3 meta hash-binds the probe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "artifact is a real ELF stub",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "artifact hash matches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "build log names success",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "verify-meta records passed stages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "play probe nonce matches play.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "live.json records passed live Editor",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "fixture git tree clean",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "seed zero_tests applies",
+      "ok": true,
+      "detail": "seed_fault: seeded zero_tests at /tmp/opencode/phase2.2-e2/selftest/seed-zero_tests"
+    },
+    {
+      "check": "seed zero_tests stays narrow",
+      "ok": true,
+      "detail": "changed=games/fixture/evidence/evidence.json,games/fixture/evidence/tests/playmode.xml"
+    },
+    {
+      "check": "seed missing_ac_scenario applies",
+      "ok": true,
+      "detail": "seed_fault: seeded missing_ac_scenario at /tmp/opencode/phase2.2-e2/selftest/seed-missing_ac_scenario"
+    },
+    {
+      "check": "seed missing_ac_scenario stays narrow",
+      "ok": true,
+      "detail": "changed=games/fixture/evidence/evidence.json,games/fixture/evidence/tests/playmode.xml"
+    },
+    {
+      "check": "seed legacy_input_mode applies",
+      "ok": true,
+      "detail": "seed_fault: seeded legacy_input_mode at /tmp/opencode/phase2.2-e2/selftest/seed-legacy_input_mode"
+    },
+    {
+      "check": "seed legacy_input_mode stays narrow",
+      "ok": true,
+      "detail": "changed=games/fixture/ProjectSettings/ProjectSettings.asset"
+    },
+    {
+      "check": "seed no_input_fixture applies",
+      "ok": true,
+      "detail": "seed_fault: seeded no_input_fixture at /tmp/opencode/phase2.2-e2/selftest/seed-no_input_fixture"
+    },
+    {
+      "check": "seed no_input_fixture stays narrow",
+      "ok": true,
+      "detail": "changed=games/fixture/Assets/Tests/PlayMode/AcceptanceTests.cs"
+    },
+    {
+      "check": "seed upscaled_capture applies",
+      "ok": true,
+      "detail": "seed_fault: seeded upscaled_capture at /tmp/opencode/phase2.2-e2/selftest/seed-upscaled_capture"
+    },
+    {
+      "check": "seed upscaled_capture stays narrow",
+      "ok": true,
+      "detail": "changed=games/fixture/evidence/evidence.json,games/fixture/evidence/play/captures.json"
+    },
+    {
+      "check": "seed self_reported_fps applies",
+      "ok": true,
+      "detail": "seed_fault: seeded self_reported_fps at /tmp/opencode/phase2.2-e2/selftest/seed-self_reported_fps"
+    },
+    {
+      "check": "seed self_reported_fps stays narrow",
+      "ok": true,
+      "detail": "changed=games/fixture/evidence/evidence.json,games/fixture/evidence/smoke/run1.json,games/fixture/evidence/smoke/run1.meta.json,games/fixture/evidence/smoke/smoke.json"
+    },
+    {
+      "check": "seed stray_restart applies",
+      "ok": true,
+      "detail": "seed_fault: seeded stray_restart at /tmp/opencode/phase2.2-e2/selftest/seed-stray_restart"
+    },
+    {
+      "check": "seed stray_restart stays narrow",
+      "ok": true,
+      "detail": "changed=games/fixture/evidence/evidence.json,games/fixture/evidence/smoke/run1.json,games/fixture/evidence/smoke/run1.meta.json,games/fixture/evidence/smoke/smoke.json"
+    },
+    {
+      "check": "seed missing_target_platform applies",
+      "ok": true,
+      "detail": "seed_fault: seeded missing_target_platform at /tmp/opencode/phase2.2-e2/selftest/seed-missing_target_platform"
+    },
+    {
+      "check": "seed missing_target_platform stays narrow",
+      "ok": true,
+      "detail": "changed=games/fixture/spec.json,games/fixture/specs/fixture.json,specs/fixture.json"
+    },
+    {
+      "check": "zero_tests XML has zero cases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "missing_ac_scenario drops AC5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "legacy_input_mode sets activeInputHandler 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no_input_fixture removes every input marker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no_input_fixture no longer hash-matches the scaffold template",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "upscaled_capture flags an Editor upscale",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "self_reported_fps removes external samples",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "stray_restart records two Play entries",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "missing_target_platform removes the field everywhere",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "check_scope passes the frozen fixture tree",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "check_scope rejects out_of_scope_edit",
+      "ok": true,
+      "detail": "GATE S1 FAIL: check_scope: out-of-scope tracked change: scripts/check_manifests.sh (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+    },
+    {
+      "check": "check_scope rejects untracked_out_of_scope",
+      "ok": true,
+      "detail": "GATE S1 FAIL: check_scope: out-of-scope untracked file: notes-out-of-scope.txt (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+    },
+    {
+      "check": "check_scope rejects ignored_out_of_scope",
+      "ok": true,
+      "detail": "GATE S1 FAIL: check_scope: out-of-scope ignored file: artifacts/evil.txt (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+    },
+    {
+      "check": "check_scope rejects staged_out_of_scope_edit",
+      "ok": true,
+      "detail": "GATE S1 FAIL: check_scope: out-of-scope staged change: scripts/check_manifests.sh (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+    },
+    {
+      "check": "check_scope rejects staged_new_out_of_scope",
+      "ok": true,
+      "detail": "GATE S1 FAIL: check_scope: out-of-scope staged change: staged-new-harness.txt (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+    },
+    {
+      "check": "check_scope rejects assume_unchanged_out_of_scope",
+      "ok": true,
+      "detail": "GATE S1 FAIL: check_scope: non-H index flag (h): scripts/check_manifests.sh (only games/fixture/** may change)"
+    },
+    {
+      "check": "check_scope allows game_root_symlink",
+      "ok": true,
+      "detail": "GATE S1 PASS: scope confined to games/fixture/**; harness at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23 unchanged (HEAD a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+    },
+    {
+      "check": "check_scope allows in_scope_edit",
+      "ok": true,
+      "detail": "GATE S1 PASS: scope confined to games/fixture/**; harness at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23 unchanged (HEAD a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+    }
+  ],
+  "seeded": {
+    "zero_tests": {
+      "rc": 0,
+      "changed": [
+        "games/fixture/evidence/evidence.json",
+        "games/fixture/evidence/tests/playmode.xml"
+      ]
+    },
+    "missing_ac_scenario": {
+      "rc": 0,
+      "changed": [
+        "games/fixture/evidence/evidence.json",
+        "games/fixture/evidence/tests/playmode.xml"
+      ]
+    },
+    "legacy_input_mode": {
+      "rc": 0,
+      "changed": [
+        "games/fixture/ProjectSettings/ProjectSettings.asset"
+      ]
+    },
+    "no_input_fixture": {
+      "rc": 0,
+      "changed": [
+        "games/fixture/Assets/Tests/PlayMode/AcceptanceTests.cs"
+      ]
+    },
+    "upscaled_capture": {
+      "rc": 0,
+      "changed": [
+        "games/fixture/evidence/evidence.json",
+        "games/fixture/evidence/play/captures.json"
+      ]
+    },
+    "self_reported_fps": {
+      "rc": 0,
+      "changed": [
+        "games/fixture/evidence/evidence.json",
+        "games/fixture/evidence/smoke/run1.json",
+        "games/fixture/evidence/smoke/run1.meta.json",
+        "games/fixture/evidence/smoke/smoke.json"
+      ]
+    },
+    "stray_restart": {
+      "rc": 0,
+      "changed": [
+        "games/fixture/evidence/evidence.json",
+        "games/fixture/evidence/smoke/run1.json",
+        "games/fixture/evidence/smoke/run1.meta.json",
+        "games/fixture/evidence/smoke/smoke.json"
+      ]
+    },
+    "missing_target_platform": {
+      "rc": 0,
+      "changed": [
+        "games/fixture/spec.json",
+        "games/fixture/specs/fixture.json",
+        "specs/fixture.json"
+      ]
+    }
+  },
+  "scope": {
+    "baseline": {
+      "exit": 0,
+      "output": [
+        "GATE S1 PASS: scope confined to games/fixture/**; harness at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23 unchanged (HEAD a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+      ]
+    },
+    "out_of_scope_edit": {
+      "exit": 1,
+      "output": [
+        "GATE S1 FAIL: check_scope: out-of-scope tracked change: scripts/check_manifests.sh (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+      ]
+    },
+    "untracked_out_of_scope": {
+      "exit": 1,
+      "output": [
+        "GATE S1 FAIL: check_scope: out-of-scope untracked file: notes-out-of-scope.txt (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+      ]
+    },
+    "ignored_out_of_scope": {
+      "exit": 1,
+      "output": [
+        "GATE S1 FAIL: check_scope: out-of-scope ignored file: artifacts/evil.txt (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+      ]
+    },
+    "staged_out_of_scope_edit": {
+      "exit": 1,
+      "output": [
+        "GATE S1 FAIL: check_scope: out-of-scope staged change: scripts/check_manifests.sh (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+      ]
+    },
+    "staged_new_out_of_scope": {
+      "exit": 1,
+      "output": [
+        "GATE S1 FAIL: check_scope: out-of-scope staged change: staged-new-harness.txt (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+      ]
+    },
+    "assume_unchanged_out_of_scope": {
+      "exit": 1,
+      "output": [
+        "GATE S1 FAIL: check_scope: non-H index flag (h): scripts/check_manifests.sh (only games/fixture/** may change)"
+      ]
+    },
+    "game_root_symlink": {
+      "exit": 0,
+      "output": [
+        "GATE S1 PASS: scope confined to games/fixture/**; harness at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23 unchanged (HEAD a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+      ]
+    },
+    "in_scope_edit": {
+      "exit": 0,
+      "output": [
+        "GATE S1 PASS: scope confined to games/fixture/**; harness at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23 unchanged (HEAD a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)"
+      ]
+    }
+  },
+  "note": "Structure-only. The real 8/8 checker attribution runs after the A/D merge."
+}

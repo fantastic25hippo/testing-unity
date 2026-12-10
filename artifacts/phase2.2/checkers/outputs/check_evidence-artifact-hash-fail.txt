@@ -1,0 +1,11 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_evidence.py --game /tmp/opencode/phase2.2-checkers-selftest/check_evidence-artifact-hash-fail --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --evidence /tmp/opencode/phase2.2-checkers-selftest/check_evidence-artifact-hash-fail/evidence --no-write --allow-synthetic
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_evidence: FAIL
+  [artifact] declared size 126 != actual 133
+  [artifact] declared size 126 != actual 133
+  [artifact] declared sha256 bf678ca6e3677c9a20a74b5fc716b565e1cadba180a6c2a31bf4c2bfd2b07f20 != actual f5144f5e6dc5eeb1c5e6dcc141a2bf882994937732ddc169c764b25fc22b2228
+  [artifact] declared sha256 bf678ca6e3677c9a20a74b5fc716b565e1cadba180a6c2a31bf4c2bfd2b07f20 != actual f5144f5e6dc5eeb1c5e6dcc141a2bf882994937732ddc169c764b25fc22b2228
+
+exit=1 expected=1
+gate=[artifact] gate_present=True
+RESULT: PASS

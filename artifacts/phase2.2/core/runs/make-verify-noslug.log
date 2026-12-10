@@ -1,0 +1,2 @@
+GATE S1 FAIL: missing SLUG (e.g. make verify SLUG=fixture)
+make: *** [Makefile:57: require_slug] Error 1

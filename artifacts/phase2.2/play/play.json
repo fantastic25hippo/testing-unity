@@ -1,0 +1,287 @@
+{
+  "artifact": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/Builds/fixture.x86_64",
+  "artifact_files": 183,
+  "artifact_identity": "ARTIFACT_IDENTITY.json",
+  "artifact_identity_note": "declared identity supplied and matched observed artifact",
+  "artifact_sha256": "acca1b8568202670d3dba8f06c2fc82be8e7d33b9674655ab3d6fbb4dd0eae59",
+  "artifact_sha256_declared": "acca1b8568202670d3dba8f06c2fc82be8e7d33b9674655ab3d6fbb4dd0eae59",
+  "artifact_sha_matches_declared": true,
+  "artifact_tree_matches_declared": true,
+  "artifact_tree_method": "A-build.sh: (cd Builds && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum)",
+  "artifact_tree_sha256": "63f5f7ce52ec0457e7c6a6e7a0952692019095aed0da147663929af8420455ef",
+  "artifact_tree_sha256_declared": "63f5f7ce52ec0457e7c6a6e7a0952692019095aed0da147663929af8420455ef",
+  "captures": {
+    "checks": {
+      "all_native": true,
+      "all_states_present": false,
+      "all_valid": true,
+      "clip_valid": true,
+      "duplicate_groups": [],
+      "missing_states": [
+        "play",
+        "win",
+        "restart_play",
+        "lose",
+        "restart"
+      ],
+      "no_duplicates": true
+    },
+    "clip": {
+      "avg_fps": 30.0,
+      "avg_frame_rate": "30/1",
+      "bytes": 29526,
+      "codec": "h264",
+      "duration_seconds": 20.0,
+      "frame_rate_ok": true,
+      "frames": 600,
+      "height": 1080,
+      "issues": [],
+      "min_duration_seconds": 20.0,
+      "path": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/clip.mp4",
+      "present": true,
+      "sha256": "76af586d2e9563c0e32ea62bbafb9d7e16b261150cde244d174828986acfc773",
+      "valid": true,
+      "width": 1920
+    },
+    "failure": {
+      "code": "S3",
+      "reason": "state Playing (play_entries>=1, run_serial>=1) not reached within 8s; refusing to fabricate the play capture"
+    },
+    "hashes": [
+      {
+        "height": 1080,
+        "present": true,
+        "sha256": "ec8ade1056bdbc7b08a7d6fc1b0bdc1075e1f0474f75101d862210827593f558",
+        "state": "title",
+        "valid": true,
+        "width": 1920
+      },
+      {
+        "height": null,
+        "present": false,
+        "sha256": null,
+        "state": "play",
+        "valid": false,
+        "width": null
+      },
+      {
+        "height": null,
+        "present": false,
+        "sha256": null,
+        "state": "win",
+        "valid": false,
+        "width": null
+      },
+      {
+        "height": null,
+        "present": false,
+        "sha256": null,
+        "state": "restart_play",
+        "valid": false,
+        "width": null
+      },
+      {
+        "height": null,
+        "present": false,
+        "sha256": null,
+        "state": "lose",
+        "valid": false,
+        "width": null
+      },
+      {
+        "height": null,
+        "present": false,
+        "sha256": null,
+        "state": "restart",
+        "valid": false,
+        "width": null
+      }
+    ],
+    "manifest": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/captures.json",
+    "passed": false,
+    "required_states": [
+      "title",
+      "play",
+      "win",
+      "restart_play",
+      "lose",
+      "restart"
+    ]
+  },
+  "clip": {
+    "duration_seconds": 20.0,
+    "height": 1080,
+    "log_tail": "[x11grab @ 0x6495da779f80] Stream #0: not enough frames to estimate rate; consider increasing probesize\n",
+    "min_duration_seconds": 20.0,
+    "path": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/clip.mp4",
+    "valid": true,
+    "width": 1920
+  },
+  "exit_code": 5,
+  "failure": {
+    "at_utc": "2026-12-10T00:20:22Z",
+    "code": "S3",
+    "exit_code": 5,
+    "reason": "state Playing (play_entries>=1, run_serial>=1) not reached within 8s; refusing to fabricate the play capture"
+  },
+  "finished_at_utc": "2026-12-10T00:20:46Z",
+  "game": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture",
+  "native": {
+    "focus": {
+      "geometry": {
+        "client_x": 0,
+        "client_y": 0,
+        "depth": 24,
+        "height": 1080,
+        "map_state": 2,
+        "mapped": true,
+        "width": 1920,
+        "x": 0,
+        "y": 0
+      },
+      "id": "0x5c00008",
+      "id_decimal": 96469000,
+      "input_focus": "0x5c00008",
+      "pid": 846203,
+      "screen": {
+        "height": 1080,
+        "width": 1920
+      },
+      "title": "fixture",
+      "wm_class": {
+        "class": "fixture.x86_64",
+        "instance": "fixture.x86_64"
+      }
+    },
+    "fullscreen": false,
+    "geometry": {
+      "geometry": {
+        "client_x": 0,
+        "client_y": 0,
+        "depth": 24,
+        "height": 1080,
+        "map_state": 2,
+        "mapped": true,
+        "width": 1920,
+        "x": 0,
+        "y": 0
+      },
+      "height": 1080,
+      "id": "0x5c00008",
+      "id_decimal": 96469000,
+      "pid": 846203,
+      "screen": {
+        "height": 1080,
+        "width": 1920
+      },
+      "title": "fixture",
+      "width": 1920,
+      "wm_class": {
+        "class": "fixture.x86_64",
+        "instance": "fixture.x86_64"
+      }
+    },
+    "pointer": {
+      "ok": true,
+      "policy": "inside-client-top-right",
+      "requested_x": 1915,
+      "requested_y": 5,
+      "x": 1915,
+      "y": 5
+    },
+    "required_height": 1080,
+    "required_width": 1920,
+    "screen_capture": "X11 client drawable via GetImage; ffmpeg x11grab window_id for clip",
+    "window": {
+      "geometry": {
+        "client_x": 0,
+        "client_y": 0,
+        "depth": 24,
+        "height": 1080,
+        "map_state": 2,
+        "mapped": true,
+        "width": 1920,
+        "x": 0,
+        "y": 0
+      },
+      "id": "0x5c00008",
+      "id_decimal": 96469000,
+      "pid": 846203,
+      "screen": {
+        "height": 1080,
+        "width": 1920
+      },
+      "title": "fixture",
+      "wm_class": {
+        "class": "fixture.x86_64",
+        "instance": "fixture.x86_64"
+      }
+    }
+  },
+  "passed": false,
+  "player": {
+    "exit_code": 0,
+    "launch_args": [
+      "-screen-fullscreen",
+      "0",
+      "-screen-width",
+      "1920",
+      "-screen-height",
+      "1080",
+      "-popupwindow",
+      "-probe-out",
+      "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/runprobe-live.json",
+      "-probe-run-id",
+      "fixture-play-20261210T002005Z",
+      "-probe-nonce",
+      "7944585869b27c7f2ca167ab2f99087d",
+      "-logFile",
+      "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/player.raw.log"
+    ],
+    "log": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/player.log",
+    "log_tail": "2 GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_KHR_context_flush_control GL_KHR_debug GL_KHR_no_error GL_KHR_parallel_shader_compile GL_KHR_robust_buffer_access_behavior GL_KHR_robustness GL_KHR_texture_compression_astc_ldr GL_KHR_texture_compression_astc_sliced_3d GL_MESA_framebuffer_flip_y GL_MESA_pack_invert GL_MESA_shader_integer_functions GL_MESA_texture_const_bandwidth GL_MESA_texture_signed_rgba GL_NV_alpha_to_coverage_dither_control GL_NV_compute_shader_derivatives GL_NV_conditional_render GL_NV_copy_image GL\n_NV_depth_clamp GL_NV_fragment_shader_interlock GL_NV_packed_depth_stencil GL_NV_texture_barrier GL_OES_EGL_image GL_S3_s3tc\nOPENGL LOG: Creating OpenGL 4.6 graphics device ; Context level  <OpenGL 4.5> ; Context handle 758048752\nBegin MonoManager ReloadAssembly\n- Finished resetting the current domain, in  0.013 seconds\n[Physics::Module] Selected backend (deferred post-plugins).\n[Physics::Module] Name: PhysX\n[Physics::Module] Id: 0xf2b8ea05\n[Physics::Module] SDK Version: 4.1.2\n[Physics::Module] Integration Version: 1.0.0\n[Physics::Module] Threading Mode: Multi-Threaded\nDefault vsync count 1\nCould not fetch DPI for display (0): Couldn't get DPI\nCould not fetch DPI for display (0): Couldn't get DPI\nrequesting resize 1920 x 1080\nresizing window to 1920 x 1080\nDesktop is 1920 x 1080 @ 60 Hz\nCould not fetch DPI for display (0): Couldn't get DPI\nCould not fetch DPI for display (0): Couldn't get DPI\nCould not fetch DPI for display (0): Couldn't get DPI\nDisable old input system\nUnloadTime: 0.659481 ms\nrequesting resize 1920 x 1080\nresizing window to 1920 x 1080\nDesktop is 1920 x 1080 @ 60 Hz\nCould not fetch DPI for display (0): Couldn't get DPI\nCould not fetch DPI for display (0): Couldn't get DPI\n[Physics::Module] Cleanup current backend.\n[Physics::Module] Id: 0xf2b8ea05\nInput System module state changed to: ShutdownInProgress.\nInput Polling Thread exited.\nInput System module state changed to: Shutdown.\nCodeReloadManager destroyed\n",
+    "nonce": "7944585869b27c7f2ca167ab2f99087d",
+    "pid": 846203,
+    "run_id": "fixture-play-20261210T002005Z"
+  },
+  "probe": {
+    "batch_mode": false,
+    "editor": false,
+    "final": true,
+    "native": true,
+    "nonce_matches": true,
+    "nonce_present": true,
+    "path": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/runprobe.json",
+    "play_entries": 0,
+    "resolution": {
+      "height": 1080,
+      "mode": "Windowed",
+      "width": 1920
+    },
+    "run_serial": 0,
+    "state": "Title",
+    "state_transitions": []
+  },
+  "schema": 1,
+  "sequence": [
+    {
+      "action": "boot/no-input",
+      "bytes": 8596,
+      "captured_at_utc": "2026-12-10T00:20:10Z",
+      "height": 1080,
+      "luminance_stddev": 0.0,
+      "name": "title",
+      "path": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/captures/title.png",
+      "present": true,
+      "sha256": "ec8ade1056bdbc7b08a7d6fc1b0bdc1075e1f0474f75101d862210827593f558",
+      "state": "Title",
+      "uniform": true,
+      "width": 1920
+    }
+  ],
+  "slug": "fixture",
+  "source_revision": "ae87482",
+  "stage": "2.2",
+  "started_at_utc": "2026-12-10T00:20:05Z",
+  "target_fps": 60
+}

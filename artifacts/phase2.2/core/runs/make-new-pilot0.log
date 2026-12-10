@@ -1,0 +1,2 @@
+new: AC1 check 'move with WASD or arrows' != AC-MANIFEST 'scene boot contract'
+make: *** [Makefile:54: new] Error 1

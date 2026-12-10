@@ -1,0 +1,8 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_spec.py --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --game /tmp/opencode/phase2.2-checkers-selftest/spec-mismatch
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_spec: FAIL
+  [game-spec] game spec sha256 dd9300cacc42dedfc66a04736e2e75b0465e1062c3dd07f7403867883073ab39 != root spec sha256 42616fbd2b12baa3b7ded976c60398f74fe92648db297c5f0c810daa0f3b8962
+
+exit=1 expected=1
+gate=[game-spec] gate_present=True
+RESULT: PASS

@@ -1,0 +1,1 @@
+GATE S1 FAIL: check_scope: out-of-scope tracked change: artifacts/phase2.2/core/CODE.sha256 (only games/fixture/** may change; harness is frozen at 38c585ae72cf2d220cdbdff0d3d81eedae42dac3)

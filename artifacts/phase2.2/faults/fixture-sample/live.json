@@ -1,0 +1,20 @@
+{
+  "schema": "play-live/v1",
+  "synthetic": true,
+  "editor": true,
+  "passed": true,
+  "failure": null,
+  "run_id": "fault-play-0001",
+  "nonce": "fault-play-nonce-0001",
+  "play_entries": 1,
+  "states": [
+    "title",
+    "play",
+    "win",
+    "lose",
+    "restart_play",
+    "restart"
+  ],
+  "console_errors": 0,
+  "generated_at": "2026-12-09T22:58:59Z"
+}

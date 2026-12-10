@@ -1,0 +1,20 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_spec.py --spec /tmp/opencode/phase2.2-checkers-selftest/brief-underspecified.json --game /tmp/opencode/phase2.2-checkers-selftest/brief-underspecified-game
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_spec: FAIL
+  [brief] title must be a non-empty string
+  [brief] fantasy must be a non-empty string
+  [brief] core_verb must be a non-empty string
+  [brief] goal must be a non-empty string
+  [brief] hazard must be a non-empty string
+  [brief] win must be a non-empty string
+  [brief] lose must be a non-empty string
+  [brief] restart must be a non-empty string
+  [brief] art must be a non-empty string
+  [brief] audio must be a non-empty string
+  [brief] done_when must be a non-empty string
+  [brief] controls.start must be a non-empty string
+  [brief] screens must list at least three non-empty screen names
+
+exit=1 expected=1
+gate=[brief] gate_present=True
+RESULT: PASS

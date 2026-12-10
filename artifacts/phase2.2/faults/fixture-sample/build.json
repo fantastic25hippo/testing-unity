@@ -1,0 +1,18 @@
+{
+  "schema": "build/v1",
+  "synthetic": true,
+  "command": "unity build",
+  "status": "success",
+  "success": true,
+  "errors": [],
+  "cli_exit": 0,
+  "marker": "Build Finished, Result: Success",
+  "target": "StandaloneLinux64",
+  "artifact": "Builds/fixture.x86_64",
+  "artifact_sha256": "9be2bdbf8d548147352bea9a46ccb17c2325842472ff2cfb0b199204b3b44176",
+  "artifact_size": 15792,
+  "started_at": "2026-12-09T22:54:29Z",
+  "ended_at": "2026-12-09T22:54:49Z",
+  "log": "build.log",
+  "provenance": "provenance.json"
+}

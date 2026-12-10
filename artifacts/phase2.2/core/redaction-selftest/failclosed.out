@@ -1,0 +1,3 @@
+redact: cannot rewrite /tmp/opencode/a-redact-evidence/readonly/secret.log: [Errno 13] Permission denied: '/tmp/opencode/a-redact-evidence/readonly/secret.log.redact.tmp'
+GATE S1 FAIL: redaction failed or residual token in /tmp/opencode/a-redact-evidence/readonly/secret.log
+fail_closed_exit=1

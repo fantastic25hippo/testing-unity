@@ -1,0 +1,10 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_evidence.py --game /tmp/opencode/phase2.2-checkers-selftest/check_evidence-exit-code-fail --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --evidence /tmp/opencode/phase2.2-checkers-selftest/check_evidence-exit-code-fail/evidence --no-write --allow-synthetic
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_evidence: FAIL
+  [verify-meta] status 'failed', expected passed
+  [exit-codes] phase 'build' status 'failed'
+  [exit-codes] phase 'build' exit 1, expected 0
+
+exit=1 expected=1
+gate=[exit-codes] gate_present=True
+RESULT: PASS

@@ -1,0 +1,11 @@
+{
+  "schema": "artifact/v1",
+  "synthetic": true,
+  "relative_path": "Builds/fixture.x86_64",
+  "path": "/tmp/opencode/phase2.2-e2/selftest/fixture-base/games/fixture/Builds/fixture.x86_64",
+  "artifact": "Builds/fixture.x86_64",
+  "sha256": "9be2bdbf8d548147352bea9a46ccb17c2325842472ff2cfb0b199204b3b44176",
+  "bytes": 15792,
+  "target": "StandaloneLinux64",
+  "generated_at": "2026-12-09T22:54:49Z"
+}

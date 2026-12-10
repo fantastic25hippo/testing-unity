@@ -1,0 +1,17 @@
+{
+  "bytes": 8596,
+  "format": "PNG",
+  "height": 1080,
+  "issues": [],
+  "luminance_mean": 74.0,
+  "luminance_stddev": 0.0,
+  "mode": "RGB",
+  "path": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/captures/title.png",
+  "present": true,
+  "sha256": "ec8ade1056bdbc7b08a7d6fc1b0bdc1075e1f0474f75101d862210827593f558",
+  "stddev": 0.0,
+  "uniform": true,
+  "unique_colors": 1,
+  "valid": true,
+  "width": 1920
+}

@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "command": "build",
+  "data": {
+    "target": "StandaloneLinux64",
+    "logFile": "/home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture/evidence/build/build.log",
+    "version": null,
+    "editorErrors": [],
+    "provenance": "/home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture/evidence/build/provenance.json",
+    "outputPath": "/home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture/Builds/fixture.x86_64"
+  },
+  "errors": [],
+  "warnings": []
+}

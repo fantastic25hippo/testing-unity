@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "game": "/home/sahil/.t3/worktrees/testing-unity/t3-392a8969-3793d46a1192a9a6/games/fixture",
+  "slug": "fixture",
+  "written_at_utc": "2026-12-10T00:12:22Z",
+  "editmode": {
+    "exit": 0,
+    "summary": "5 5 0 0 Passed",
+    "xml": "evidence/tests/editmode.xml",
+    "log": "evidence/tests/editmode.log",
+    "cli": "evidence/tests/editmode-cli.json"
+  },
+  "playmode": {
+    "exit": 1,
+    "summary": "7 1 6 0 Failed(Child)",
+    "xml": "evidence/tests/playmode.xml",
+    "log": "evidence/tests/playmode.log",
+    "cli": "evidence/tests/playmode-cli.json"
+  },
+  "status": "failed"
+}

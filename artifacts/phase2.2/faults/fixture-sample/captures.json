@@ -1,0 +1,143 @@
+{
+  "schema": "captures/v1",
+  "synthetic": true,
+  "passed": true,
+  "editor": false,
+  "upscaled": false,
+  "native": true,
+  "required": {
+    "width": 1920,
+    "height": 1080,
+    "states": [
+      "title",
+      "play",
+      "win",
+      "lose",
+      "restart_play",
+      "restart"
+    ]
+  },
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "native_resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "width": 1920,
+  "height": 1080,
+  "captures": [
+    {
+      "state": "title",
+      "id": "title",
+      "file": "captures/title.png",
+      "width": 1920,
+      "height": 1080,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "native": true,
+      "editor": false,
+      "upscaled": false,
+      "source": "standalone-player",
+      "sha256": "482e461f0e50dc0835155d31d5eb1b5853dc67cd7ee829483003bf966b066afe",
+      "captured_at": "2026-12-09T22:56:09Z"
+    },
+    {
+      "state": "play",
+      "id": "play",
+      "file": "captures/play.png",
+      "width": 1920,
+      "height": 1080,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "native": true,
+      "editor": false,
+      "upscaled": false,
+      "source": "standalone-player",
+      "sha256": "0a472897e70d171785fc802cc881795ed457a81e073706ad53e4eef8c883ea55",
+      "captured_at": "2026-12-09T22:56:19Z"
+    },
+    {
+      "state": "win",
+      "id": "win",
+      "file": "captures/win.png",
+      "width": 1920,
+      "height": 1080,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "native": true,
+      "editor": false,
+      "upscaled": false,
+      "source": "standalone-player",
+      "sha256": "bbfc7649159a9b25f99dd1f97fdc5918306fe4560ab1ee57cebacc203133275b",
+      "captured_at": "2026-12-09T22:56:29Z"
+    },
+    {
+      "state": "lose",
+      "id": "lose",
+      "file": "captures/lose.png",
+      "width": 1920,
+      "height": 1080,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "native": true,
+      "editor": false,
+      "upscaled": false,
+      "source": "standalone-player",
+      "sha256": "ba4942cb6daaf9f42a755548d9adfabc9a1a1f30cfe318c2971102d5e063d6b3",
+      "captured_at": "2026-12-09T22:56:39Z"
+    },
+    {
+      "state": "restart_play",
+      "id": "restart_play",
+      "file": "captures/restart_play.png",
+      "width": 1920,
+      "height": 1080,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "native": true,
+      "editor": false,
+      "upscaled": false,
+      "source": "standalone-player",
+      "sha256": "4038feac28e7f83fdda42ed427d514acf5fd76d63f30156fd2d6c7062d83df29",
+      "captured_at": "2026-12-09T22:56:49Z"
+    },
+    {
+      "state": "restart",
+      "id": "restart",
+      "file": "captures/restart.png",
+      "width": 1920,
+      "height": 1080,
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "native": true,
+      "editor": false,
+      "upscaled": false,
+      "source": "standalone-player",
+      "sha256": "7e23faadb0f8490fe45af32fdde33c897025c3f408ca8517749865f8da8e2af1",
+      "captured_at": "2026-12-09T22:56:59Z"
+    }
+  ],
+  "clip": {
+    "file": "clip.mp4",
+    "valid": true,
+    "duration_s": 20.0,
+    "duration_seconds": 20.0,
+    "width": 1920,
+    "height": 1080,
+    "sha256": "e85326cb711a070a4497ae230361aeaa40512d982810195b8730f783d73469dd"
+  }
+}

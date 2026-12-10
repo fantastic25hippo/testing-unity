@@ -1,0 +1,9 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_evidence.py --game /tmp/opencode/phase2.2-checkers-selftest/check_evidence-short-play-fail --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --evidence /tmp/opencode/phase2.2-checkers-selftest/check_evidence-short-play-fail/evidence --no-write --allow-synthetic
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_evidence: FAIL
+  [short-play] smoke run1 play_frames 1800 < 3600
+  [short-play] smoke run1 play_seconds 30.0 < 59.0
+
+exit=1 expected=1
+gate=[short-play] gate_present=True
+RESULT: PASS

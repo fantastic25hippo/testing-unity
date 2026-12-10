@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "final": true,
+  "actual": true,
+  "source_revision": "ae87482",
+  "code_tip": "38c585a",
+  "boot_config_guid": "f5ef2da0e4664511ada6a0285f0ffb44",
+  "preserved_copy": "/tmp/opencode/phase2.2-core-player-38c585a-actual/fixture",
+  "executable_sha256": "acca1b8568202670d3dba8f06c2fc82be8e7d33b9674655ab3d6fbb4dd0eae59",
+  "tree_sha256": "63f5f7ce52ec0457e7c6a6e7a0952692019095aed0da147663929af8420455ef",
+  "tree_method": "cd Builds && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum",
+  "files": 183,
+  "declared_executable_sha256": "acca1b8568202670d3dba8f06c2fc82be8e7d33b9674655ab3d6fbb4dd0eae59",
+  "declared_tree_sha256": "63f5f7ce52ec0457e7c6a6e7a0952692019095aed0da147663929af8420455ef",
+  "observed_matches_declared": true,
+  "run_evidence": "play.json",
+  "stale_not_used_for_binding": [
+    "82a878ad996ca2b4699791ea50d0dd69406d7cb97c78a0cf126073b27cd2196b",
+    "924f4e50be88e9d2548bf1baa2b7d9afede0fe3afab4e0668e63b20f5e66bfca",
+    "4622131674ea91fc6acccbdf8624a37856cdb90f9ef28784fff47be2beb01d83"
+  ],
+  "note": "A's actual non-normalized canonical tree is 63f5f7ce; 462213 is retired and must not be used. The executable hash is unchanged across the refresh. Raw text logs in logs/ are trailing-whitespace-normalized before hashing."
+}

@@ -1,0 +1,7 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_quality.py --quality /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/unity/templates/quality.json --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_quality: OK ids=AC1,AC2,AC3,AC4,AC5,AC6,AC7 dimensions=readability,control,feedback,coherence critic_agreement=not-required-phase5
+
+exit=0 expected=0
+gate=- gate_present=True
+RESULT: PASS

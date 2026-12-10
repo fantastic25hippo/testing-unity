@@ -1,0 +1,1 @@
+{"state": "Title", "play_entries": 0, "run_serial": 0, "resolution": {"width": 1920, "height": 1080, "mode": "Windowed"}, "written_at_utc": "2026-12-10T00:20:10.0735330Z", "final": false}

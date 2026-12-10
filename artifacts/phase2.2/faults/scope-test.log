@@ -1,0 +1,43 @@
+freeze=e1fe093ecd086c6a168f47fe79ed89d53d7d92d3
+== clean stage tree with generated game ==
+GATE S1 PASS: scope confined to games/fixture/**; harness at e1fe093ecd086c6a168f47fe79ed89d53d7d92d3 unchanged (HEAD e1fe093ecd086c6a168f47fe79ed89d53d7d92d3)
+clean stage tree with generated game exit=0 expected=pass
+== ignored Library inside game is allowed ==
+GATE S1 PASS: scope confined to games/fixture/**; harness at e1fe093ecd086c6a168f47fe79ed89d53d7d92d3 unchanged (HEAD e1fe093ecd086c6a168f47fe79ed89d53d7d92d3)
+ignored Library inside game is allowed exit=0 expected=pass
+== tracked harness edit rejected ==
+GATE S1 FAIL: check_scope: out-of-scope tracked change: scripts/check_manifests.sh (only games/fixture/** may change; harness is frozen at e1fe093ecd086c6a168f47fe79ed89d53d7d92d3)
+tracked harness edit rejected exit=1 expected=fail
+== untracked root file rejected ==
+GATE S1 FAIL: check_scope: out-of-scope untracked file: out-of-scope.txt (only games/fixture/** may change; harness is frozen at e1fe093ecd086c6a168f47fe79ed89d53d7d92d3)
+untracked root file rejected exit=1 expected=fail
+== ignored root file rejected ==
+GATE S1 FAIL: check_scope: out-of-scope ignored file: artifacts/evil.txt (only games/fixture/** may change; harness is frozen at e1fe093ecd086c6a168f47fe79ed89d53d7d92d3)
+ignored root file rejected exit=1 expected=fail
+== index-only staged edit rejected ==
+GATE S1 FAIL: check_scope: out-of-scope staged change: scripts/check_manifests.sh (only games/fixture/** may change; harness is frozen at e1fe093ecd086c6a168f47fe79ed89d53d7d92d3)
+index-only staged edit rejected exit=1 expected=fail
+== staged new harness file then deleted rejected ==
+GATE S1 FAIL: check_scope: out-of-scope staged change: staged-new-harness.txt (only games/fixture/** may change; harness is frozen at e1fe093ecd086c6a168f47fe79ed89d53d7d92d3)
+staged new harness file then deleted rejected exit=1 expected=fail
+== assume-unchanged harness edit rejected ==
+GATE S1 FAIL: check_scope: non-H index flag (h): scripts/check_manifests.sh (only games/fixture/** may change)
+assume-unchanged harness edit rejected exit=1 expected=fail
+== in-game edit allowed ==
+GATE S1 PASS: scope confined to games/fixture/**; harness at e1fe093ecd086c6a168f47fe79ed89d53d7d92d3 unchanged (HEAD e1fe093ecd086c6a168f47fe79ed89d53d7d92d3)
+in-game edit allowed exit=0 expected=pass
+== game-root symlink allowed ==
+GATE S1 PASS: scope confined to games/fixture/**; harness at e1fe093ecd086c6a168f47fe79ed89d53d7d92d3 unchanged (HEAD e1fe093ecd086c6a168f47fe79ed89d53d7d92d3)
+game-root symlink allowed exit=0 expected=pass
+== game symlink escape rejected ==
+GATE S1 FAIL: check_scope: game symlink escapes games/fixture/: harness-link -> /tmp/opencode/phase2.2-e2/scripts
+game symlink escape rejected exit=1 expected=fail
+== committed harness edit rejected vs pinned baseline ==
+GATE S1 FAIL: check_scope: out-of-scope tracked change: scripts/check_manifests.sh (only games/fixture/** may change; harness is frozen at e1fe093ecd086c6a168f47fe79ed89d53d7d92d3)
+committed harness edit rejected vs pinned baseline exit=1 expected=fail
+== committed harness edit not caught by default HEAD (documented) ==
+GATE S1 PASS: scope confined to games/fixture/**; harness at c65cc48d5ea4a5d2967f97a4cc407669aae64160 unchanged (HEAD c65cc48d5ea4a5d2967f97a4cc407669aae64160)
+committed harness edit not caught by default HEAD (documented) exit=0 expected=pass
+final tree:
+?? games/
+scope-test failures=0

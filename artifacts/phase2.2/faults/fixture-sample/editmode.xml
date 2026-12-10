@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="1" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" start-time="2026-12-09 22:54:19Z" end-time="2026-12-09 22:54:39Z">
+  <test-suite type="TestSuite" name="Scaffold" fullname="Scaffold" result="Passed" testcasecount="5" total="5" passed="5" failed="0">
+    <test-suite type="TestSuite" name="EditMode" fullname="Scaffold.EditMode" result="Passed" testcasecount="5" total="5" passed="5" failed="0">
+      <test-suite type="TestFixture" name="ConfigTests" fullname="Scaffold.Tests.EditMode.ConfigTests" classname="Scaffold.Tests.EditMode.ConfigTests" result="Passed" testcasecount="5" total="5" passed="5" failed="0">
+        <test-case id="1000" name="C1_InputHandlerIsInputSystemOnly" fullname="Scaffold.Tests.EditMode.ConfigTests.C1_InputHandlerIsInputSystemOnly" methodname="C1_InputHandlerIsInputSystemOnly" classname="Scaffold.Tests.EditMode.ConfigTests" result="Passed" duration="0.010" asserts="0" />
+        <test-case id="1001" name="C2_UrpUsesThe2DRenderer" fullname="Scaffold.Tests.EditMode.ConfigTests.C2_UrpUsesThe2DRenderer" methodname="C2_UrpUsesThe2DRenderer" classname="Scaffold.Tests.EditMode.ConfigTests" result="Passed" duration="0.010" asserts="0" />
+        <test-case id="1002" name="C3_MainSceneIsInTheBuild" fullname="Scaffold.Tests.EditMode.ConfigTests.C3_MainSceneIsInTheBuild" methodname="C3_MainSceneIsInTheBuild" classname="Scaffold.Tests.EditMode.ConfigTests" result="Passed" duration="0.010" asserts="0" />
+        <test-case id="1003" name="C4_ActiveTargetIsStandaloneLinux64" fullname="Scaffold.Tests.EditMode.ConfigTests.C4_ActiveTargetIsStandaloneLinux64" methodname="C4_ActiveTargetIsStandaloneLinux64" classname="Scaffold.Tests.EditMode.ConfigTests" result="Passed" duration="0.010" asserts="0" />
+        <test-case id="1004" name="C5_NativeResolutionIs1920x1080Windowed" fullname="Scaffold.Tests.EditMode.ConfigTests.C5_NativeResolutionIs1920x1080Windowed" methodname="C5_NativeResolutionIs1920x1080Windowed" classname="Scaffold.Tests.EditMode.ConfigTests" result="Passed" duration="0.010" asserts="0" />
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

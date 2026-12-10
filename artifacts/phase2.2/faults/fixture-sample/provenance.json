@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "outcome": "success",
+  "exitCode": 0,
+  "editor": {
+    "version": "6000.6.12f1"
+  },
+  "batch_mode": true,
+  "build": {
+    "target": "StandaloneLinux64",
+    "outputPath": "/tmp/opencode/phase2.2-e2/selftest/fixture-base/games/fixture/Builds/fixture.x86_64"
+  },
+  "out": "/tmp/opencode/phase2.2-e2/selftest/fixture-base/games/fixture/Builds/fixture.x86_64",
+  "log": "/tmp/opencode/phase2.2-e2/selftest/fixture-base/games/fixture/evidence/build/build.log",
+  "artifact_sha256": "9be2bdbf8d548147352bea9a46ccb17c2325842472ff2cfb0b199204b3b44176",
+  "sha256": "9be2bdbf8d548147352bea9a46ccb17c2325842472ff2cfb0b199204b3b44176",
+  "nonce": "fault-verify-nonce-0001",
+  "result": "Success",
+  "success": true,
+  "built_at": "2026-12-09T22:54:49Z"
+}

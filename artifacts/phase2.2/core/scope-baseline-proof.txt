@@ -1,0 +1,15 @@
+scope_baseline_default=ae874822a5b48d78361c68d8adb569c4a01df7ba
+scope_baseline_explicit=38c585ae72cf2d220cdbdff0d3d81eedae42dac3
+scope_pass_baseline_ae87482=GATE S1 PASS: scope confined to games/fixture/**; harness at ae874822a5b48d78361c68d8adb569c4a01df7ba unchanged (HEAD ae874822a5b48d78361c68d8adb569c4a01df7ba)
+scope_drift_baseline_38c585a=GATE S1 FAIL: check_scope: out-of-scope tracked change: artifacts/phase2.2/core/CODE.sha256 (only games/fixture/** may change; harness is frozen at 38c585ae72cf2d220cdbdff0d3d81eedae42dac3)
+verify_meta_default_scope_baseline=ae874822a5b48d78361c68d8adb569c4a01df7ba
+verify_meta_default_scope_baseline_ref=ae874822a5b48d78361c68d8adb569c4a01df7ba
+verify_meta_explicit_scope_baseline=38c585ae72cf2d220cdbdff0d3d81eedae42dac3
+verify_meta_explicit_scope_baseline_ref=38c585ae72cf2d220cdbdff0d3d81eedae42dac3
+verify_scope_invocation=176:run_phase S1 check_scope bash "$REPO_ROOT/scripts/check_scope.sh" --game "$GAME" --repo "$REPO_ROOT" --baseline "$SCOPE_SHA"
+verify_baseline_resolution=39:SCOPE_BASELINE="${SCOPE_BASELINE:-$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || true)}"
+makefile_scope_baseline=13:SCOPE_BASELINE ?= $(shell git rev-parse HEAD 2>/dev/null)
+32:	@echo "make check_scope SLUG=...    Whole-tree scope gate (SCOPE_BASELINE defaults to HEAD)."
+72:	@SPEC="$(SPEC)" SCOPE_BASELINE="$(SCOPE_BASELINE)" bash scripts/verify.sh --game "$(GAME)"
+85:	@bash scripts/check_scope.sh --game "$(GAME)" --repo "$(REPO_ROOT)" --baseline "$(SCOPE_BASELINE)"
+external_checker=E-owned check_scope.sh from t3-bff3788e-c0b0a61cc2df67d6, run read-only; not edited

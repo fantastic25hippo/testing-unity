@@ -1,0 +1,7 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_spec.py --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/pilot0.json --game /tmp/opencode/phase2.2-checkers-selftest/base
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_spec: SKIP historical specs/pilot0.json sha256=afbd671d9718b1a86373893261a2a2a535ce2dda69e620f24d3a7fc6114c03fa reason=pilot0 AC meanings diverge from AC-MANIFEST; make new refuses it
+
+exit=0 expected=0
+gate=SKIP historical gate_present=True
+RESULT: PASS

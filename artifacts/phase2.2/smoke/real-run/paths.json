@@ -1,0 +1,23 @@
+{
+  "archive_root": "/home/sahil/.t3/worktrees/testing-unity/t3-883997be-835cceee3d33d759/artifacts/phase2.2/smoke/real-run/archive-game",
+  "files": {
+    "artifact": "A canonical player not archived; see build-verification.txt",
+    "display": "display.json (raw original) + archive-game/evidence/smoke/display.json",
+    "game": "archive-game",
+    "run1_log": "run1.log (raw original) + archive-game/evidence/smoke/run1.log",
+    "run1_meta": "run1.meta.json (raw original) + archive-game/evidence/smoke/run1.meta.json",
+    "run1_probe": "run1.json (raw original) + archive-game/evidence/smoke/run1.json",
+    "run2_log": "run2.log (raw original) + archive-game/evidence/smoke/run2.log",
+    "run2_meta": "run2.meta.json (raw original) + archive-game/evidence/smoke/run2.meta.json",
+    "run2_probe": "run2.json (raw original) + archive-game/evidence/smoke/run2.json",
+    "run3_log": "run3.log (raw original) + archive-game/evidence/smoke/run3.log",
+    "run3_meta": "run3.meta.json (raw original) + archive-game/evidence/smoke/run3.meta.json",
+    "run3_probe": "run3.json (raw original) + archive-game/evidence/smoke/run3.json",
+    "smoke": "smoke.json (raw original) + archive-game/evidence/smoke/smoke.json (rewritten)",
+    "spec": "archive-game/spec.json"
+  },
+  "historical_staging_root": "/home/sahil/.t3/worktrees/testing-unity/t3-883997be-835cceee3d33d759/games/fixture",
+  "kind": "smoke_player_archive_paths",
+  "note": "Raw copies remain byte-identical except trailing-whitespace stripping of logs/console. archive-game rewrites evidence-file paths and probe hashes so the archive is self-contained; artifact/argv in archive metas retain historical staging paths.",
+  "schema": 1
+}

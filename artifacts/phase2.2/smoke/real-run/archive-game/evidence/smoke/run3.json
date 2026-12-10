@@ -1,0 +1,38 @@
+{
+  "batch_mode": false,
+  "build_index": 0,
+  "editor": false,
+  "final": true,
+  "nonce": "smoke-20261210T002541Z-r3-ff8e626ef3746f70",
+  "nonce_present": true,
+  "output_path": "/home/sahil/.t3/worktrees/testing-unity/t3-883997be-835cceee3d33d759/artifacts/phase2.2/smoke/real-run/archive-game/evidence/smoke/run3.json",
+  "play_entries": 0,
+  "product": "fixture",
+  "resolution": {
+    "height": 1080,
+    "mode": "FullScreenWindow",
+    "width": 1920
+  },
+  "run_id": "smoke-r3-20261210T002541Z-ff8e626ef3746f70",
+  "run_serial": 0,
+  "scene": "Main",
+  "schema": 1,
+  "started_at_utc": "2026-12-10T00:25:43.9621640Z",
+  "state": "Title",
+  "state_transitions": [],
+  "stats": {
+    "fps": 0.0,
+    "frames": 3786,
+    "max_ms": 0.0,
+    "mean_ms": 0.0,
+    "p50_ms": 0.0,
+    "p95_ms": 0.0,
+    "p99_ms": 0.0,
+    "play_frames": 0,
+    "play_seconds": 0.0,
+    "samples": 0,
+    "samples_dropped": 0
+  },
+  "unity_version": "6000.6.12f1",
+  "written_at_utc": "2026-12-10T00:26:47.7773040Z"
+}

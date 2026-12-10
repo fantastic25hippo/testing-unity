@@ -1,0 +1,116 @@
+{
+  "schema": "smoke/v1",
+  "synthetic": true,
+  "status": "passed",
+  "ok": true,
+  "passed": true,
+  "failures": [],
+  "target_fps": 60,
+  "min_frames": 3600,
+  "p95_limit_ms": 16.7,
+  "threshold_ms": 16.7,
+  "thresholds": {
+    "runs": 3,
+    "min_frames": 3600,
+    "max_p95_ms": 16.7
+  },
+  "measurement_source": "runprobe-player",
+  "median_p95_ms": 15.2,
+  "p95_median_ms": 15.2,
+  "p95_values_ms": [
+    15.1,
+    15.2,
+    15.3
+  ],
+  "p95_cv": 0.01,
+  "pointer_parked": true,
+  "spec_sha256": "f48d4904d79a967e7a2deba465cfbecd698dc16c6d5b9463eca0a39590e950b1",
+  "nonce": "fault-verify-nonce-0001",
+  "runs": [
+    {
+      "run": 1,
+      "run_id": "fault-smoke-run-1",
+      "nonce": "fault-smoke-nonce-01",
+      "frames": 3720,
+      "play_frames": 3660,
+      "play_seconds": 60.1,
+      "p95_ms": 15.1,
+      "fps_avg_play": 60.8,
+      "play_entries": 1,
+      "state": "Play",
+      "screen": [
+        1920,
+        1080
+      ],
+      "pointer_parked": true,
+      "pointer_before": {
+        "x": 3512,
+        "y": 8
+      },
+      "pointer_after": {
+        "x": 3512,
+        "y": 8
+      },
+      "wall_seconds": 64.0,
+      "player_exit": 0,
+      "measurement_source": "runprobe-player"
+    },
+    {
+      "run": 2,
+      "run_id": "fault-smoke-run-2",
+      "nonce": "fault-smoke-nonce-02",
+      "frames": 3720,
+      "play_frames": 3660,
+      "play_seconds": 60.1,
+      "p95_ms": 15.2,
+      "fps_avg_play": 60.8,
+      "play_entries": 1,
+      "state": "Play",
+      "screen": [
+        1920,
+        1080
+      ],
+      "pointer_parked": true,
+      "pointer_before": {
+        "x": 3512,
+        "y": 8
+      },
+      "pointer_after": {
+        "x": 3512,
+        "y": 8
+      },
+      "wall_seconds": 64.0,
+      "player_exit": 0,
+      "measurement_source": "runprobe-player"
+    },
+    {
+      "run": 3,
+      "run_id": "fault-smoke-run-3",
+      "nonce": "fault-smoke-nonce-03",
+      "frames": 3720,
+      "play_frames": 3660,
+      "play_seconds": 60.1,
+      "p95_ms": 15.3,
+      "fps_avg_play": 60.8,
+      "play_entries": 1,
+      "state": "Play",
+      "screen": [
+        1920,
+        1080
+      ],
+      "pointer_parked": true,
+      "pointer_before": {
+        "x": 3512,
+        "y": 8
+      },
+      "pointer_after": {
+        "x": 3512,
+        "y": 8
+      },
+      "wall_seconds": 64.0,
+      "player_exit": 0,
+      "measurement_source": "runprobe-player"
+    }
+  ],
+  "generated_at": "2026-12-09T23:02:39Z"
+}

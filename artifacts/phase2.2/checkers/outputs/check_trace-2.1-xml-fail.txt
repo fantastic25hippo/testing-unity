@@ -1,0 +1,14 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_trace.py --game /tmp/opencode/phase2.2-checkers-selftest/base --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --xml /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/artifacts/phase2/playmode.xml --scaffold /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scaffold
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_trace: FAIL
+  [ac-pass] test-run result is 'Failed(Child)', expected 'Passed'
+  [ac-pass] AC2 (AC2_StartEntersPlayingOnce) result 'Failed', expected 'Passed'
+  [ac-pass] AC3 (AC3_MoveInputChangesPlayerPosition) result 'Failed', expected 'Passed'
+  [ac-pass] AC4 (AC4_HazardContactCostsHearts) result 'Failed', expected 'Passed'
+  [ac-pass] AC5 (AC5_ZeroHeartsLoses) result 'Failed', expected 'Passed'
+  [ac-pass] AC6 (AC6_AllCellsWin) result 'Failed', expected 'Passed'
+  [ac-pass] AC7 (AC7_RestartResetsTheRun) result 'Failed', expected 'Passed'
+
+exit=1 expected=1
+gate=[ac-pass] gate_present=True
+RESULT: PASS

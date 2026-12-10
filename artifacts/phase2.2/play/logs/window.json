@@ -1,0 +1,25 @@
+{
+  "geometry": {
+    "client_x": 0,
+    "client_y": 0,
+    "depth": 24,
+    "height": 1080,
+    "map_state": 2,
+    "mapped": true,
+    "width": 1920,
+    "x": 0,
+    "y": 0
+  },
+  "id": "0x5c00008",
+  "id_decimal": 96469000,
+  "pid": 846203,
+  "screen": {
+    "height": 1080,
+    "width": 1920
+  },
+  "title": "fixture",
+  "wm_class": {
+    "class": "fixture.x86_64",
+    "instance": "fixture.x86_64"
+  }
+}

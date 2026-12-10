@@ -1,0 +1,257 @@
+Agent C first-pass proof (No Unity Editor or player was launched)
+date_utc=2026-12-09T23:13:22Z
+repo=/home/sahil/.t3/worktrees/testing-unity/t3-883997be-835cceee3d33d759
+git_head=51c49e8a69acbe097d6ee77aad84452fd4f49ed1
+code_fix_tip=51c49e8a69acbe097d6ee77aad84452fd4f49ed1
+evidence_tip=51c49e8a69acbe097d6ee77aad84452fd4f49ed1
+git_status=
+branch=t3/smoke-60s-player-probe-runs
+scripts_tree_hash_command=git ls-tree -r 51c49e8a69acbe097d6ee77aad84452fd4f49ed1 -- scripts | sha256sum
+scripts_tree_sha256=5e377d1af9f4339054ef869d18e0f24bf1c6fd8096307aa455f32befb509d9a9
+evidence_tree_hash_command=git ls-tree -r 51c49e8a69acbe097d6ee77aad84452fd4f49ed1 -- artifacts/phase2.2/smoke | sha256sum
+evidence_tree_sha256=14f2e8a26801a280036a2774f5b72c4c97e1b6139facc18808e53c8fdd5c0090
+note=This log is committed in a final log-only commit that cannot contain its own SHA; code_fix_tip/evidence_tip name the real tip containing the tested scripts and real-run evidence. The scripts_tree_sha256 is reproducible from that tip with the exact command above.
+display=:0 xauthority=/home/sahil/.Xauthority
+----------------------------------------------------------------
+$ bash -n scripts/smoke_player.sh
+exit=0
+----------------------------------------------------------------
+$ python3 -
+ast_parse_ok scripts/smoke_window.py
+ast_parse_ok scripts/smoke_launch.py
+ast_parse_ok scripts/smoke_stats.py
+exit=0
+----------------------------------------------------------------
+$ python3 scripts/smoke_window.py status --require-width 1920 --require-height 1080
+{
+  "action": "status",
+  "display": ":0",
+  "ok": true,
+  "pointer": {
+    "x": 4,
+    "y": 36
+  },
+  "screen": {
+    "height": 1080,
+    "width": 1920
+  },
+  "xtest": true
+}
+exit=0
+----------------------------------------------------------------
+$ python3 scripts/smoke_window.py find --title testing-unity --timeout 1
+{
+  "action": "find",
+  "window": {
+    "class": "com.t3tools.t3code.com.t3tools.T3Code",
+    "geometry": {
+      "area": 1996800,
+      "height": 1040,
+      "width": 1920,
+      "x": 0,
+      "y": 0
+    },
+    "id": 85983236,
+    "id_hex": "0x5200004",
+    "pid": 43420,
+    "title": "testing-unity / Phase 2.2 Verify Harness Orchestration",
+    "viewable": true
+  }
+}
+exit=0
+found_window_id=85983236
+----------------------------------------------------------------
+$ python3 scripts/smoke_window.py find --pid 999999 --title testing-unity --timeout 1
+{
+  "action": "find",
+  "error": "no window found for pid=999999 title='testing-unity' within 1.0s (saw 6 viewable windows)",
+  "ok": false
+}
+exit=3
+----------------------------------------------------------------
+$ python3 scripts/smoke_window.py info --window 85983236
+{
+  "action": "info",
+  "window": {
+    "class": "com.t3tools.t3code.com.t3tools.T3Code",
+    "geometry": {
+      "area": 1996800,
+      "height": 1040,
+      "width": 1920,
+      "x": 0,
+      "y": 0
+    },
+    "id": 85983236,
+    "id_hex": "0x5200004",
+    "pid": 43420,
+    "title": "testing-unity / Phase 2.2 Verify Harness Orchestration",
+    "viewable": true
+  }
+}
+exit=0
+----------------------------------------------------------------
+$ python3 scripts/smoke_window.py park --dry-run
+{
+  "action": "park_pointer",
+  "display": ":0",
+  "dry_run": true,
+  "from": {
+    "x": 4,
+    "y": 36
+  },
+  "moved": false,
+  "screen": {
+    "height": 1080,
+    "width": 1920
+  },
+  "to": {
+    "x": 4,
+    "y": 4
+  }
+}
+exit=0
+----------------------------------------------------------------
+$ python3 scripts/smoke_window.py focus --window 85983236 --dry-run
+{
+  "action": "focus_window",
+  "dry_run": true,
+  "focus_before": true,
+  "focus_before_window": "0x5200004",
+  "focus_ok": true,
+  "window": "0x5200004"
+}
+exit=0
+----------------------------------------------------------------
+$ python3 scripts/smoke_window.py send-space --window 85983236 --dry-run
+{
+  "action": "send_space",
+  "dry_run": true,
+  "focus_ok": true,
+  "focus_window": "0x5200004",
+  "input_method": "xtest-space",
+  "key": "space",
+  "keycode": 65,
+  "sent": false,
+  "window": "0x5200004",
+  "xtest": true
+}
+exit=0
+----------------------------------------------------------------
+$ python3 scripts/smoke_window.py close --window 85983236 --dry-run
+{
+  "action": "close_window",
+  "dry_run": true,
+  "sent": false,
+  "window": "0x5200004",
+  "wm_delete_supported": true
+}
+exit=0
+----------------------------------------------------------------
+$ bash scripts/smoke_player.sh /tmp/opencode/c-firstpass-game --dry-run
+smoke_player: DRY RUN (no Unity player will be launched)
+  game=/tmp/opencode/c-firstpass-game
+  spec=/tmp/opencode/c-firstpass-game/spec.json
+  slug=fixture target_fps=60
+  artifact=/tmp/opencode/c-firstpass-game/Builds/fixture.x86_64
+  artifact executable=yes
+  runs=3 play_seconds=60 warmup=2 grace=3
+  thresholds: min_frames=3600 p95_max=16.7ms
+  planned run1: /tmp/opencode/c-firstpass-game/Builds/fixture.x86_64 -probe-out /tmp/opencode/c-firstpass-game/evidence/smoke/run1.json -probe-run-id DRY-RUN-r1 -probe-nonce DRY-RUN-NONCE-r1 ... -screen-fullscreen 1 -screen-width 1920 -screen-height 1080 -logFile /tmp/opencode/c-firstpass-game/evidence/smoke/run1.log
+  planned run2: /tmp/opencode/c-firstpass-game/Builds/fixture.x86_64 -probe-out /tmp/opencode/c-firstpass-game/evidence/smoke/run2.json -probe-run-id DRY-RUN-r2 -probe-nonce DRY-RUN-NONCE-r2 ... -screen-fullscreen 1 -screen-width 1920 -screen-height 1080 -logFile /tmp/opencode/c-firstpass-game/evidence/smoke/run2.log
+  planned run3: /tmp/opencode/c-firstpass-game/Builds/fixture.x86_64 -probe-out /tmp/opencode/c-firstpass-game/evidence/smoke/run3.json -probe-run-id DRY-RUN-r3 -probe-nonce DRY-RUN-NONCE-r3 ... -screen-fullscreen 1 -screen-width 1920 -screen-height 1080 -logFile /tmp/opencode/c-firstpass-game/evidence/smoke/run3.log
+smoke_player: DRY RUN complete; this is not acceptance evidence
+exit=0
+----------------------------------------------------------------
+$ python3 scripts/smoke_launch.py run --dry-run --artifact /bin/true --probe-out /tmp/opencode/c-firstpass-game/evidence/smoke/run1.json --meta /tmp/opencode/c-firstpass-game/evidence/smoke/run1.meta.json --log /tmp/opencode/c-firstpass-game/evidence/smoke/run1.log --run-id dry-r1 --nonce smoke-20261210T000000Z-r1-abcd0001 --product fixture --run-index 1 --script-started 2026-12-10T00:00:00.000Z
+{
+  "dry_run": true,
+  "argv": [
+    "/bin/true",
+    "-probe-out",
+    "/tmp/opencode/c-firstpass-game/evidence/smoke/run1.json",
+    "-probe-run-id",
+    "dry-r1",
+    "-probe-nonce",
+    "smoke-20261210T000000Z-r1-abcd0001",
+    "-screen-fullscreen",
+    "1",
+    "-screen-width",
+    "1920",
+    "-screen-height",
+    "1080",
+    "-logFile",
+    "/tmp/opencode/c-firstpass-game/evidence/smoke/run1.log"
+  ],
+  "meta": "/tmp/opencode/c-firstpass-game/evidence/smoke/run1.meta.json"
+}
+exit=0
+----------------------------------------------------------------
+$ python3 scripts/smoke_launch.py run --dry-run --artifact /bin/true --probe-out /tmp/opencode/c-firstpass-game/evidence/smoke/empty-nonce.json --meta /tmp/opencode/c-firstpass-game/evidence/smoke/empty-nonce.meta.json --log /tmp/opencode/c-firstpass-game/evidence/smoke/empty-nonce.log --run-id dry-empty --nonce  --product fixture --run-index 1 --script-started 2026-12-10T00:00:00.000Z
+smoke_launch: refusing to launch without a fresh non-empty run-id and nonce
+exit=2
+----------------------------------------------------------------
+$ bash scripts/smoke_player.sh --help
+usage: scripts/smoke_player.sh "$GAME" [--dry-run]
+       [--play-seconds N] [--warmup-seconds N] [--artifact PATH]
+
+$GAME is games/<slug> with a spec.json. The acceptance thresholds themselves
+are fixed by smoke_stats.py (>=3600 frames at 60 fps, >=1800 at 30; p95
+median-of-3 <=16.7/33.3 ms; exactly one state=Play; fresh nonce; native
+1920x1080). --dry-run prints the three planned launches without running Unity.
+exit=0
+----------------------------------------------------------------
+$ bash scripts/smoke_player.sh /tmp/opencode/c-firstpass-game --dry-run --artifact /bin/true
+smoke_player: DRY RUN (no Unity player will be launched)
+  game=/tmp/opencode/c-firstpass-game
+  spec=/tmp/opencode/c-firstpass-game/spec.json
+  slug=fixture target_fps=60
+  artifact=/bin/true
+  artifact executable=yes
+  runs=3 play_seconds=60 warmup=2 grace=3
+  thresholds: min_frames=3600 p95_max=16.7ms
+  planned run1: /bin/true -probe-out /tmp/opencode/c-firstpass-game/evidence/smoke/run1.json -probe-run-id DRY-RUN-r1 -probe-nonce DRY-RUN-NONCE-r1 ... -screen-fullscreen 1 -screen-width 1920 -screen-height 1080 -logFile /tmp/opencode/c-firstpass-game/evidence/smoke/run1.log
+  planned run2: /bin/true -probe-out /tmp/opencode/c-firstpass-game/evidence/smoke/run2.json -probe-run-id DRY-RUN-r2 -probe-nonce DRY-RUN-NONCE-r2 ... -screen-fullscreen 1 -screen-width 1920 -screen-height 1080 -logFile /tmp/opencode/c-firstpass-game/evidence/smoke/run2.log
+  planned run3: /bin/true -probe-out /tmp/opencode/c-firstpass-game/evidence/smoke/run3.json -probe-run-id DRY-RUN-r3 -probe-nonce DRY-RUN-NONCE-r3 ... -screen-fullscreen 1 -screen-width 1920 -screen-height 1080 -logFile /tmp/opencode/c-firstpass-game/evidence/smoke/run3.log
+smoke_player: DRY RUN complete; this is not acceptance evidence
+exit=0
+----------------------------------------------------------------
+$ bash scripts/smoke_player.sh /tmp/opencode/c-firstpass-game
+smoke_player: artifact missing or not executable: /home/sahil/.t3/worktrees/testing-unity/t3-883997be-835cceee3d33d759/Builds/fixture.x86_64
+smoke_player: run scripts/build.sh "/tmp/opencode/c-firstpass-game" first; no smoke run was attempted
+exit=3
+----------------------------------------------------------------
+$ python3 artifacts/phase2.2/smoke/selftest/run_selftest.py
+SYNTHETIC checker selftest; NOT acceptance evidence
+stats under test: /home/sahil/.t3/worktrees/testing-unity/t3-883997be-835cceee3d33d759/scripts/smoke_stats.py
+[PASS] valid60: expect=pass observed=pass
+[PASS] valid30: expect=pass observed=pass
+[PASS] valid30-vsync: expect=pass observed=pass
+[PASS] median-pass: expect=pass observed=pass
+[PASS] short-play: expect=fail observed=fail
+[PASS] zero-play: expect=fail observed=fail
+[PASS] zero-samples: expect=fail observed=fail
+[PASS] empty-nonce: expect=fail observed=fail
+[PASS] autostart-flag: expect=fail observed=fail
+[PASS] early-transition: expect=fail observed=fail
+[PASS] editor-probe: expect=fail observed=fail
+[PASS] resolution-1600: expect=fail observed=fail
+[PASS] unfinal: expect=fail observed=fail
+[PASS] wrong-pointer: expect=fail observed=fail
+[PASS] launcher-not-ok: expect=fail observed=fail
+[PASS] editor-absent: expect=fail observed=fail
+[PASS] batch-mode-absent: expect=fail observed=fail
+[PASS] samples-dropped-absent: expect=fail observed=fail
+[PASS] probe-sha-absent: expect=fail observed=fail
+[PASS] stale-nonce: expect=fail observed=fail
+[PASS] transition-seconds-negative: expect=fail observed=fail
+[PASS] transition-seconds-missing: expect=fail observed=fail
+[PASS] short-play-59.1: expect=fail observed=fail
+[PASS] p95-16.72: expect=fail observed=fail
+[PASS] p95-fail: expect=fail observed=fail
+[PASS] nonce-mismatch: expect=fail observed=fail
+[PASS] missing-run: expect=fail observed=fail
+selftest: 27/27 synthetic cases matched expectations
+SYNTHETIC checker selftest; NOT acceptance evidence
+exit=0
+----------------------------------------------------------------
+first-pass complete: synthetic checker tests only; no acceptance claim

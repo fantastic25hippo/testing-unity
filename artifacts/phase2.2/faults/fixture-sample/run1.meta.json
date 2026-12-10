@@ -1,0 +1,24 @@
+{
+  "schema": "smoke-run-meta/v1",
+  "synthetic": true,
+  "run": 1,
+  "run_id": "fault-smoke-run-1",
+  "nonce": "fault-smoke-nonce-01",
+  "probe_sha256": "cb83987f6d99232ad71d3e016a45a82af365b13c68f3d0568047bf4d37006d74",
+  "autostart": false,
+  "input_method": "xtest-space",
+  "focus_ok": true,
+  "input_sent": true,
+  "launch_utc": "2026-12-09T22:59:14Z",
+  "player_exit": 0,
+  "wall_seconds": 64.0,
+  "pointer_parked": true,
+  "pointer_before": {
+    "x": 3512,
+    "y": 8
+  },
+  "pointer_after": {
+    "x": 3512,
+    "y": 8
+  }
+}

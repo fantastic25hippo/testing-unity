@@ -1,0 +1,2 @@
+{"passed": false, "out": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/captures.json", "checks": {"all_states_present": false, "missing_states": ["play", "win", "restart_play", "lose", "restart"], "all_native": true, "all_valid": true, "duplicate_groups": [], "no_duplicates": true, "clip_valid": true}}
+manifest_exit=1

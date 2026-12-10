@@ -1,0 +1,13 @@
+{
+  "bytes": 8596,
+  "captured_at_utc": "2026-12-10T00:20:10Z",
+  "depth": 24,
+  "height": 1080,
+  "luminance_stddev": 0.0,
+  "ok": true,
+  "path": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/captures/title.png",
+  "sha256": "ec8ade1056bdbc7b08a7d6fc1b0bdc1075e1f0474f75101d862210827593f558",
+  "uniform": true,
+  "width": 1920,
+  "window": "0x5c00008"
+}

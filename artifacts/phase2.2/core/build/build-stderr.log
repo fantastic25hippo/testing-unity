@@ -1,0 +1,7 @@
+{"type":"progress","command":"build","message":"Resolving project..."}
+{"type":"progress","command":"build","message":"Resolving editor..."}
+{"type":"progress","command":"build","message":"Starting Unity..."}
+{"type":"progress","command":"build","message":"Still building — 30s elapsed, last log output 0s ago"}
+{"type":"progress","command":"build","message":"Still building — 1m00s elapsed, last log output 0s ago"}
+{"type":"progress","command":"build","message":"Still building — 1m31s elapsed, last log output 0s ago"}
+{"type":"progress","command":"build","message":"Unity exited (code 0)"}

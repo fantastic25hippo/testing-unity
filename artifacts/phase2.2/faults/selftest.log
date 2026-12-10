@@ -1,0 +1,63 @@
+PASS fixture labelled synthetic
+PASS spec carries 2.2 fields: ['acceptance', 'acceptance_environment', 'acceptance_ids', 'art', 'artifact', 'audio', 'capture_resolution', 'controls']...
+PASS spec pins acceptance_environment
+PASS spec artifact fallback
+PASS root/game spec agree
+PASS EditMode XML has 5 passing cases
+PASS PlayMode XML has 7 passing AC cases
+PASS editmode.xml has start/end times
+PASS playmode.xml has start/end times
+PASS tests.json reports passed
+PASS six captures in required state order
+PASS captures are native 1920x1080
+PASS clip is 20 s
+PASS smoke has three runs
+PASS smoke is externally measured
+PASS smoke run1 is a player probe with 60 s stats
+PASS smoke run1 meta hash-binds the probe
+PASS smoke run2 is a player probe with 60 s stats
+PASS smoke run2 meta hash-binds the probe
+PASS smoke run3 is a player probe with 60 s stats
+PASS smoke run3 meta hash-binds the probe
+PASS artifact is a real ELF stub
+PASS artifact hash matches
+PASS build log names success
+PASS verify-meta records passed stages
+PASS play probe nonce matches play.json
+PASS live.json records passed live Editor
+PASS fixture git tree clean
+PASS seed zero_tests applies: seed_fault: seeded zero_tests at /tmp/opencode/phase2.2-e2/selftest/seed-zero_tests
+PASS seed zero_tests stays narrow: changed=games/fixture/evidence/evidence.json,games/fixture/evidence/tests/playmode.xml
+PASS seed missing_ac_scenario applies: seed_fault: seeded missing_ac_scenario at /tmp/opencode/phase2.2-e2/selftest/seed-missing_ac_scenario
+PASS seed missing_ac_scenario stays narrow: changed=games/fixture/evidence/evidence.json,games/fixture/evidence/tests/playmode.xml
+PASS seed legacy_input_mode applies: seed_fault: seeded legacy_input_mode at /tmp/opencode/phase2.2-e2/selftest/seed-legacy_input_mode
+PASS seed legacy_input_mode stays narrow: changed=games/fixture/ProjectSettings/ProjectSettings.asset
+PASS seed no_input_fixture applies: seed_fault: seeded no_input_fixture at /tmp/opencode/phase2.2-e2/selftest/seed-no_input_fixture
+PASS seed no_input_fixture stays narrow: changed=games/fixture/Assets/Tests/PlayMode/AcceptanceTests.cs
+PASS seed upscaled_capture applies: seed_fault: seeded upscaled_capture at /tmp/opencode/phase2.2-e2/selftest/seed-upscaled_capture
+PASS seed upscaled_capture stays narrow: changed=games/fixture/evidence/evidence.json,games/fixture/evidence/play/captures.json
+PASS seed self_reported_fps applies: seed_fault: seeded self_reported_fps at /tmp/opencode/phase2.2-e2/selftest/seed-self_reported_fps
+PASS seed self_reported_fps stays narrow: changed=games/fixture/evidence/evidence.json,games/fixture/evidence/smoke/run1.json,games/fixture/evidence/smoke/run1.meta.json,games/fixture/evidence/smoke/smoke.json
+PASS seed stray_restart applies: seed_fault: seeded stray_restart at /tmp/opencode/phase2.2-e2/selftest/seed-stray_restart
+PASS seed stray_restart stays narrow: changed=games/fixture/evidence/evidence.json,games/fixture/evidence/smoke/run1.json,games/fixture/evidence/smoke/run1.meta.json,games/fixture/evidence/smoke/smoke.json
+PASS seed missing_target_platform applies: seed_fault: seeded missing_target_platform at /tmp/opencode/phase2.2-e2/selftest/seed-missing_target_platform
+PASS seed missing_target_platform stays narrow: changed=games/fixture/spec.json,games/fixture/specs/fixture.json,specs/fixture.json
+PASS zero_tests XML has zero cases
+PASS missing_ac_scenario drops AC5
+PASS legacy_input_mode sets activeInputHandler 0
+PASS no_input_fixture removes every input marker
+PASS no_input_fixture no longer hash-matches the scaffold template
+PASS upscaled_capture flags an Editor upscale
+PASS self_reported_fps removes external samples
+PASS stray_restart records two Play entries
+PASS missing_target_platform removes the field everywhere
+PASS check_scope passes the frozen fixture tree
+PASS check_scope rejects out_of_scope_edit: GATE S1 FAIL: check_scope: out-of-scope tracked change: scripts/check_manifests.sh (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)
+PASS check_scope rejects untracked_out_of_scope: GATE S1 FAIL: check_scope: out-of-scope untracked file: notes-out-of-scope.txt (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)
+PASS check_scope rejects ignored_out_of_scope: GATE S1 FAIL: check_scope: out-of-scope ignored file: artifacts/evil.txt (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)
+PASS check_scope rejects staged_out_of_scope_edit: GATE S1 FAIL: check_scope: out-of-scope staged change: scripts/check_manifests.sh (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)
+PASS check_scope rejects staged_new_out_of_scope: GATE S1 FAIL: check_scope: out-of-scope staged change: staged-new-harness.txt (only games/fixture/** may change; harness is frozen at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)
+PASS check_scope rejects assume_unchanged_out_of_scope: GATE S1 FAIL: check_scope: non-H index flag (h): scripts/check_manifests.sh (only games/fixture/** may change)
+PASS check_scope allows game_root_symlink: GATE S1 PASS: scope confined to games/fixture/**; harness at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23 unchanged (HEAD a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)
+PASS check_scope allows in_scope_edit: GATE S1 PASS: scope confined to games/fixture/**; harness at a8aa8e4d2c4d78d3564e6a83c47d52418b311a23 unchanged (HEAD a8aa8e4d2c4d78d3564e6a83c47d52418b311a23)
+fault_accept selftest: 62 checks, all_ok=True -> /tmp/opencode/phase2.2-e2/selftest/selftest.json

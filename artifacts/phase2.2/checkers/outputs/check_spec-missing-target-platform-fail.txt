@@ -1,0 +1,10 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_spec.py --spec /tmp/opencode/phase2.2-checkers-selftest/spec-missing-target-platform.json --game /tmp/opencode/phase2.2-checkers-selftest/missing-target-game
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_spec: FAIL
+  [schema] $: missing required property 'target_platform'
+  [target_platform] spec is missing target_platform
+  [target_platform] None != versions.env BUILD_TARGET 'StandaloneLinux64'
+
+exit=1 expected=1
+gate=[target_platform] gate_present=True
+RESULT: PASS

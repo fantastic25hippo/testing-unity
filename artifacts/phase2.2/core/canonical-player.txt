@@ -1,0 +1,8 @@
+actual_executable_sha256=acca1b8568202670d3dba8f06c2fc82be8e7d33b9674655ab3d6fbb4dd0eae59
+actual_tree_sha256=63f5f7ce52ec0457e7c6a6e7a0952692019095aed0da147663929af8420455ef
+actual_files=183
+build_source_revision=ae874822a5b48d78361c68d8adb569c4a01df7ba
+code_tip=38c585ae72cf2d220cdbdff0d3d81eedae42dac3
+preserved_path=/tmp/opencode/phase2.2-core-player-38c585a-actual/fixture
+old_normalized_tree_462213=not-canonical
+normalization=none; this is the unmodified make build output

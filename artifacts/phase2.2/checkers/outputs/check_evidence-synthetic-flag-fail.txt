@@ -1,0 +1,8 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_evidence.py --game /tmp/opencode/phase2.2-checkers-selftest/evidence-no-allow-synthetic --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --evidence /tmp/opencode/phase2.2-checkers-selftest/evidence-no-allow-synthetic/evidence --no-write
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_evidence: FAIL
+  [synthetic] build/artifact.json is marked synthetic; real acceptance requires --allow-synthetic
+
+exit=1 expected=1
+gate=[synthetic] gate_present=True
+RESULT: PASS

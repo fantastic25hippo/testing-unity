@@ -1,0 +1,7 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_spec.py --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --game /tmp/opencode/phase2.2-checkers-selftest/base
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_spec: OK slug=fixture ids=AC1,AC2,AC3,AC4,AC5,AC6,AC7 spec_sha256=42616fbd2b12baa3b7ded976c60398f74fe92648db297c5f0c810daa0f3b8962 game_sha256=42616fbd2b12baa3b7ded976c60398f74fe92648db297c5f0c810daa0f3b8962
+
+exit=0 expected=0
+gate=- gate_present=True
+RESULT: PASS

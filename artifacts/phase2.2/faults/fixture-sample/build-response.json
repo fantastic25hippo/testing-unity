@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "success": true,
+  "command": "build",
+  "errors": [],
+  "data": {
+    "target": "StandaloneLinux64",
+    "outputPath": "/tmp/opencode/phase2.2-e2/selftest/fixture-base/games/fixture/Builds/fixture.x86_64",
+    "provenance": "/tmp/opencode/phase2.2-e2/selftest/fixture-base/games/fixture/evidence/build/provenance.json",
+    "logFile": "/tmp/opencode/phase2.2-e2/selftest/fixture-base/games/fixture/evidence/build/build.log"
+  }
+}

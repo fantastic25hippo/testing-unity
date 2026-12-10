@@ -1,0 +1,15 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_trace.py --game /tmp/opencode/phase2.2-checkers-selftest/base --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --xml /tmp/opencode/phase2.2-checkers-selftest/zero-tests.xml --scaffold /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scaffold
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_trace: FAIL
+  [zero-tests] PlayMode XML contains zero test cases
+  [ac-pass] AC1 (AC1_SceneBootContract) has no PlayMode test case
+  [ac-pass] AC2 (AC2_StartEntersPlayingOnce) has no PlayMode test case
+  [ac-pass] AC3 (AC3_MoveInputChangesPlayerPosition) has no PlayMode test case
+  [ac-pass] AC4 (AC4_HazardContactCostsHearts) has no PlayMode test case
+  [ac-pass] AC5 (AC5_ZeroHeartsLoses) has no PlayMode test case
+  [ac-pass] AC6 (AC6_AllCellsWin) has no PlayMode test case
+  [ac-pass] AC7 (AC7_RestartResetsTheRun) has no PlayMode test case
+
+exit=1 expected=1
+gate=[zero-tests] gate_present=True
+RESULT: PASS

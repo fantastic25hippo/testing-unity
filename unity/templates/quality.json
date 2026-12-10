@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "scale": 4,
+  "hard_gates": [
+    "acceptance_ids_all_pass",
+    "runtime_60s_at_target_fps",
+    "build_p95_within_target",
+    "six_native_1920x1080_state_captures",
+    "clip_20s",
+    "exactly_one_play_entry",
+    "no_console_errors"
+  ],
+  "acceptance": ["AC1", "AC2", "AC3", "AC4", "AC5", "AC6", "AC7"],
+  "dimensions": [
+    {"id": "readability", "anchors": ["unreadable", "mostly unclear", "legible", "clear at 1080p", "crisp and hierarchical"]},
+    {"id": "control", "anchors": ["unresponsive", "sluggish", "usable", "responsive", "precise and predictable"]},
+    {"id": "feedback", "anchors": ["silent and ambiguous", "weak", "adequate", "clear", "immediate and satisfying"]},
+    {"id": "coherence", "anchors": ["incoherent", "loose", "adequate", "coherent", "distinct and consistent"]}
+  ]
+}

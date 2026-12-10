@@ -1,0 +1,5 @@
+redact: cannot read /tmp/opencode/a-sibling-selftest/cli: [Errno 13] Permission denied: '/tmp/opencode/a-sibling-selftest/cli'
+GATE S1 FAIL: redaction failed or residual token in /tmp/opencode/a-sibling-selftest/cli
+redact_or_fail_exit=1
+source_editor_log_family_absent=true
+sibling_cli_absent=true

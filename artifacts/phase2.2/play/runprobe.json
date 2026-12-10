@@ -1,0 +1,38 @@
+{
+    "schema": 1,
+    "run_id": "fixture-play-20261210T002005Z",
+    "nonce": "7944585869b27c7f2ca167ab2f99087d",
+    "nonce_present": true,
+    "started_at_utc": "2026-12-10T00:20:09.5486140Z",
+    "written_at_utc": "2026-12-10T00:20:43.2055170Z",
+    "final": true,
+    "editor": false,
+    "batch_mode": false,
+    "product": "fixture",
+    "unity_version": "6000.6.12f1",
+    "scene": "Main",
+    "build_index": 0,
+    "output_path": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/runprobe-live.json",
+    "resolution": {
+        "width": 1920,
+        "height": 1080,
+        "mode": "Windowed"
+    },
+    "stats": {
+        "frames": 1976,
+        "play_frames": 0,
+        "play_seconds": 0.0,
+        "fps": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "mean_ms": 0.0,
+        "max_ms": 0.0,
+        "samples": 0,
+        "samples_dropped": 0
+    },
+    "state": "Title",
+    "play_entries": 0,
+    "run_serial": 0,
+    "state_transitions": []
+}

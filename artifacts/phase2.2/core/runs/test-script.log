@@ -1,0 +1,6 @@
+test: EditMode (editor closed) ...
+EditMode: 5/5 passed (result=Passed, exit=0)
+test: PlayMode (editor closed) ...
+PlayMode: 1/7 passed, 6 failed, 0 skipped (result=Failed(Child), exit=8)
+PlayMode failed: AC2_StartEntersPlayingOnce, AC3_MoveInputChangesPlayerPosition, AC4_HazardContactCostsHearts, AC5_ZeroHeartsLoses, AC6_AllCellsWin, AC7_RestartResetsTheRun
+GATE S1 FAIL: test failed (EditMode exit=0, PlayMode exit=1)

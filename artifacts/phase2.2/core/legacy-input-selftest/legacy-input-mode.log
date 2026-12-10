@@ -1,0 +1,1 @@
+GATE S4 FAIL: check_toolchain: ProjectSettings activeInputHandler must be 1 (Input System only); legacy input mode rejected, got ['0']

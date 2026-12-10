@@ -1,0 +1,19 @@
+Warning: "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture" was not found in the Hub project registry, opening as a file path.
+exit=0
+scene_open_exit=0
+globalId: GlobalObjectId_V1-1-ee7ca297afbf6f3eca58b97eb9dd6223-102900000-0
+assetPath: Assets/Scenes/Main.unity
+guid: ee7ca297afbf6f3eca58b97eb9dd6223
+fileId: 102900000
+instanceId:
+hierarchyPath:
+type: SceneAsset
+recompile_exit=0
+selfcheck_exit=0
+console_start_exit=0 cursor=0
+console_get_exit=0
+eval_exit=0
+console_final_exit=0
+console_final_cursor=1
+console_get_tail_exit=0 since=0
+play_verify_exit=5

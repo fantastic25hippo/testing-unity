@@ -1,0 +1,57 @@
+smoke_player: S8 start=2026-12-10T00:23:21.552Z target_fps=60 artifact=/home/sahil/.t3/worktrees/testing-unity/t3-883997be-835cceee3d33d759/games/fixture/Builds/fixture.x86_64
+smoke_player: run 1/3 nonce=smoke-20261210T002321Z-r1-8fb8246a7e8024d3 (full 60s play window)
+smoke_player: run 2/3 nonce=smoke-20261210T002434Z-r2-df958980e7255348 (full 60s play window)
+smoke_player: run 3/3 nonce=smoke-20261210T002541Z-r3-ff8e626ef3746f70 (full 60s play window)
+smoke_stats: S8 target_fps=60 min_frames=3600 max_p95=16.7ms
+smoke_stats: run1 frames=4089 play_frames=0 play_seconds=0.00 samples=0 p95=0.00ms entries=0 state=Title res=1920x1080 nonce='smoke-20261210T002321Z-r1-8fb8246a7e8024d3' ok=False
+smoke_stats: run2 frames=3787 play_frames=0 play_seconds=0.00 samples=0 p95=0.00ms entries=0 state=Title res=1920x1080 nonce='smoke-20261210T002434Z-r2-df958980e7255348' ok=False
+smoke_stats: run3 frames=3786 play_frames=0 play_seconds=0.00 samples=0 p95=0.00ms entries=0 state=Title res=1920x1080 nonce='smoke-20261210T002541Z-r3-ff8e626ef3746f70' ok=False
+smoke_stats: p95 median-of-3=0.00ms cv=None%
+smoke_stats: wrote /home/sahil/.t3/worktrees/testing-unity/t3-883997be-835cceee3d33d759/games/fixture/evidence/smoke/smoke.json
+smoke_stats: FAIL S8
+  - S8 run1: zero play frames (Space did not start the run; state=Title, play_entries=0)
+  - S8 run1: short play: play seconds 0.00 < 60.0
+  - S8 run1: zero samples (p95 is not trustworthy)
+  - S8 run1: p95 is zero (no usable samples)
+  - S8 run1: exactly one state=Play violated: play_entries=0 (restart detected)
+  - S8 run1: exactly one state=Play violated: 0 Playing transitions
+  - S8 run1: restart detected: run_serial=0
+  - S8 run2: zero play frames (Space did not start the run; state=Title, play_entries=0)
+  - S8 run2: short play: play seconds 0.00 < 60.0
+  - S8 run2: zero samples (p95 is not trustworthy)
+  - S8 run2: p95 is zero (no usable samples)
+  - S8 run2: exactly one state=Play violated: play_entries=0 (restart detected)
+  - S8 run2: exactly one state=Play violated: 0 Playing transitions
+  - S8 run2: restart detected: run_serial=0
+  - S8 run3: zero play frames (Space did not start the run; state=Title, play_entries=0)
+  - S8 run3: short play: play seconds 0.00 < 60.0
+  - S8 run3: zero samples (p95 is not trustworthy)
+  - S8 run3: p95 is zero (no usable samples)
+  - S8 run3: exactly one state=Play violated: play_entries=0 (restart detected)
+  - S8 run3: exactly one state=Play violated: 0 Playing transitions
+  - S8 run3: restart detected: run_serial=0
+  - S8: empty scaffold: zero play frames in all 3 runs (Space did not start the run; no fake start)
+smoke_player: FAIL S8 (stats_rc=1 fresh_rc=0 launcher_failures=0/3)
+  - S8 run1: zero play frames (Space did not start the run; state=Title, play_entries=0)
+  - S8 run1: short play: play seconds 0.00 < 60.0
+  - S8 run1: zero samples (p95 is not trustworthy)
+  - S8 run1: p95 is zero (no usable samples)
+  - S8 run1: exactly one state=Play violated: play_entries=0 (restart detected)
+  - S8 run1: exactly one state=Play violated: 0 Playing transitions
+  - S8 run1: restart detected: run_serial=0
+  - S8 run2: zero play frames (Space did not start the run; state=Title, play_entries=0)
+  - S8 run2: short play: play seconds 0.00 < 60.0
+  - S8 run2: zero samples (p95 is not trustworthy)
+  - S8 run2: p95 is zero (no usable samples)
+  - S8 run2: exactly one state=Play violated: play_entries=0 (restart detected)
+  - S8 run2: exactly one state=Play violated: 0 Playing transitions
+  - S8 run2: restart detected: run_serial=0
+  - S8 run3: zero play frames (Space did not start the run; state=Title, play_entries=0)
+  - S8 run3: short play: play seconds 0.00 < 60.0
+  - S8 run3: zero samples (p95 is not trustworthy)
+  - S8 run3: p95 is zero (no usable samples)
+  - S8 run3: exactly one state=Play violated: play_entries=0 (restart detected)
+  - S8 run3: exactly one state=Play violated: 0 Playing transitions
+  - S8 run3: restart detected: run_serial=0
+  - S8: empty scaffold: zero play frames in all 3 runs (Space did not start the run; no fake start)
+smoke_player: smoke.json status=fail gate=S8

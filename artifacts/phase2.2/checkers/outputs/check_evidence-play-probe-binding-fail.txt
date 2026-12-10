@@ -1,0 +1,12 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_evidence.py --game /tmp/opencode/phase2.2-checkers-selftest/check_evidence-play-probe-binding-fail --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --evidence /tmp/opencode/phase2.2-checkers-selftest/check_evidence-play-probe-binding-fail/evidence --no-write --allow-synthetic
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_evidence: FAIL
+  [nonce] play/runprobe.json nonce_present is not true
+  [play] play/runprobe.json probe is not final
+  [play] play/runprobe.json play_entries 0, expected >= 1
+  [play] play/runprobe.json run_id 'wrong-play-run-id' != play.json 'capture-synthetic-0001'
+  [editor] play/runprobe.json batch_mode=true
+
+exit=1 expected=1
+gate=[play] gate_present=True
+RESULT: PASS

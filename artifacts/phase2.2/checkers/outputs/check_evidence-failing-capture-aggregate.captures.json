@@ -1,0 +1,13 @@
+{
+  "count": 6,
+  "native": false,
+  "resolution": null,
+  "states": [
+    "title",
+    "play",
+    "win",
+    "lose",
+    "restart_play",
+    "restart"
+  ]
+}

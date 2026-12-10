@@ -1,0 +1,9 @@
+== default repo path ==
+fault_accept: committed fault acceptance is not valid: missing /home/sahil/.t3/worktrees/testing-unity/t3-bff3788e-c0b0a61cc2df67d6/unity/faults.accepted.json
+exit=1
+== --repo moves default accepted path ==
+fault_accept: committed fault acceptance is not valid: missing /tmp/opencode/phase2.2-e2/fake-repo/unity/faults.accepted.json
+exit=1
+== explicit --accepted wins ==
+fault_accept: committed fault acceptance is not valid: missing /tmp/opencode/phase2.2-e2/custom-accepted.json
+exit=1

@@ -1,0 +1,9 @@
+$ /usr/bin/python3 /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/scripts/check_evidence.py --game /tmp/opencode/phase2.2-checkers-selftest/check_evidence-zero-samples-fail --spec /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0/specs/fixture.json --evidence /tmp/opencode/phase2.2-checkers-selftest/check_evidence-zero-samples-fail/evidence --no-write --allow-synthetic
+cwd: /home/sahil/.t3/worktrees/testing-unity/t3-b9e216e0-48f09533d857a8d0
+check_evidence: FAIL
+  [zero-samples] smoke run1 samples 0 must be > 0
+  [smoke] smoke run1 samples 0 < play_frames 3603 - 2
+
+exit=1 expected=1
+gate=[zero-samples] gate_present=True
+RESULT: PASS

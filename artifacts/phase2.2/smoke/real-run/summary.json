@@ -1,0 +1,208 @@
+{
+  "archive": {
+    "archive_game": "artifacts/phase2.2/smoke/real-run/archive-game",
+    "manifest": "artifacts/phase2.2/smoke/real-run/MANIFEST.sha256",
+    "note": "archive-game rewrites evidence-file paths and probe hashes; raw probes/metas/logs remain the original evidence.",
+    "paths_json": "artifacts/phase2.2/smoke/real-run/paths.json",
+    "raw_root": "artifacts/phase2.2/smoke/real-run"
+  },
+  "artifact_resolution": {
+    "note": "Exact one-argument invocation resolved A game-local build through the game-local fallback.",
+    "precedence": [
+      "--artifact",
+      "spec.artifact",
+      "$GAME/Builds/<slug>.x86_64",
+      "$REPO_ROOT/Builds/<slug>.x86_64"
+    ],
+    "resolved": "games/fixture/Builds/fixture.x86_64"
+  },
+  "build": {
+    "boot_config": "fixture_Data/boot.config",
+    "boot_config_guid": "f5ef2da0e4664511ada6a0285f0ffb44",
+    "canonical_tree_sha256": "63f5f7ce52ec0457e7c6a6e7a0952692019095aed0da147663929af8420455ef",
+    "code_tip": "38c585a",
+    "executable": "fixture.x86_64",
+    "executable_sha256_expected": "acca1b8568202670d3dba8f06c2fc82be8e7d33b9674655ab3d6fbb4dd0eae59",
+    "executable_sha256_observed": "acca1b8568202670d3dba8f06c2fc82be8e7d33b9674655ab3d6fbb4dd0eae59",
+    "older_tree_sha256": [
+      {
+        "note": "prior round-4 canonical tree; not used",
+        "sha256": "4622131674ea91fc6acccbdf8624a37856cdb90f9ef28784fff47be2beb01d83",
+        "status": "superseded"
+      },
+      {
+        "note": "interim preserved tree; not used",
+        "sha256": "924f4e50be88e9d2548bf1baa2b7d9afede0fe3afab4e0668e63b20f5e66bfca",
+        "status": "superseded"
+      },
+      {
+        "note": "initial declared tree; not used",
+        "sha256": "82a878ad996ca2b4699791ea50d0dd69406d7cb97c78a0cf126073b27cd2196b",
+        "status": "stale; not used"
+      }
+    ],
+    "source": "/tmp/opencode/phase2.2-core-player-38c585a-actual/fixture",
+    "source_revision": "ae87482",
+    "tree_file_count": 183,
+    "tree_sha256_declared": "63f5f7ce52ec0457e7c6a6e7a0952692019095aed0da147663929af8420455ef",
+    "tree_sha256_observed": "63f5f7ce52ec0457e7c6a6e7a0952692019095aed0da147663929af8420455ef"
+  },
+  "command": "bash scripts/smoke_player.sh games/fixture",
+  "exit_code": 1,
+  "expected": "Empty 2.1 scaffold: FAIL S8 with zero play frames after three full 60 s runs",
+  "failures": [
+    "S8 run1: zero play frames (Space did not start the run; state=Title, play_entries=0)",
+    "S8 run1: short play: play seconds 0.00 < 60.0",
+    "S8 run1: zero samples (p95 is not trustworthy)",
+    "S8 run1: p95 is zero (no usable samples)",
+    "S8 run1: exactly one state=Play violated: play_entries=0 (restart detected)",
+    "S8 run1: exactly one state=Play violated: 0 Playing transitions",
+    "S8 run1: restart detected: run_serial=0",
+    "S8 run2: zero play frames (Space did not start the run; state=Title, play_entries=0)",
+    "S8 run2: short play: play seconds 0.00 < 60.0",
+    "S8 run2: zero samples (p95 is not trustworthy)",
+    "S8 run2: p95 is zero (no usable samples)",
+    "S8 run2: exactly one state=Play violated: play_entries=0 (restart detected)",
+    "S8 run2: exactly one state=Play violated: 0 Playing transitions",
+    "S8 run2: restart detected: run_serial=0",
+    "S8 run3: zero play frames (Space did not start the run; state=Title, play_entries=0)",
+    "S8 run3: short play: play seconds 0.00 < 60.0",
+    "S8 run3: zero samples (p95 is not trustworthy)",
+    "S8 run3: p95 is zero (no usable samples)",
+    "S8 run3: exactly one state=Play violated: play_entries=0 (restart detected)",
+    "S8 run3: exactly one state=Play violated: 0 Playing transitions",
+    "S8 run3: restart detected: run_serial=0",
+    "S8: empty scaffold: zero play frames in all 3 runs (Space did not start the run; no fake start)"
+  ],
+  "game_slug": "fixture",
+  "gate": "S8",
+  "generated_at_utc": "2026-12-10T00:27:51.306Z",
+  "kind": "smoke_player_real_run",
+  "launcher_note": "All three launchers exited 0 with meta.ok=true, errors=[], exit_code=0, pointer={x:4,y:4}; runs 2-3 closed via WM_DELETE in 63.8 s, run 1 required one WM_DELETE resend and closed in 68.8 s with final probe. Launcher failures 0/3.",
+  "no_push": true,
+  "p95_median_ms": 0.0,
+  "round6_rebind": true,
+  "runs": [
+    {
+      "batch_mode": false,
+      "close_method": "wm-delete",
+      "close_resends": 1,
+      "editor": false,
+      "exit_code": 0,
+      "final": true,
+      "focus_ok": true,
+      "frames": 4089,
+      "input_sent": true,
+      "meta_errors": [],
+      "meta_ok": true,
+      "nonce": "smoke-20261210T002321Z-r1-8fb8246a7e8024d3",
+      "p95_ms": 0.0,
+      "play_entries": 0,
+      "play_frames": 0,
+      "play_seconds": 0.0,
+      "play_window_seconds_elapsed": 68.795,
+      "pointer": {
+        "x": 4,
+        "y": 4
+      },
+      "probe_ready_before_input": true,
+      "probe_sha256_present": true,
+      "resolution": {
+        "height": 1080,
+        "mode": "FullScreenWindow",
+        "width": 1920
+      },
+      "run": 1,
+      "run_serial": 0,
+      "samples": 0,
+      "samples_dropped": 0,
+      "state": "Title",
+      "window_pid_matches_player": true
+    },
+    {
+      "batch_mode": false,
+      "close_method": "wm-delete",
+      "close_resends": 0,
+      "editor": false,
+      "exit_code": 0,
+      "final": true,
+      "focus_ok": true,
+      "frames": 3787,
+      "input_sent": true,
+      "meta_errors": [],
+      "meta_ok": true,
+      "nonce": "smoke-20261210T002434Z-r2-df958980e7255348",
+      "p95_ms": 0.0,
+      "play_entries": 0,
+      "play_frames": 0,
+      "play_seconds": 0.0,
+      "play_window_seconds_elapsed": 63.789,
+      "pointer": {
+        "x": 4,
+        "y": 4
+      },
+      "probe_ready_before_input": true,
+      "probe_sha256_present": true,
+      "resolution": {
+        "height": 1080,
+        "mode": "FullScreenWindow",
+        "width": 1920
+      },
+      "run": 2,
+      "run_serial": 0,
+      "samples": 0,
+      "samples_dropped": 0,
+      "state": "Title",
+      "window_pid_matches_player": true
+    },
+    {
+      "batch_mode": false,
+      "close_method": "wm-delete",
+      "close_resends": 0,
+      "editor": false,
+      "exit_code": 0,
+      "final": true,
+      "focus_ok": true,
+      "frames": 3786,
+      "input_sent": true,
+      "meta_errors": [],
+      "meta_ok": true,
+      "nonce": "smoke-20261210T002541Z-r3-ff8e626ef3746f70",
+      "p95_ms": 0.0,
+      "play_entries": 0,
+      "play_frames": 0,
+      "play_seconds": 0.0,
+      "play_window_seconds_elapsed": 63.785,
+      "pointer": {
+        "x": 4,
+        "y": 4
+      },
+      "probe_ready_before_input": true,
+      "probe_sha256_present": true,
+      "resolution": {
+        "height": 1080,
+        "mode": "FullScreenWindow",
+        "width": 1920
+      },
+      "run": 3,
+      "run_serial": 0,
+      "samples": 0,
+      "samples_dropped": 0,
+      "state": "Title",
+      "window_pid_matches_player": true
+    }
+  ],
+  "schema": 1,
+  "status": "fail",
+  "target_fps": 60,
+  "thresholds": {
+    "max_p95_ms": 16.7,
+    "min_frames": 3600,
+    "min_play_seconds": 60.0,
+    "p95_comparison_limit_ms": 16.7,
+    "p95_rounding_tolerance_ms": 0.0,
+    "p95_statistic": "median-of-3",
+    "runs": 3
+  },
+  "zero_play_frames": true
+}

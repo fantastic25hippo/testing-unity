@@ -1,0 +1,4 @@
+expected --allow-synthetic aggregate to carry "synthetic": true
+actual: true
+
+RESULT: PASS

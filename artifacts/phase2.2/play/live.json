@@ -1,0 +1,78 @@
+{
+  "console": {
+    "compilation_failed": false,
+    "cursor_start": 0,
+    "dropped": false,
+    "entries": 1,
+    "error_entries": 0,
+    "errors": 0,
+    "playmode_probe": "B_LIVE_PLAYMODE isPlaying=True",
+    "reset": false,
+    "warnings": 0
+  },
+  "editor": {
+    "batch_mode": false,
+    "close_status": "closed",
+    "closed": true,
+    "gui": true,
+    "instances_after_close": 0,
+    "instances_after_open": 1,
+    "open_timeout_seconds": 600,
+    "pid": 841683,
+    "unity_version": "6000.6.12f1"
+  },
+  "exit_code": 5,
+  "failure": null,
+  "finished_at_utc": "2026-12-10T00:20:46Z",
+  "game": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture",
+  "logs": {
+    "close": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/live/close.log",
+    "console_get": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/live/console-get.json",
+    "evidence_dir": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/live",
+    "open": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/live/open.log",
+    "recompile": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/live/recompile.json",
+    "selfcheck": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/live/selfcheck.json",
+    "status_post_open": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/live/status-post-open.json",
+    "status_pre": "/home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/live/status-pre.json"
+  },
+  "passed": true,
+  "play_verify_exit": 5,
+  "playmode": {
+    "entered": true,
+    "eval_stdout": "",
+    "s2_note": "script eval prints no stdout; its Debug.Log is read with console get since cursor",
+    "start_exit": 0,
+    "stop_exit": 0
+  },
+  "recompile": {
+    "failed": false,
+    "ok": true,
+    "status": "up_to_date",
+    "strict": true,
+    "summary": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "scene": {
+    "active": "Assets/Scenes/Main.unity",
+    "loaded": true,
+    "ok": true,
+    "path": "Assets/Scenes/Main.unity"
+  },
+  "schema": 1,
+  "selfcheck": {
+    "build_target": "StandaloneLinux64",
+    "input_handler": "1",
+    "input_package": "1.20.1",
+    "keyboard_present": true,
+    "main_scene_enabled": true,
+    "ok": true,
+    "run_state": "Title"
+  },
+  "slug": "fixture",
+  "stage": "2.2",
+  "stall": null,
+  "stall_detail": null,
+  "started_at_utc": "2026-12-10T00:18:39Z"
+}

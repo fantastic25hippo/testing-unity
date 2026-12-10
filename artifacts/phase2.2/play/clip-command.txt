@@ -1,0 +1,1 @@
+ffmpeg -f x11grab -window_id 0x5c00008 -video_size 1920x1080 -framerate 30 -t 20 -> /home/sahil/.t3/worktrees/testing-unity/t3-2acc12d3-2325a154bb68ed54/games/fixture/evidence/play/clip.mp4

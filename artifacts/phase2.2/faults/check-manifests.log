@@ -1,0 +1,52 @@
+== real stage tree, no phase2.2 manifest ==
+check_manifests: scaffold, Phase 2.1/2.2 evidence, lock, logs and token redaction OK
+real stage tree exit=0 expected=pass
+== manifest present and tracked ==
+faults/scope-test.log: OK
+faults/selftest.json: OK
+faults/selftest.log: OK
+check_manifests: scaffold, Phase 2.1/2.2 evidence, lock, logs and token redaction OK
+manifest present and tracked exit=0 expected=pass
+== tampered evidence ==
+faults/scope-test.log: OK
+faults/selftest.json: OK
+faults/selftest.log: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+tampered evidence exit=1 expected=fail
+== tracked evidence missing from manifest ==
+faults/scope-test.log: OK
+faults/selftest.json: OK
+faults/selftest.log: OK
+check_manifests: tracked phase 2.2 evidence not in MANIFEST.sha256: artifacts/phase2.2/faults/extra.txt
+tracked evidence missing from manifest exit=1 expected=fail
+== extra evidence now listed ==
+faults/scope-test.log: OK
+faults/selftest.json: OK
+faults/selftest.log: OK
+check_manifests: scaffold, Phase 2.1/2.2 evidence, lock, logs and token redaction OK
+extra evidence now listed exit=0 expected=pass
+== prose flags outside artifacts pass ==
+faults/scope-test.log: OK
+faults/selftest.json: OK
+faults/selftest.log: OK
+check_manifests: scaffold, Phase 2.1/2.2 evidence, lock, logs and token redaction OK
+prose flags outside artifacts pass exit=0 expected=pass
+== raw token in non-artifact tracked file fails ==
+faults/scope-test.log: OK
+faults/selftest.json: OK
+faults/selftest.log: OK
+check_manifests: raw -accessToken text in scripts/leaky.log:1 (value withheld; redact before committing)
+raw token in non-artifact tracked file fails exit=1 expected=fail
+== redacted token in phase2.2 evidence passes ==
+faults/scope-test.log: OK
+faults/selftest.json: OK
+faults/selftest.log: OK
+check_manifests: scaffold, Phase 2.1/2.2 evidence, lock, logs and token redaction OK
+redacted token in phase2.2 evidence passes exit=0 expected=pass
+== raw token in phase2.2 evidence fails ==
+faults/scope-test.log: OK
+faults/selftest.json: OK
+faults/selftest.log: OK
+check_manifests: raw -accessToken text in artifacts/phase2.2/faults/raw.log:1 (value withheld; redact before committing)
+raw token in phase2.2 evidence fails exit=1 expected=fail
+manifest-test failures=0

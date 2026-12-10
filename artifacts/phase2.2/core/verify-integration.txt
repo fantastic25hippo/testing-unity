@@ -1,0 +1,13 @@
+verify_export=5:export PYTHONDONTWRITEBYTECODE=1
+pycache_count=0
+pyc_count=0
+hidden_tsv_evidence_count=0
+verify_meta_git_head=ae874822a5b48d78361c68d8adb569c4a01df7ba
+verify_meta_scope_baseline=ae874822a5b48d78361c68d8adb569c4a01df7ba
+verify_meta_status=failed
+verify_meta_complete=True
+verify_meta_failed_phase=test
+current_meta_before_check_evidence=185:finalize in_progress
+check_evidence_phase=186:run_phase S8 check_evidence python3 "$REPO_ROOT/scripts/check_evidence.py" \
+source_editor_log_family_absent=true
+sibling_failure_selftest=1

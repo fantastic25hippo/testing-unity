@@ -1,0 +1,10 @@
+actual_tree=63f5f7ce52ec0457e7c6a6e7a0952692019095aed0da147663929af8420455ef
+actual_build_guid=f5ef2da0e4664511ada6a0285f0ffb44
+normalization=none
+build_script_log_matches=true
+build_json_tree_matches=true
+artifact_json_tree_matches=true
+preserved_copy_tree_matches=true
+executable_sha256=acca1b8568202670d3dba8f06c2fc82be8e7d33b9674655ab3d6fbb4dd0eae59
+files=183
+note=the previous 462213 tree was produced by manual boot.config GUID normalization and is rejected; this is the true build output

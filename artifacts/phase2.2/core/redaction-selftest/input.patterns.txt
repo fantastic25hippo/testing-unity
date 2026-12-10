@@ -1,0 +1,8 @@
+SYNTHETIC input patterns (values replaced with SYNTHETIC_TOKEN_* labels, not real secrets):
+- hub-session flag, then one blank line, then access-token flag, then a separate value line
+- two adjacent flag lines followed by one value line
+- inline assignment on the access-token flag
+- JSON accessToken / hubSessionId assignments
+- bare accessToken assignment
+- [Licensing::Module] Successfully updated the access token value
+- sibling failure: write-only CLI file plus Editor.log and Editor-prev.log

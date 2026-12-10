@@ -1,0 +1,7 @@
+globalId: GlobalObjectId_V1-1-ee7ca297afbf6f3eca58b97eb9dd6223-102900000-0
+assetPath: Assets/Scenes/Main.unity
+guid: ee7ca297afbf6f3eca58b97eb9dd6223
+fileId: 102900000
+instanceId:
+hierarchyPath:
+type: SceneAsset
